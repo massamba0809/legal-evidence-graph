@@ -129,17 +129,18 @@ def build_markdown(out: dict, now: datetime | None = None) -> str:
         add("Aucune relation retrouvée.")
     add("")
 
-    # Garde-fous ----------------------------------------------------------------
-    guards = out.get("guardrails") or {}
-    verdicts = list(guards.get("input") or []) + ([guards["output"]] if guards.get("output") else [])
-    if verdicts:
-        add("## Garde-fous")
+    # Sécurité (message public uniquement) -----------------------------------
+    sec = out.get("security") or {}
+    if sec.get("status") in ("notice", "refused"):
+        add("## Sécurité")
         add("")
-        add("| Contrôle | Étape | Résultat | Détail |")
-        add("|---|---|---|---|")
-        for v in verdicts:
-            add(f"| {_cell(v['detector'])} | {'entrée' if v['stage'] == 'input' else 'sortie'} | {_cell(v['status'])} "
-                f"| {_cell(v['detail'])} |")
+        if sec.get("title"):
+            add(f"**{sec['title']}.** {sec.get('message', '')}".strip())
+            add("")
+        for n in sec.get("notices") or []:
+            add(f"- {n}")
+        if sec.get("incident_id"):
+            add(f"- Référence : `{sec['incident_id']}`")
         add("")
 
     # 4. Limites ---------------------------------------------------------------

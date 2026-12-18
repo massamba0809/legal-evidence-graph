@@ -100,7 +100,14 @@ export default function App() {
 
               {error && <div className="error-box" role="alert">Erreur : {error}. Vérifiez que l'API tourne, puis relancez la question.</div>}
 
-              {run && pack && (
+              {run && pack && run.result?.generation_mode === 'blocked' && run.result.blocked_stage !== 'output' && (
+                <motion.section {...reveal} aria-labelledby="sec-answer" style={{ maxWidth: 760 }}>
+                  <h3 id="sec-answer" className="section-label">Réponse</h3>
+                  <AnswerPanel run={run} generating={false} model={null} onSelect={select} />
+                </motion.section>
+              )}
+
+              {run && pack && !(run.result?.generation_mode === 'blocked' && run.result.blocked_stage !== 'output') && (
                 <>
                   <div className="grid-main">
                     <motion.section {...reveal} aria-labelledby="sec-answer">

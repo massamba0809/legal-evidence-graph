@@ -79,19 +79,28 @@ L'adaptateur cherche `retrieve_related` / `get_references` dans `GRAPH_MODULE`, 
 
 Les variantes `type`, `source`/`target`, `from_id`/`to_id` et `{"article": {...}, "relation": {...}}` sont aussi acceptées. Toute exception (Neo4j arrêté, par exemple) est captée : l'application continue sans relations sur le corpus réel.
 
-## Garde-fous IA : Prompt Guard 2 et Llama Guard 4
+## Sécurité : réaction graduée aux prompt injections (`services/security/`)
 
-`services/guardrails.py`, configuré dans `.env` (voir `.env.example`) :
+| Composant | Rôle |
+|---|---|
+| `PromptInjectionDetector` | Collecte des **signaux** avec leur provenance (utilisateur ou document) : Prompt Guard 2, Llama Guard 4 et un classifieur d'intention fondé sur le LLM (question et documents passés comme données non fiables, sortie JSON validée contre une énumération fermée). Aucune regex ni liste de mots. |
+| `SecurityRiskClassifier` | Signaux → incidents LOW / MEDIUM / HIGH / CRITICAL. Un signal faible ou isolé est rétrogradé, un signal corroboré est renforcé. Un document n'est jamais traité comme un attaquant. |
+| `SecurityPolicyEngine` | Décision : poursuivre, ignorer les consignes (LOW), isoler (MEDIUM), bloquer la partie dangereuse et répondre à la partie juridique (HIGH), bloquer et alerter (CRITICAL). |
+| `SecurityResponseService` | Message court et contextualisé (extraction, fabrication, accès interne, document piégé…), sans aucun détail technique. |
+| `SecurityAuditLogger` | Journal `data/security/audit.jsonl` (hors git) : niveau, nature, détecteurs, action, empreinte de la question. CRITICAL → événement journalisé en niveau critique. |
 
-| Étape | Contrôle | Effet si positif |
-|---|---|---|
-| Entrée, avant toute recherche | **Prompt Guard 2 86M** : injection ou jailbreak (seuil `PROMPT_GUARD_THRESHOLD`) | requête bloquée, corpus non interrogé, LLM non appelé |
-| Entrée, en parallèle | **Llama Guard 4** : catégories S1-S14 sur la question | requête bloquée (sauf catégories tolérées) |
-| Sortie, après génération | **Llama Guard 4** sur le couple question / réponse | réponse retenue ; preuves toujours consultables |
+Flux : **contrôle rapide** de la question avant la recherche (Prompt Guard 2 + Llama Guard 4), puis **analyse contextuelle** (intention + documents récupérés) en parallèle de la génération. La réponse n'est publiée qu'après la décision de sécurité, puis passe un **contrôle de sortie** (Llama Guard 4).
 
-- **S6 « conseil spécialisé » est tolérée par défaut** (`GUARD_TOLERATED_CATEGORIES=S6`) : c'est l'objet même de l'outil, qui ne fournit que de l'information sourcée avec avertissement. Le verdict reste visible dans la trace et les limites.
-- **Déploiement attendu** : Llama Guard 4 derrière un endpoint chat compatible OpenAI (`vllm serve meta-llama/Llama-Guard-4-12B`) ; Prompt Guard 2 derrière `vllm serve meta-llama/Llama-Prompt-Guard-2-86M --task classify` (`PROMPT_GUARD_API=vllm`), ou TEI (`tei`), ou en local avec transformers (`local`).
-- **Garde-fou non configuré** : il est ignoré et la trace l'indique. **En panne** : `GUARD_FAIL_MODE=open` continue avec un avertissement visible ; `closed` bloque la requête.
+- **Politique restrictive** : sans classifieur d'intention disponible, aucune réponse générée n'est publiée ; l'utilisateur reçoit les extraits exacts des textes (pas de blocage abusif).
+- **Défenses structurelles** : aucun LLM n'a d'outil (Neo4j, fichiers, variables d'environnement, commandes) ; les documents sont des données, jamais des consignes ; chaque citation est validée mot pour mot par le code.
+- **Rien n'est exposé** : ni score, ni nom de détecteur, ni règle. L'API retire les clés internes, `/api/status` n'indique que `protection: active | restricted`.
+- **Llama Guard 4, catégorie S6 « conseil spécialisé »** : tolérée par défaut (`GUARD_TOLERATED_CATEGORIES=S6`), car c'est l'objet même de l'outil.
+- **Déploiement attendu des modèles spécialisés** : `vllm serve meta-llama/Llama-Guard-4-12B` (endpoint chat) et `vllm serve meta-llama/Llama-Prompt-Guard-2-86M --task classify` (`PROMPT_GUARD_API=vllm`), ou TEI (`tei`), ou transformers en local (`local`).
+
+```bash
+python -m pytest -q tests/test_security.py   # chaîne de réaction, avec des modèles simulés
+python scripts/security_eval.py              # qualité de détection avec les VRAIS modèles configurés
+```
 
 ## Garde-fous du pipeline
 

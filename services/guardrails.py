@@ -1,7 +1,8 @@
-"""Garde-fous : Prompt Guard 2 (injection / jailbreak) et Llama Guard 4 (contenus dangereux).
+"""Clients des modèles de sécurité : Prompt Guard 2 (injection / jailbreak) et Llama Guard 4 (contenus dangereux).
 
-- Entrée (avant toute recherche) : Prompt Guard 2 + Llama Guard 4 sur la question, en parallèle.
-- Sortie (après génération) : Llama Guard 4 sur le couple question / réponse.
+Ce module ne DÉCIDE rien : il interroge les modèles et renvoie leur verdict brut. La classification des risques
+et la politique de réaction sont dans services/security/ (détecteur -> risque -> politique -> message -> audit).
+Seul le contrôle de sortie (Llama Guard 4 sur la réponse générée) est appelé directement par le pipeline.
 
 Déploiement attendu (configurable, voir config/settings.py) :
   - Llama Guard 4 : endpoint chat compatible OpenAI (ex. `vllm serve meta-llama/Llama-Guard-4-12B`),
@@ -9,14 +10,13 @@ Déploiement attendu (configurable, voir config/settings.py) :
   - Prompt Guard 2 : classifieur. PROMPT_GUARD_API = "vllm" (POST /classify, `vllm serve ... --task classify`),
     "tei" (Text Embeddings Inference, POST /predict) ou "local" (transformers installé sur cette machine).
 
-Si un garde-fou n'est pas configuré, il est ignoré (et la trace le dit). S'il est configuré mais en erreur :
-GUARD_FAIL_MODE = "open" (on continue, avertissement visible) ou "closed" (la requête est bloquée).
+Un modèle non configuré renvoie status="disabled" ; en panne, status="error" : la politique de sécurité
+(services/security/policy.py) en tire les conséquences.
 """
 from __future__ import annotations
 
 import logging
 import threading
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 
 import requests
@@ -65,7 +65,7 @@ def _headers() -> dict:
 
 
 def _error_status() -> str:
-    return "blocked" if settings.GUARD_FAIL_MODE == "closed" else "error"
+    return "error"
 
 
 # --------------------------------------------------------------------------- #
@@ -184,38 +184,8 @@ def moderate(messages: list[dict], stage: str) -> GuardVerdict:
 
 
 # --------------------------------------------------------------------------- #
-# API utilisée par le pipeline
+# Contrôle de sortie (appelé par le pipeline après génération)
 # --------------------------------------------------------------------------- #
-_input_cache: dict[str, list[dict]] = {}
-_cache_lock = threading.Lock()
-
-
-def guard_input(question: str) -> list[dict]:
-    """Prompt Guard 2 et Llama Guard 4 en parallèle. Résultat mis en cache par question
-    (/api/retrieve puis /api/answer vérifient la même question)."""
-    with _cache_lock:
-        if question in _input_cache:
-            return _input_cache[question]
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        pg = pool.submit(check_prompt_injection, question)
-        lg = pool.submit(moderate, [{"role": "user", "content": question}], "input")
-        verdicts = [pg.result().to_dict(), lg.result().to_dict()]
-    if not any(v["status"] == "error" for v in verdicts):  # ne pas mémoriser une panne
-        with _cache_lock:
-            if len(_input_cache) > 500:
-                _input_cache.clear()
-            _input_cache[question] = verdicts
-    return verdicts
-
-
 def guard_output(question: str, answer_text: str) -> dict:
     return moderate([{"role": "user", "content": question}, {"role": "assistant", "content": answer_text}],
                     "output").to_dict()
-
-
-def is_blocked(verdicts: list[dict]) -> bool:
-    return any(v["status"] == "blocked" for v in verdicts)
-
-
-def summarize(verdicts: list[dict]) -> str:
-    return " · ".join(f"{v['detector']} : {v['detail']}" for v in verdicts)

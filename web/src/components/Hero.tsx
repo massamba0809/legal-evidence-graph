@@ -64,10 +64,10 @@ export function StatusChips({ status }: { status: Status | null }) {
       <span className={`chip glass ${status.llm_configured ? 'ok' : 'warn'}`}>
         <Cpu aria-hidden />{status.llm_configured ? `IA : ${status.llm_model}` : 'IA non configurée — extraits seuls'}
       </span>
-      {status.guards && (
-        <span className={`chip glass ${status.guards.llama_guard && status.guards.prompt_guard ? 'ok' : 'warn'}`}>
+      {status.protection && (
+        <span className={`chip glass ${status.protection === 'active' ? 'ok' : 'warn'}`}>
           <ShieldCheck aria-hidden />
-          {[status.guards.prompt_guard && 'Prompt Guard 2', status.guards.llama_guard && 'Llama Guard 4'].filter(Boolean).join(' + ') || 'Garde-fous non configurés'}
+          {status.protection === 'active' ? 'Protection active' : 'Protection restreinte — extraits seuls'}
         </span>
       )}
     </div>

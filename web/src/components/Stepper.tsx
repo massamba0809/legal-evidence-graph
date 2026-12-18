@@ -4,15 +4,16 @@ import { useEffect, useState } from 'react'
 import type { TraceStep } from '../lib/api'
 
 const STEPS = [
-  { title: "Garde-fous d'entrée", icon: ShieldCheck },
+  { title: 'Contrôle de sécurité', icon: ShieldCheck },
   { title: 'Recherche documentaire', icon: Database },
   { title: 'Classement BM25', icon: FileSearch },
   { title: 'Relations du graphe', icon: Network },
   { title: 'Dossier de preuves', icon: Layers },
+  { title: 'Analyse de sécurité', icon: ShieldCheck },
   { title: 'Génération de la réponse', icon: BrainCircuit },
-  { title: 'Garde-fou de sortie', icon: ShieldCheck },
+  { title: 'Contrôle de sortie', icon: ShieldCheck },
 ]
-const GEN = 5 // index de l'étape de génération
+const GEN = 5 // première étape de la phase de réponse (analyse de sécurité et génération en parallèle)
 
 function useElapsed(running: boolean) {
   const [s, setS] = useState(0)

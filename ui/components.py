@@ -104,7 +104,25 @@ def section(title: str) -> None:
     st.markdown(f'<div class="leg-section">{esc(title)}</div>', unsafe_allow_html=True)
 
 
+def render_security(result: dict) -> None:
+    """Message de sécurité public : aucun score, aucun détecteur."""
+    sec = result.get("security") or {}
+    if sec.get("status") == "refused":
+        ref = f"<div class='leg-meta'>Référence : <code>{esc(sec['incident_id'])}</code></div>" if sec.get("incident_id") else ""
+        st.markdown(
+            f"""<div class="leg-card leg-refuse"><div class="leg-ev-num" style="color:#9A2533">🛡️ {esc(sec['title'])}</div>
+            <p style="margin:.6rem 0 0;color:#3A4357">{esc(sec['message'])}</p>{ref}</div>""",
+            unsafe_allow_html=True)
+    elif sec.get("status") == "notice":
+        for n in sec.get("notices") or []:
+            st.info(n, icon=":material/shield:")
+
+
 def render_answer(result: dict) -> None:
+    if result["generation_mode"] == "blocked":
+        render_security(result)
+        return
+    render_security(result)
     pill_cls, pill_txt = MODE_PILL[result["generation_mode"]]
     model = f" · {esc(result['model'])}" if result.get("model") else ""
     card_cls = "leg-refuse" if result["generation_mode"] in ("no_evidence", "blocked") else "leg-answer"

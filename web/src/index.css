@@ -152,8 +152,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 80px; }
 section + section { margin-top: 34px; }
 
 /* -------------------------------------------------------------- Stepper */
-.stepper { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 28px; padding: 0; list-style: none; }
-@media (max-width: 1100px) { .stepper { grid-template-columns: repeat(4, 1fr); } }
+.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 28px; padding: 0; list-style: none; }
 @media (max-width: 640px) { .stepper { grid-template-columns: 1fr 1fr; } }
 .step {
   position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -268,3 +267,11 @@ section + section { margin-top: 34px; }
 footer { text-align: center; color: var(--ink-400); font-size: 0.78rem; padding: 0 20px 40px; }
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+.security-notice {
+  display: flex; gap: 10px; align-items: flex-start; background: #eef2fa; border: 1px solid #d5ddef;
+  color: var(--navy-900); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 0.86rem;
+}
+.security-notice svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; color: var(--navy-700); }
+.security-notice p { margin: 0; }
+.security-notice p + p { margin-top: 6px; }

@@ -18,7 +18,8 @@ from retrieval.embeddings import get_embedder
 from retrieval.search import load_corpus, search_articles
 from services.export import build_markdown, export_filename
 from services.graph_adapter import RELATION_TYPES
-from services.pipeline import run_generation, run_retrieval
+from services.security import SecurityIntentClassifier
+from services.pipeline import public_view, run_generation, run_retrieval
 
 app = FastAPI(title="Legal Evidence Graph API", version="1.0")
 app.add_middleware(
@@ -46,19 +47,15 @@ def status() -> dict:
         "search_mode": f"Hybride BM25 + {embedder.name.split('/')[-1]}" if embedder else "BM25",
         "examples": covered[:5],
         "relation_types": list(RELATION_TYPES),
-        "guards": {
-            "llama_guard": settings.LLAMA_GUARD_MODEL if settings.llama_guard_configured() else None,
-            "prompt_guard": settings.PROMPT_GUARD_MODEL if settings.prompt_guard_configured() else None,
-            "fail_mode": settings.GUARD_FAIL_MODE,
-            "tolerated": settings.GUARD_TOLERATED_CATEGORIES,
-        },
+        # Aucun détail des mécanismes de protection n'est exposé : seulement l'état global.
+        "protection": "active" if SecurityIntentClassifier.configured() else "restricted",
     }
 
 
 @app.post("/api/retrieve")
 def retrieve(body: QuestionIn) -> dict:
     """Phase rapide : recherche, relations, dossier de preuves (< 1 s)."""
-    return run_retrieval(body.question.strip())
+    return public_view(run_retrieval(body.question.strip()))
 
 
 @app.post("/api/answer")
@@ -67,7 +64,7 @@ def answer(body: QuestionIn) -> dict:
 
     Le frontend appelle /retrieve puis /answer : les preuves s'affichent avant la réponse IA.
     """
-    return run_generation(run_retrieval(body.question.strip()))
+    return public_view(run_generation(run_retrieval(body.question.strip())))
 
 
 @app.post("/api/export", response_class=PlainTextResponse)

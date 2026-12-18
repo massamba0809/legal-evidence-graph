@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -130,8 +131,11 @@ def load_articles() -> list[dict]:
 # --------------------------------------------------------------------------- #
 # BM25
 # --------------------------------------------------------------------------- #
-_INDEX_CACHE: dict[int, tuple[BM25Okapi, list[list[str]]]] = {}
-_VOCAB_CACHE: dict[int, frozenset[str]] = {}
+# Index par corpus : (bm25, documents tokenisés, vocabulaire). Protégé par un verrou : l'API sert plusieurs
+# requêtes en parallèle (threads), un index ne doit jamais être lu pendant qu'il est remplacé.
+_INDEX_CACHE: dict[int, tuple[BM25Okapi, list[list[str]], frozenset[str]]] = {}
+_INDEX_LOCK = threading.Lock()
+_INDEX_MAX = 4
 
 # Statuts d'un texte qui n'est peut-être plus en vigueur (cf. ingestion : abrogation détectée).
 REPEALED_STATUSES = ("possibly_repealed", "repealed")
@@ -139,26 +143,36 @@ REPEALED_STATUSES = ("possibly_repealed", "repealed")
 REPEALED_RANK_FACTOR = 0.8
 
 
+def _corpus_key(articles: list[dict]) -> int:
+    return hash(tuple((a.get("article_id"), len(a.get("content") or "")) for a in articles))
+
+
+def _build(articles: list[dict]) -> tuple[BM25Okapi, list[list[str]], frozenset[str]]:
+    key = _corpus_key(articles)
+    with _INDEX_LOCK:
+        entry = _INDEX_CACHE.get(key)
+        if entry is None:
+            docs = [
+                tokenize(f"{a.get('content', '')} {a.get('article_title', '')}") or ["_vide_"]
+                for a in articles
+            ]
+            entry = (BM25Okapi(docs), docs, frozenset(t for d in docs for t in d))
+            if len(_INDEX_CACHE) >= _INDEX_MAX:
+                _INDEX_CACHE.pop(next(iter(_INDEX_CACHE)))
+            _INDEX_CACHE[key] = entry
+    return entry
+
+
 def _index(articles: list[dict]) -> tuple[BM25Okapi, list[list[str]]]:
-    key = hash(tuple(a.get("article_id") for a in articles))
-    if key not in _INDEX_CACHE:
-        docs = [
-            tokenize(f"{a.get('content', '')} {a.get('article_title', '')}") or ["_vide_"]
-            for a in articles
-        ]
-        _INDEX_CACHE.clear()
-        _VOCAB_CACHE.clear()
-        _INDEX_CACHE[key] = (BM25Okapi(docs), docs)
-        _VOCAB_CACHE[key] = frozenset(t for d in docs for t in d)
-    return _INDEX_CACHE[key]
+    bm25, docs, _ = _build(articles)
+    return bm25, docs
 
 
 def unknown_terms(question: str, articles: list[dict]) -> list[str]:
     """Termes de la question absents de TOUT le corpus (signe d'un sujet hors corpus ou d'un mot familier)."""
     if not articles:
         return []
-    _index(articles)
-    vocab = _VOCAB_CACHE[hash(tuple(a.get("article_id") for a in articles))]
+    vocab = _build(articles)[2]
     return sorted({t for t in tokenize(question) if t not in vocab})
 
 

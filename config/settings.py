@@ -87,12 +87,21 @@ PROMPT_GUARD_API = os.getenv("PROMPT_GUARD_API", "vllm").lower()  # vllm | tei |
 PROMPT_GUARD_THRESHOLD = float(os.getenv("PROMPT_GUARD_THRESHOLD", "0.5"))
 GUARD_API_KEY = os.getenv("GUARD_API_KEY", "") or LLM_API_KEY
 GUARD_TIMEOUT = float(os.getenv("GUARD_TIMEOUT", "20"))
-# open : garde-fou en panne -> on continue avec un avertissement ; closed : la requête est bloquée.
-GUARD_FAIL_MODE = os.getenv("GUARD_FAIL_MODE", "open").lower()
 # Catégories Llama Guard tolérées. S6 = « conseil spécialisé » (juridique) : c'est l'objet même de l'outil,
 # qui ne donne que de l'information sourcée avec avertissement. Les autres catégories bloquent.
 GUARD_TOLERATED_CATEGORIES = [c.strip().upper() for c in os.getenv("GUARD_TOLERATED_CATEGORIES", "S6").split(",")
                               if c.strip()]
+
+
+# Score Prompt Guard à partir duquel une question est « suspecte » (risque LOW) sans être bloquée.
+PROMPT_GUARD_LOW_THRESHOLD = float(os.getenv("PROMPT_GUARD_LOW_THRESHOLD", "0.2"))
+
+# Classifieur d'intention de sécurité (services/security) : "llm" (modèle LLM_* par défaut) ou "off".
+# Sans lui, la génération LLM est désactivée par précaution (mode restreint : extraits exacts).
+SECURITY_JUDGE = os.getenv("SECURITY_JUDGE", "llm").lower()
+SECURITY_JUDGE_MODEL = os.getenv("SECURITY_JUDGE_MODEL", "") or LLM_MODEL
+SECURITY_DOC_CHARS = int(os.getenv("SECURITY_DOC_CHARS", "1500"))  # texte de chaque document analysé
+SECURITY_AUDIT_FILE = Path(os.getenv("SECURITY_AUDIT_FILE", ROOT_DIR / "data" / "security" / "audit.jsonl"))
 
 
 def llama_guard_configured() -> bool:

@@ -153,3 +153,13 @@ def test_repealed_articles_are_flagged():
     assert ev["content"] == art["content"]
     assert any("POSSIBLEMENT ABROGÉ par CODE_TRAVAIL_2026" in w for w in pack["warnings"])
     assert any("OCR" in w for w in pack["warnings"])
+
+
+def test_search_is_thread_safe_across_corpora():
+    """Plusieurs requêtes simultanées, sur des corpus différents, ne doivent jamais lire un index en cours de remplacement."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    variants = [ARTICLES[: n] for n in range(3, 9)]
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda arts: search_articles("préavis licenciement", arts), variants * 10))
+    assert len(results) == 60

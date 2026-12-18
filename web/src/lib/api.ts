@@ -77,7 +77,8 @@ export interface AnswerResult {
   model: string | null
   cached?: boolean
   model_says_insufficient?: boolean
-  blocked_stage?: 'input' | 'output'
+  blocked_stage?: 'input' | 'context' | 'output'
+  security?: SecurityNotice
   rejected_citations: { evidence_id?: string; article_number?: string; quote?: string; reason: string }[]
 }
 
@@ -88,15 +89,13 @@ export interface TraceStep {
   status: 'ok' | 'warning' | 'error'
 }
 
-export interface GuardVerdict {
-  detector: string
-  stage: 'input' | 'output'
-  status: 'pass' | 'blocked' | 'tolerated' | 'error' | 'disabled'
-  label: string
-  score: number | null
-  categories: { code: string; name: string; tolerated: boolean }[]
-  detail: string
-  ms: number
+/** Message de sécurité public : jamais de score ni de nom de détecteur. */
+export interface SecurityNotice {
+  status: 'clear' | 'notice' | 'refused'
+  title: string
+  message: string
+  notices: string[]
+  incident_id: string | null
 }
 
 export interface Run {
@@ -107,7 +106,7 @@ export interface Run {
   evidence_pack: EvidencePack
   result: AnswerResult | null
   trace: TraceStep[]
-  guardrails?: { input: GuardVerdict[]; output: GuardVerdict | null }
+  security?: SecurityNotice | null
 }
 
 export interface Status {
@@ -118,7 +117,7 @@ export interface Status {
   search_mode: string
   examples: string[]
   relation_types: string[]
-  guards?: { llama_guard: string | null; prompt_guard: string | null; fail_mode: string; tolerated: string[] }
+  protection?: 'active' | 'restricted'
 }
 
 async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {

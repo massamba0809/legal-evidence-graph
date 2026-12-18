@@ -9,7 +9,8 @@ Assistant d'information juridique en droit du travail sénégalais. Le parcours 
 ### Interface de présentation (React), recommandée
 
 ```bash
-./start.sh        # installe si besoin, compile React, démarre l'API → http://localhost:8000
+./start.sh        # interface web-ui (par défaut) → http://localhost:8000
+UI=web ./start.sh # interface web/ de secours
 ```
 
 Prérequis : Python 3.11+ et Node 20+. Copier `.env.example` en `.env` et renseigner `LLM_API_KEY`, `LLM_BASE_URL` et `LLM_MODEL`.

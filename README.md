@@ -6,12 +6,32 @@ Assistant d'information juridique en droit du travail sénégalais. Le parcours 
 
 ## Lancer
 
+### Interface de présentation (React), recommandée
+
 ```bash
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env      # facultatif : renseigner LLM_API_KEY / LLM_BASE_URL / LLM_MODEL
+./start.sh        # installe si besoin, compile React, démarre l'API → http://localhost:8000
+```
+
+Prérequis : Python 3.11+ et Node 20+. Copier `.env.example` en `.env` et renseigner `LLM_API_KEY`, `LLM_BASE_URL` et `LLM_MODEL`.
+
+En développement, avec rechargement à chaud :
+
+```bash
+.venv/bin/uvicorn api.server:app --port 8000 --reload   # terminal 1
+cd web && npm run dev                                   # terminal 2 → http://localhost:5173
+```
+
+### Interface Streamlit (secours)
+
+```bash
 streamlit run app.py
-python -m pytest -q       # tests de fumée
+```
+
+### Tests
+
+```bash
+python -m pytest -q          # pipeline Python
+cd web && npm test           # interface React (jsdom, réponses réelles de l'API en fixtures)
 ```
 
 ## Avant la démo : préchauffer le cache
@@ -35,7 +55,9 @@ Le script vérifie l'API, puis classe chaque question : ✅ PRÊT · ⚠️ À R
 | `services/evidence_builder.py` | Fusion, dédoublonnage, texte original intact, statut vérifié ou non, suffisance des preuves |
 | `generation/answer_generator.py` | LLM compatible OpenAI, citations confrontées mot pour mot au texte source, fallback sans LLM, refus sans preuves |
 | `services/pipeline.py` | Orchestration et trace d'exécution |
-| `ui/` + `app.py` | Interface Streamlit et graphe Plotly |
+| `api/server.py` | API FastAPI : `/api/status`, `/api/retrieve` (rapide), `/api/answer` (LLM), `/api/export` ; sert aussi `web/dist` |
+| `web/` | Interface React + Framer Motion : preuves et graphe affichés avant la réponse IA, graphe SVG animé, export |
+| `ui/` + `app.py` | Interface Streamlit (secours) et graphe Plotly |
 
 ## Données
 

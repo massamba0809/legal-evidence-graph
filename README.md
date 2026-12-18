@@ -1,0 +1,58 @@
+# LEGAL EVIDENCE GRAPH
+
+> Explorez les preuves. Comprenez les relations. Vérifiez les fondements juridiques.
+
+Assistant d'information juridique en droit du travail sénégalais. Le parcours est le suivant : question → recherche BM25 → relations Neo4j → dossier de preuves → réponse IA vérifiée → citations → graphe. **No evidence, no answer.**
+
+## Lancer
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env      # facultatif : renseigner LLM_API_KEY / LLM_BASE_URL / LLM_MODEL
+streamlit run app.py
+python -m pytest -q       # tests de fumée
+```
+
+## Architecture
+
+| Module | Rôle |
+|---|---|
+| `retrieval/search.py` | Normalisation FR (accents, mots vides, racinisation légère), BM25, seuils anti-bruit, chargement de `data/processed/` |
+| `services/graph_adapter.py` | **Interface avec `graph/` (coéquipier)** : importe `retrieve_related` / `get_references`, normalise, tolère l'indisponibilité de Neo4j |
+| `services/evidence_builder.py` | Fusion, dédoublonnage, texte original intact, statut vérifié ou non, suffisance des preuves |
+| `generation/answer_generator.py` | LLM compatible OpenAI, citations confrontées mot pour mot au texte source, fallback sans LLM, refus sans preuves |
+| `services/pipeline.py` | Orchestration et trace d'exécution |
+| `ui/` + `app.py` | Interface Streamlit et graphe Plotly |
+
+## Données
+
+- `data/processed/*.json|*.jsonl` : corpus réel (liste d'articles, ou `{"articles": [...]}`), au contrat défini dans `retrieval/search.py`. Il est utilisé automatiquement dès qu'il n'est pas vide.
+- `data/demo/` : **corpus et relations FICTIFS** servant à tester l'application sans données réelles. Ils sont signalés partout dans l'UI comme données de démonstration, et les relations de démo ne sont jamais mélangées à un corpus réel.
+
+## Intégration Neo4j (pour `graph/`)
+
+L'adaptateur cherche `retrieve_related` / `get_references` dans `GRAPH_MODULE`, sinon dans `graph.queries`, `graph.neo4j_queries`, `graph.retrieval`, `graph.graph_queries` et enfin `graph`. Chaque élément retourné doit idéalement contenir :
+
+```python
+{
+  "source_article_id": "...", "target_article_id": "...",
+  "relation_type": "REFERENCES|EXCEPTS|COMPLEMENTS|AMENDS|REPEALS",
+  "verified": False,                 # True uniquement si la relation a été validée
+  # optionnel : champs de l'article lié (content, pdf_page, ...) ; sinon ils sont complétés depuis le corpus
+}
+```
+
+Les variantes `type`, `source`/`target`, `from_id`/`to_id` et `{"article": {...}, "relation": {...}}` sont aussi acceptées. Toute exception (Neo4j arrêté, par exemple) est captée : l'application continue sans relations sur le corpus réel.
+
+## Garde-fous
+
+- Aucune clé API dans le code : tout passe par les variables d'environnement.
+- Une citation du LLM absente du texte source est rejetée et signalée. Une réponse IA sans aucune citation vérifiable bascule en mode extraits.
+- Sans article retrouvé, aucune réponse n'est générée (le LLM n'est même pas appelé).
+- Le score BM25 et le nombre de preuves ne sont jamais présentés comme des indicateurs de validité juridique.
+
+## Limites connues / P2
+
+- La racinisation est volontairement simple. Embeddings et recherche hybride ne sont pas encore implémentés.
+- La disposition du graphe est en cercles concentriques, ce qui suffit pour les petits dossiers de preuves.

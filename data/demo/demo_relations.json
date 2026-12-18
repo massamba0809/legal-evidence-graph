@@ -1,0 +1,9 @@
+{
+  "_notice": "RELATIONS DE DÉMONSTRATION — utilisées uniquement avec le corpus de démonstration, quand le module graph/ du coéquipier n'est pas disponible.",
+  "relations": [
+    {"source_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D03", "target_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D04", "relation_type": "REFERENCES", "status": "demo"},
+    {"source_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D05", "target_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D04", "relation_type": "EXCEPTS", "status": "demo"},
+    {"source_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D07", "target_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D06", "relation_type": "COMPLEMENTS", "status": "demo"},
+    {"source_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D08", "target_article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D04", "relation_type": "COMPLEMENTS", "status": "demo"}
+  ]
+}

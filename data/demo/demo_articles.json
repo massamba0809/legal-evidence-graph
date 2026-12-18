@@ -1,0 +1,93 @@
+{
+  "_notice": "CORPUS DE DÉMONSTRATION — textes rédigés pour tester l'application. Ce ne sont PAS les articles officiels du Code du travail du Sénégal. Ne jamais les utiliser comme source juridique. Remplacé automatiquement dès que data/processed/ contient des articles.",
+  "articles": [
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D01",
+      "article_number": "D1",
+      "content": "[TEXTE DE DÉMONSTRATION] Au titre de ses obligations, l'employeur est tenu de fournir au travailleur le travail convenu, de lui verser le salaire et les accessoires dus, et de veiller à la sécurité et à la santé du travailleur sur le lieu de travail.",
+      "pdf_page": 1,
+      "source_url": "demo://corpus/article-D1",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D02",
+      "article_number": "D2",
+      "content": "[TEXTE DE DÉMONSTRATION] Le travailleur doit exécuter personnellement le travail convenu, respecter les instructions de l'employeur et le règlement intérieur de l'entreprise.",
+      "pdf_page": 1,
+      "source_url": "demo://corpus/article-D2",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D03",
+      "article_number": "D3",
+      "content": "[TEXTE DE DÉMONSTRATION] Le licenciement d'un travailleur doit reposer sur un motif légitime. L'employeur qui envisage un licenciement doit notifier sa décision par écrit en précisant le motif, sous réserve du préavis prévu à l'article D4.",
+      "pdf_page": 2,
+      "source_url": "demo://corpus/article-D3",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D04",
+      "article_number": "D4",
+      "content": "[TEXTE DE DÉMONSTRATION] La rupture du contrat de travail à durée indéterminée à l'initiative de l'une des parties est subordonnée à un préavis donné par écrit. La durée du préavis est fixée par les conventions collectives.",
+      "pdf_page": 2,
+      "source_url": "demo://corpus/article-D4",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D05",
+      "article_number": "D5",
+      "content": "[TEXTE DE DÉMONSTRATION] Par dérogation à l'article D4, le préavis n'est pas exigé en cas de faute lourde du travailleur, sous réserve de l'appréciation de la juridiction compétente quant à la gravité de la faute.",
+      "pdf_page": 3,
+      "source_url": "demo://corpus/article-D5",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D06",
+      "article_number": "D6",
+      "content": "[TEXTE DE DÉMONSTRATION] Le travailleur acquiert droit au congé payé à la charge de l'employeur à raison d'une durée déterminée par mois de service effectif.",
+      "pdf_page": 4,
+      "source_url": "demo://corpus/article-D6",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D07",
+      "article_number": "D7",
+      "content": "[TEXTE DE DÉMONSTRATION] La durée du congé prévue à l'article D6 est augmentée en fonction de l'ancienneté du travailleur dans l'entreprise, selon des modalités précisées par voie réglementaire.",
+      "pdf_page": 4,
+      "source_url": "demo://corpus/article-D7",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    },
+    {
+      "document_id": "DEMO_CODE_TRAVAIL",
+      "article_id": "DEMO_CODE_TRAVAIL_ARTICLE_D08",
+      "article_number": "D8",
+      "content": "[TEXTE DE DÉMONSTRATION] Pendant la durée du préavis, l'employeur et le travailleur sont tenus au respect de toutes les obligations réciproques qui leur incombent.",
+      "pdf_page": 3,
+      "source_url": "demo://corpus/article-D8",
+      "document_title": "[DÉMO] Corpus fictif inspiré du droit du travail",
+      "document_type": "demo",
+      "status": "demo"
+    }
+  ]
+}

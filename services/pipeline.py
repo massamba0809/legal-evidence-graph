@@ -44,7 +44,7 @@ def run_pipeline(question: str, top_k: int | None = None) -> dict:
 
     t = time.perf_counter()
     result = generate_answer(question, pack)
-    mode_label = {"llm": f"LLM ({result.get('model')})", "fallback": "mode dégradé (extraits)",
+    mode_label = {"llm": f"LLM ({result.get('model')}{', réponse en cache' if result.get('cached') else ''})", "fallback": "mode dégradé (extraits)",
                   "no_evidence": "refus — NO EVIDENCE, NO ANSWER"}[result["generation_mode"]]
     step("Génération de la réponse", f"Mode : {mode_label}. {len(result['citations'])} citation(s) vérifiée(s).",
          t, "ok" if result["generation_mode"] == "llm" else "warning")

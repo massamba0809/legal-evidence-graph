@@ -7,6 +7,7 @@ Modes (champ `generation_mode`) :
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -170,13 +171,45 @@ def _call_llm(question: str, pack: dict) -> tuple[dict, dict[str, dict]]:
         ensure_ascii=False,
         indent=1,
     )
+    key = hashlib.sha256(f"{settings.LLM_MODEL}\n{SYSTEM_PROMPT}\n{user_msg}".encode()).hexdigest()
+    cache = _load_cache()
+    if key in cache:
+        return {**cache[key], "_cached": True}, by_eid
+
     client = OpenAI(api_key=settings.LLM_API_KEY, base_url=settings.LLM_BASE_URL, timeout=settings.LLM_TIMEOUT)
     resp = client.chat.completions.create(
         model=settings.LLM_MODEL,
         temperature=settings.LLM_TEMPERATURE,
         messages=[{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_msg}],
     )
-    return _parse_json(resp.choices[0].message.content or ""), by_eid
+    raw = _parse_json(resp.choices[0].message.content or "")
+    _save_cache(key, raw)
+    return raw, by_eid
+
+
+def _cache_path():
+    return settings.CACHE_DIR / "llm_answers.json"
+
+
+def _load_cache() -> dict:
+    if not settings.LLM_CACHE:
+        return {}
+    try:
+        return json.loads(_cache_path().read_text("utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _save_cache(key: str, raw: dict) -> None:
+    if not settings.LLM_CACHE:
+        return
+    try:
+        cache = _load_cache()
+        cache[key] = raw
+        settings.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        _cache_path().write_text(json.dumps(cache, ensure_ascii=False), "utf-8")
+    except OSError as exc:
+        log.warning("Cache LLM non écrit : %s", exc)
 
 
 def _validate(raw: dict, by_eid: dict[str, dict]) -> tuple[list[dict], list[dict]]:
@@ -228,5 +261,6 @@ def generate_answer(question: str, evidence_pack: dict) -> dict:
         "limitations": limitations,
         "generation_mode": "llm",
         "model": settings.LLM_MODEL,
+        "cached": bool(raw.get("_cached")),
         "rejected_citations": rejected,
     }

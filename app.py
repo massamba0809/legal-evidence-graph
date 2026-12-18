@@ -70,7 +70,8 @@ if analyse or st.session_state.pop("run", False):
     if not st.session_state.question.strip():
         st.warning("Saisissez une question.")
     else:
-        with st.status("Analyse en cours…", expanded=False) as status:
+        wait = " La génération IA peut prendre jusqu'à une minute." if settings.llm_configured() else ""
+        with st.status(f"Analyse en cours…{wait}", expanded=False) as status:
             st.write("Recherche documentaire et classement BM25…")
             out = run_pipeline(st.session_state.question.strip())
             st.write("Relations, dossier de preuves et génération terminés.")

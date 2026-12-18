@@ -27,7 +27,9 @@ DATA_MODE = os.getenv("DATA_MODE", "auto").lower()
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "") or None
 LLM_MODEL = os.getenv("LLM_MODEL", "")
-LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "45"))
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "180"))  # Muse Glimmer (raisonnement) : 35-95 s/réponse
+# Cache disque des réponses LLM (clé = modèle + prompt + question + preuves exactes)
+LLM_CACHE = os.getenv("LLM_CACHE", "1") == "1"
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
 
 # Module Python du coéquipier exposant retrieve_related / get_references.

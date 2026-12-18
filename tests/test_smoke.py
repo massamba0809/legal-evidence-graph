@@ -5,11 +5,13 @@ os.environ["DATA_MODE"] = "demo"
 os.environ["LLM_API_KEY"] = ""
 os.environ["GRAPH_MODULE"] = "module_inexistant_pour_test"
 os.environ["EMBEDDING_BACKEND"] = "none"
+os.environ["LLM_CACHE"] = "0"
 
 from config import settings  # noqa: E402
 
 settings.DATA_MODE, settings.LLM_API_KEY, settings.GRAPH_MODULE = "demo", "", "module_inexistant_pour_test"
 settings.EMBEDDING_BACKEND = "none"
+settings.LLM_CACHE = False
 
 from generation import answer_generator as gen  # noqa: E402
 from retrieval.search import load_articles, search_articles  # noqa: E402

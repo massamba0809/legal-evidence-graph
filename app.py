@@ -9,6 +9,7 @@ import streamlit as st
 from config import settings
 from retrieval.embeddings import get_embedder
 from retrieval.search import load_corpus, search_articles
+from services.export import build_markdown, export_filename
 from services.pipeline import run_generation, run_retrieval
 from ui import components as ui
 from ui.graph_visualizer import RELATION_STYLE, build_graph_figure
@@ -114,6 +115,21 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
+def answer_block(out: dict) -> None:
+    """Réponse + export du dossier de preuves complet."""
+    ui.render_answer(out["result"])
+    st.download_button(
+        "Télécharger le dossier de preuves (.md)",
+        data=build_markdown(out),
+        file_name=export_filename(out["question"]),
+        mime="text/markdown",
+        icon=":material/download:",
+        on_click="ignore",
+        key="export",
+        help="Question, réponse, textes intégraux des articles, relations, limites et trace d'exécution.",
+    )
+
 # --------------------------------------------------------------------------- #
 # Réponse IA : lente (30 s à 1 min 30 avec Muse Glimmer), donc exécutée EN DERNIER.
 # Preuves, graphe et trace sont déjà affichés ; la réponse remplit son emplacement réservé.
@@ -127,10 +143,10 @@ if out:
         with answer_slot.skeleton(height=220):
             with st.spinner(msg):
                 run_generation(out)
-            ui.render_answer(out["result"])
+            answer_block(out)
     else:
         with answer_slot:
-            ui.render_answer(out["result"])
+            answer_block(out)
     trace_slot.container().markdown(ui.trace_html(out["trace"]), unsafe_allow_html=True)
     with lim_slot.container():
         ui.render_limitations(out["result"])

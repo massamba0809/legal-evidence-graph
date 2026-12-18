@@ -115,3 +115,18 @@ def test_hybrid_semantic_guard(monkeypatch):
 
     res, _ = hybrid.hybrid_search("Quelle est la recette du thiéboudienne ?", ARTICLES, 5)
     assert res == []
+
+
+def test_export_keeps_original_text_and_sources():
+    from services.export import build_markdown, export_filename
+
+    out = run_pipeline("Dans quels cas un préavis peut-il ne pas être exigé ?")
+    md = build_markdown(out)
+    for ev in out["evidence_pack"]["evidence"]:
+        assert ev["content"] in md.replace("> ", "")  # texte intégral, inchangé
+        assert ev["source_url"] in md
+    assert "EXCEPTS" in md and "DÉMONSTRATION" in md
+    assert export_filename("Préavis : faute lourde ?").endswith("_preavis-faute-lourde.md")
+
+    refused = build_markdown(run_pipeline("Quelle est la recette du thiéboudienne ?"))
+    assert "NO EVIDENCE, NO ANSWER" in refused and "Aucune preuve documentaire" in refused

@@ -1,0 +1,17 @@
+{
+  "relations": [
+    {
+      "source_document_id": "CODE_TRAVAIL_2026",
+      "target_document_id": "CODE_TRAVAIL_1997",
+      "relation_type": "REPEALS",
+      "source_method": "regex",
+      "confidence": 1.0,
+      "validation_status": "to_verify",
+      "evidence_text": "Abrogation La présente loi abroge la loi n° 97-17 du 1°\" décembre 1997 portant Code du Travail.",
+      "evidence_article_id": "CODE_TRAVAIL_2026_ARTICLE_462",
+      "evidence_page": 130,
+      "raw_citation": "abroge la loi n° 97-17",
+      "source_quality": "ocr"
+    }
+  ]
+}

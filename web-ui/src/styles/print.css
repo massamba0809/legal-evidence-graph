@@ -1,0 +1,22 @@
+/* Impression / export PDF : le dossier de réponse seul, lisible en noir et blanc, références complètes. */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .no-print, header[data-app-header], nav[data-history], aside[data-right-panel], [data-action-bar], [data-splash],
+  [data-avatar], [data-toast] { display: none !important; }
+  main { padding: 0 !important; margin: 0 !important; max-width: none !important; overflow: visible !important; }
+  [data-print-only] { display: block !important; }
+  [data-dossier] { break-inside: auto; border: none !important; box-shadow: none !important; }
+  [data-dossier] + [data-dossier] { break-before: page; }
+  [data-collapsible-content] { display: block !important; height: auto !important; }
+  .card { box-shadow: none !important; border-color: #999 !important; }
+  .legal-text { font-size: 11pt; }
+  [data-alert] { border: 1.5pt solid #000 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+  [data-citation] { break-inside: avoid; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; color: #333; }
+}
+[data-print-only] { display: none; }
+@media print {
+  [data-shell] { height: auto !important; overflow: visible !important; display: block !important; }
+  [data-scroll] { overflow: visible !important; height: auto !important; }
+}

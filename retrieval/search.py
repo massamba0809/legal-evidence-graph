@@ -41,6 +41,9 @@ STOPWORDS = set(
     dont lorsque lors si sans sous entre tout tous toute toutes autre autres cas fait faire
     ainsi aussi plus moins tres bien selon cela ceci celui celle ceux celles leur quand
     article articles alinea code loi present presente dispositions disposition
+    combien pourquoi quoi puis dois faut est-ce existe
+    encadre encadrent encadrer regit regissent regir prevoit prevoient prevoir concerne concernent traite traitent
+    parle parlent disent
     """.split()
 )
 
@@ -128,6 +131,12 @@ def load_articles() -> list[dict]:
 # BM25
 # --------------------------------------------------------------------------- #
 _INDEX_CACHE: dict[int, tuple[BM25Okapi, list[list[str]]]] = {}
+_VOCAB_CACHE: dict[int, frozenset[str]] = {}
+
+# Statuts d'un texte qui n'est peut-être plus en vigueur (cf. ingestion : abrogation détectée).
+REPEALED_STATUSES = ("possibly_repealed", "repealed")
+# Préférence de classement pour le droit en vigueur : le score affiché reste le score BM25 brut.
+REPEALED_RANK_FACTOR = 0.8
 
 
 def _index(articles: list[dict]) -> tuple[BM25Okapi, list[list[str]]]:
@@ -138,8 +147,19 @@ def _index(articles: list[dict]) -> tuple[BM25Okapi, list[list[str]]]:
             for a in articles
         ]
         _INDEX_CACHE.clear()
+        _VOCAB_CACHE.clear()
         _INDEX_CACHE[key] = (BM25Okapi(docs), docs)
+        _VOCAB_CACHE[key] = frozenset(t for d in docs for t in d)
     return _INDEX_CACHE[key]
+
+
+def unknown_terms(question: str, articles: list[dict]) -> list[str]:
+    """Termes de la question absents de TOUT le corpus (signe d'un sujet hors corpus ou d'un mot familier)."""
+    if not articles:
+        return []
+    _index(articles)
+    vocab = _VOCAB_CACHE[hash(tuple(a.get("article_id") for a in articles))]
+    return sorted({t for t in tokenize(question) if t not in vocab})
 
 
 def search_articles(question: str, articles: list[dict], top_k: int = 5) -> list[dict]:
@@ -176,7 +196,19 @@ def search_articles(question: str, articles: list[dict], top_k: int = 5) -> list
 
     if not scored:
         return []
-    scored.sort(key=lambda x: x[0], reverse=True)
+
+    def rank(item):  # le droit en vigueur passe devant un texte possiblement abrogé
+        score, _, art = item
+        return score * (REPEALED_RANK_FACTOR if art.get("status") in REPEALED_STATUSES else 1.0)
+
+    scored.sort(key=rank, reverse=True)
+
+    # Garde-fou hors corpus : un terme de la question n'existe nulle part dans le corpus ET le meilleur
+    # article ne partage qu'un seul terme avec elle (« taux de TVA » -> seul « taux » correspond).
+    unknown = unknown_terms(question, articles) if len(articles) >= settings.OOV_GUARD_MIN_ARTICLES else []
+    if unknown and len({t for t in scored[0][1] if not t.startswith("article ")}) <= 1:
+        return []
+
     best = scored[0][0]
     cutoff = max(settings.BM25_MIN_SCORE, best * settings.BM25_RELATIVE_CUTOFF)
 

@@ -44,7 +44,7 @@ def status() -> dict:
         "llm_configured": settings.llm_configured(),
         "llm_model": settings.LLM_MODEL or None,
         "search_mode": f"Hybride BM25 + {embedder.name.split('/')[-1]}" if embedder else "BM25",
-        "examples": covered,
+        "examples": covered[:5],
         "relation_types": list(RELATION_TYPES),
     }
 

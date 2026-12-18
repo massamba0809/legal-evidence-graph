@@ -92,12 +92,13 @@ def _normalize_item(item: dict, anchor_id: str | None, corpus_by_id: dict[str, d
     related_id = target if source == anchor_id else source if target == anchor_id else (other or target)
     article = dict(corpus_by_id.get(related_id, {}))
     for k in ("document_id", "article_id", "article_number", "content", "pdf_page",
-              "source_url", "document_title", "document_type", "status"):
+              "source_url", "document_title", "document_type", "status", "repealed_by", "source_quality"):
         if art.get(k) not in (None, "") and k not in article:
             article[k] = art[k]
     article.setdefault("article_id", related_id)
 
-    verified = rel.get("verified") is True or str(rel.get("relation_status", rel.get("status", ""))).lower() == "verified"
+    verified = rel.get("verified") is True or str(
+        rel.get("validation_status", rel.get("relation_status", ""))).lower() == "verified"
     rel_status = "demo" if origin == "demo" else ("verified" if verified else "to_verify")
     article["relation"] = {
         "source_article_id": source,
@@ -105,6 +106,10 @@ def _normalize_item(item: dict, anchor_id: str | None, corpus_by_id: dict[str, d
         "relation_type": rtype,
         "status": rel_status,
         "origin": origin,
+        "backend": rel.get("backend") or origin,  # neo4j | json_fallback | demo
+        "source_method": rel.get("source_method"),
+        "confidence": rel.get("confidence"),
+        "evidence_text": rel.get("evidence_text"),
     }
     return article
 
@@ -140,7 +145,12 @@ def get_related_articles(article_ids: list[str], corpus: list[dict], corpus_sour
                         norm = _normalize_item(item, aid, corpus_by_id, "neo4j")
                         if norm:
                             out.append(norm)
-            return out, GraphStatus(True, "neo4j", f"Relations Neo4j via `{mod_name}` ({len(out)} trouvées).")
+            backends = {a["relation"]["backend"] for a in out}
+            if "json_fallback" in backends and "neo4j" not in backends:
+                return out, GraphStatus(True, "json_fallback",
+                                        f"Neo4j injoignable — relations lues par `{mod_name}` dans data/processed/ "
+                                        f"(secours JSON, mêmes relations extraites) : {len(out)} trouvée(s).")
+            return out, GraphStatus(True, "neo4j", f"Relations Neo4j via `{mod_name}` ({len(out)} trouvée(s)).")
         except Exception as exc:
             log.warning("Neo4j indisponible : %s", exc)
             status_msg = f"Neo4j indisponible ({exc.__class__.__name__}) — "

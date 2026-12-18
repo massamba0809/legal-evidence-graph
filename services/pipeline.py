@@ -12,7 +12,7 @@ import time
 from config import settings
 from generation.answer_generator import generate_answer
 from retrieval.hybrid import hybrid_search
-from retrieval.search import load_corpus
+from retrieval.search import load_corpus, unknown_terms
 from services.evidence_builder import build_evidence
 from services.graph_adapter import get_related_articles
 
@@ -43,6 +43,10 @@ def run_retrieval(question: str, top_k: int | None = None) -> dict:
 
     t = time.perf_counter()
     pack = build_evidence(question, retrieved, related)
+    pack["unknown_terms"] = unknown_terms(question, corpus) if len(corpus) >= settings.OOV_GUARD_MIN_ARTICLES else []
+    if pack["unknown_terms"]:
+        pack["warnings"].insert(0, "Termes absents de tout le corpus : « " + " », « ".join(pack["unknown_terms"])
+                                + " ». Reformulez avec le vocabulaire juridique si besoin (ex. « employeur »).")
     _step(trace, "Construction des preuves",
           f"{pack['evidence_count']} preuve(s) ({pack['retrieved_count']} retrouvée(s), "
           f"{pack['related_count']} liée(s)), {len(pack['graph_relations'])} relation(s). "

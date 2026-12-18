@@ -1,0 +1,117 @@
+{
+  "_notice": "Registre de provenance des PDF de data/documents/ (file_name = chemin relatif, séparateur /). Les champs à null sont INCONNUS : les compléter, ne jamais les inventer. Les métadonnées des PDF scannés ne viennent que du nom de fichier tant qu'ils n'ont pas été lus (OCR).",
+  "documents": [
+    {
+      "file_name": "DOCUMENT JURIDIQUE/TRAVAIL/code-travail-senegal.pdf",
+      "document_id": "CODE_TRAVAIL_1997",
+      "title": "Code du travail du Sénégal",
+      "document_type": "code",
+      "number": "97-17",
+      "publication_date": "1997-12-01",
+      "effective_date": null,
+      "source_url": null,
+      "publisher": "JURISCONSULT (bibliothèque juridique numérique) — compilation non officielle",
+      "retrieved_at": "2026-12-18",
+      "status": "to_verify",
+      "version_note": "Version consolidée non officielle (PDF généré par TCPDF le 2018-05-29). Les articles L.49 et L.76 bis portent la mention « Loi 2015-04 du 12 février 2015 ». Le numéro de loi 97-17 du 1er décembre 1997 n'est pas imprimé dans le PDF (référence externe, à vérifier). Le corpus contient aussi un PDF scanné nommé « loi-2026-19-portant-code-du-travail » : si un nouveau Code du travail a été adopté, ce texte de 1997 peut ne plus être en vigueur. À confronter au Journal officiel.",
+      "quality_notes": [
+        "PDF textuel, 78 pages",
+        "Page 1 vide, page 2 : mentions de l'éditeur (ignorées)",
+        "URL d'origine du téléchargement inconnue : à compléter"
+      ]
+    },
+    {
+      "file_name": "DOCUMENT JURIDIQUE/SECURITE SOCIAL/JO-7932-du-18-septembre-2026.pdf",
+      "document_id": "CODE_SECURITE_SOCIALE_2026",
+      "title": "Code de la Sécurité sociale (Loi n° 2026-19 du 03 septembre 2026)",
+      "document_type": "code",
+      "number": "2026-19",
+      "publication_date": "2026-09-18",
+      "effective_date": null,
+      "source_url": null,
+      "publisher": "Journal officiel de la République du Sénégal, n° 7932 (numéro spécial) — Imprimerie nationale",
+      "retrieved_at": "2026-12-18",
+      "status": "to_verify",
+      "version_note": "Publication au Journal officiel. Loi adoptée par l'Assemblée nationale le 18 août 2026, promulguée le 03 septembre 2026. Selon son dernier article, elle abroge la loi n° 73-37 du 31 juillet 1973 portant Code de la Sécurité sociale et la loi n° 75-50 du 03 avril 1975 (textes absents du corpus). Date d'entrée en vigueur non vérifiée.",
+      "quality_notes": [
+        "PDF textuel, 46 pages, mise en page sur deux colonnes (réordonnée à l'extraction)",
+        "Mots coupés en fin de ligne recollés",
+        "URL d'origine inconnue : à compléter"
+      ]
+    },
+    {
+      "file_name": "DOCUMENT JURIDIQUE/convention/JO-7276-du-29-fevrier-2020.pdf",
+      "document_id": "CCN_SECURITE_PRIVEE_2019",
+      "title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+      "document_type": "convention_collective",
+      "number": null,
+      "publication_date": "2020-02-29",
+      "effective_date": null,
+      "source_url": null,
+      "publisher": "Journal officiel de la République du Sénégal, n° 7276 du 29 février 2020 (copie diffusée par vie-publique.sn)",
+      "retrieved_at": "2026-12-18",
+      "status": "to_verify",
+      "version_note": "Convention sectorielle (sécurité privée), datée du 17 janvier 2019 et publiée au JO du 29 février 2020. Elle ne s'applique qu'aux employeurs et salariés de ce secteur. Les annexes (classification, grille de salaires) ne sont pas extraites comme articles.",
+      "quality_notes": [
+        "PDF textuel, 26 pages, deux colonnes",
+        "Table des matières écartée ; partie non officielle (annonces) ignorée",
+        "URL d'origine inconnue : à compléter"
+      ]
+    },
+    {
+      "file_name": "DOCUMENT JURIDIQUE/TRAVAIL/loi-2026-19-portant-code-du-travail-senegal.pdf",
+      "document_id": "CODE_TRAVAIL_2026",
+      "title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "document_type": "code",
+      "number": "2026-19",
+      "publication_date": "2026-09-03",
+      "effective_date": null,
+      "source_url": null,
+      "publisher": "Version scannée signée (pas une édition du Journal officiel)",
+      "retrieved_at": "2026-12-18",
+      "status": "to_verify",
+      "version_note": "PDF scanné, texte obtenu par OCR (Tesseract, fra). En-tête lu sur l'image : « Loi n° 2026-19 portant Code du Travail ». Adoptée par l'Assemblée nationale le 18 août 2026, signée à Dakar le 3 septembre 2026 (date utilisée comme publication_date, faute de référence au JO). L'article 462 abroge la loi n° 97-17 du 1er décembre 1997 portant Code du Travail. CONFLIT DE NUMÉRO : le JO n° 7932 du 18 septembre 2026 publie la loi n° 2026-19 portant Code de la Sécurité sociale (mêmes dates d'adoption et de signature). Numéro et publication au JO à vérifier.",
+      "quality_notes": [
+        "PDF scanné de 130 pages, une colonne : OCR de bonne qualité mais pas parfait (un premier essai d'OCR avait lu « 2026-10 »)",
+        "Les extraits doivent être relus sur le scan avant d'être cités",
+        "URL d'origine inconnue : à compléter"
+      ]
+    },
+    {
+      "file_name": "DOCUMENT JURIDIQUE/DECRET/decret-2026-2668-creation-dgcaf-senegal.pdf",
+      "document_id": "DECRET_2026_2668_DGCAF",
+      "title": "Décret n° 2026-2668 portant création et fixant les règles d'organisation et de fonctionnement de la Direction générale des Domaines, du Cadastre et des Affaires foncières (DGCAF)",
+      "document_type": "decret",
+      "number": "2026-2668",
+      "publication_date": "2026-12-04",
+      "effective_date": null,
+      "source_url": null,
+      "publisher": "Version scannée signée (Ministère de l'Économie, des Finances et du Plan)",
+      "retrieved_at": "2026-12-18",
+      "status": "to_verify",
+      "version_note": "PDF scanné, OCR. Hors droit du travail (organisation de l'administration foncière). La première page est un rapport de présentation intitulé « Projet de décret » ; le décret est signé à Dakar le 04 décembre 2026. Publication au JO non vérifiée.",
+      "quality_notes": [
+        "PDF scanné de 11 pages, OCR",
+        "Hors du domaine droit du travail"
+      ]
+    },
+    {
+      "file_name": "DOCUMENT JURIDIQUE/sante social/JO-6347-du-19-mai-2007.pdf",
+      "document_id": "JO_6347_2007_DECRETS_SST",
+      "title": "Journal officiel n° 6347 du 19 mai 2007 : décrets n° 2006-1251 à 2006-1262 du 15 novembre 2006 (santé et sécurité au travail)",
+      "document_type": "journal_officiel",
+      "number": "6347",
+      "publication_date": "2007-05-19",
+      "effective_date": null,
+      "source_url": null,
+      "publisher": "Journal officiel de la République du Sénégal (Imprimerie nationale)",
+      "retrieved_at": "2026-12-18",
+      "status": "to_verify",
+      "version_note": "Recueil de décrets d'application du Code du travail de 1997 (équipements de travail, ambiances physiques, inspection, médecine du travail, signalisation, hygiène et sécurité, dérogations à la durée du travail…). Chaque décret est un texte distinct (identifiant T<n>). Leur maintien en vigueur après le Code du travail 2026 n'est pas vérifié (l'article 461 de ce code maintient les règlements d'application non contraires).",
+      "quality_notes": [
+        "Scan ancien de 48 pages sur deux colonnes : OCR de qualité moyenne, numéros d'articles parfois mal lus (nombreux trous)",
+        "Texte à relire sur le scan avant toute citation"
+      ]
+    }
+  ]
+}

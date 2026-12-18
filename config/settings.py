@@ -51,6 +51,9 @@ BM25_RELATIVE_CUTOFF = float(os.getenv("BM25_RELATIVE_CUTOFF", "0.25"))
 # Nombre minimal d'articles retrouvés directement pour considérer les preuves suffisantes.
 MIN_EVIDENCE = int(os.getenv("MIN_EVIDENCE", "1"))
 EXCERPT_CHARS = int(os.getenv("EXCERPT_CHARS", "600"))
+# Garde-fou hors corpus (terme inconnu du corpus + un seul terme commun) : n'a de sens que sur un corpus
+# assez grand pour qu'un mot absent soit significatif.
+OOV_GUARD_MIN_ARTICLES = int(os.getenv("OOV_GUARD_MIN_ARTICLES", "100"))
 
 # Recherche hybride (optionnelle) — auto | api | local | none
 EMBEDDING_BACKEND = os.getenv("EMBEDDING_BACKEND", "auto").lower()
@@ -73,8 +76,29 @@ def llm_configured() -> bool:
 
 # Questions de démonstration (affichées dans l'UI si le corpus les couvre, préchauffées par scripts/warmup.py)
 DEMO_QUESTIONS = [
-    "Quelles sont les obligations d'un employeur ?",
-    "Quelles sont les conditions de licenciement ?",
+    # Vérifiées sur le corpus réel avec scripts/warmup.py (citations vérifiées, relations dans le graphe)
+    "Quelle est la durée légale du travail ?",
+    "Le travail des enfants est-il autorisé ?",
+    "Quelle est la durée maximale de la période d'essai ?",
+    "Combien de jours de congé maternité ?",
     "Dans quels cas un préavis peut-il ne pas être exigé ?",
-    "Quels articles encadrent les congés ?",
+    # Corpus de démonstration (affichée seulement si le corpus la couvre)
+    "Quelles sont les conditions de licenciement ?",
 ]
+
+
+# --------------------------------------------------------------------------- #
+# Ingestion & graphe Neo4j (modules ingestion/ et graph/)
+# --------------------------------------------------------------------------- #
+DOCUMENTS_DIR = Path(os.getenv("DOCUMENTS_DIR", ROOT_DIR / "data" / "documents"))
+SOURCES_FILE = Path(os.getenv("SOURCES_FILE", DOCUMENTS_DIR / "sources.json"))
+
+NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
+NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
+NEO4J_TIMEOUT = float(os.getenv("NEO4J_TIMEOUT", "5"))
+
+# Si Neo4j est injoignable, graph.retrieve_related lit les relations déjà extraites
+# dans data/processed/ (mêmes relations déterministes, marquées backend="json_fallback").
+GRAPH_FALLBACK_JSON = os.getenv("GRAPH_FALLBACK_JSON", "true").lower() in ("1", "true", "yes")

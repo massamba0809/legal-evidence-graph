@@ -8,3 +8,5 @@ __pycache__/
 data/cache/
 .agents/
 .claude/
+data/ocr_cache/
+

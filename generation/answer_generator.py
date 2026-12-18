@@ -30,6 +30,8 @@ RÈGLES :
 6. Signale les informations non vérifiées.
 7. Si les preuves sont insuffisantes, indique-le explicitement.
 8. Ne prétends pas qu'un texte est actuellement applicable si son statut n'a pas été vérifié.
+9. Un article au statut "possibly_repealed" (champ "abroge_par") peut ne plus être en vigueur : signale-le
+   explicitement et, si le dossier contient le texte plus récent sur le même point, appuie-toi d'abord sur lui.
 
 FORMAT :
 - Réponse synthétique.
@@ -72,6 +74,7 @@ def _evidence_for_prompt(pack: dict) -> tuple[list[dict], dict[str, dict]]:
                 "document_title": ev.get("document_title"),
                 "pdf_page": ev.get("pdf_page"),
                 "status": ev.get("status"),
+                "abroge_par": ev.get("repealed_by") if ev.get("is_repealed") else None,
                 "origin": "retrouvé par recherche" if ev["origin"] == "retrieved"
                 else f"lié par relation {ev.get('linked_via')} ({'vérifiée' if ev.get('link_verified') else 'NON vérifiée'})",
                 "content": ev.get("content"),

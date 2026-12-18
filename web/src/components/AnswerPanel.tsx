@@ -78,6 +78,9 @@ export function AnswerPanel({ run, generating, model, onSelect }: Props) {
             Aucun article du corpus ne permet de répondre à cette question de manière fondée. Aucune réponse juridique n'est donc proposée,
             et le modèle n'a pas été sollicité. Reformulez la question ou consultez un professionnel du droit.
           </p>
+          {run.evidence_pack.unknown_terms && run.evidence_pack.unknown_terms.length > 0 && (
+            <p className="note">Termes absents de tout le corpus : {run.evidence_pack.unknown_terms.map((t) => `« ${t} »`).join(', ')}.</p>
+          )}
           <div className="actions"><ExportButton run={run} /></div>
         </motion.div>
       ) : (

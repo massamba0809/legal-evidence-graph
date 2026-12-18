@@ -91,7 +91,8 @@ if out:
             st.info("Aucune relation entre articles n'a été retrouvée pour cette question. "
                     "Aucun graphe n'est affiché plutôt qu'un graphe fictif.")
         else:
-            src = {"neo4j": "Neo4j", "demo": "relations de DÉMONSTRATION", "none": "—"}[out["graph_source"]]
+            src = {"neo4j": "Neo4j", "json_fallback": "secours JSON (Neo4j injoignable)",
+                   "demo": "relations de DÉMONSTRATION", "none": "—"}.get(out["graph_source"], out["graph_source"])
             st.caption(f"Source des relations : **{src}**. Flèche = sens de la relation (source → cible). "
                        "Trait épais = relation vérifiée. Survolez les nœuds et les étiquettes pour le détail.")
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})

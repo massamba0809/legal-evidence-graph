@@ -86,7 +86,7 @@ export function EvidenceGraph({ run, onSelect }: Props) {
   const types = [...new Set(pack.graph_relations.map((r) => r.relation_type))]
   const nodeDelay = (i: number) => 0.15 + i * 0.12
   const edgeDelay = (i: number) => nodeDelay(ids.length) + 0.2 + i * 0.35
-  const source = { neo4j: 'Neo4j', demo: 'relations de DÉMONSTRATION', none: '—' }[run.graph_source]
+  const source = { neo4j: 'Neo4j', json_fallback: 'secours JSON (Neo4j injoignable)', demo: 'relations de DÉMONSTRATION', none: '—' }[run.graph_source] ?? run.graph_source
 
   return (
     <div className="card graph-card" style={{ position: 'relative' }}>
@@ -111,7 +111,8 @@ export function EvidenceGraph({ run, onSelect }: Props) {
           if (!a || !b) return null
           const st = RELATION_STYLE[r.relation_type] ?? DEFAULT_REL
           const { d, mid } = edgePath(a, b, 26)
-          const status = r.verified ? 'vérifiée' : r.status === 'demo' ? 'démonstration' : 'non vérifiée'
+          const status = (r.verified ? 'vérifiée' : r.status === 'demo' ? 'démonstration' : 'non vérifiée')
+            + (r.source_method ? ` · ${r.source_method}` : '') + (r.confidence != null ? ` · confiance ${r.confidence}` : '')
           return (
             <g key={`${r.source_article_id}-${r.target_article_id}-${r.relation_type}`}>
               <motion.path
@@ -154,7 +155,7 @@ export function EvidenceGraph({ run, onSelect }: Props) {
               onClick={() => ev && onSelect(id)}
               onMouseEnter={() => setHover({
                 x: p.x, y: p.y - R_NODE,
-                html: ev ? <><b>{label(id)}</b> — {isRetrieved ? 'retrouvé par la recherche' : `lié via ${ev.linked_via}`}<br />p. {ev.pdf_page ?? '?'} · {ev.content.slice(0, 110)}…</> : <><b>{label(id)}</b> — hors dossier de preuves</>,
+                html: ev ? <><b>{label(id)}</b>{ev.is_repealed ? ' (possiblement abrogé)' : ''} — {ev.document_id} — {isRetrieved ? 'retrouvé par la recherche' : `lié via ${ev.linked_via}`}<br />p. {ev.pdf_page ?? '?'} · {ev.content.slice(0, 110)}…</> : <><b>{label(id)}</b> — hors dossier de preuves</>,
               })}
               onMouseLeave={() => setHover(null)}
               tabIndex={ev ? 0 : -1}
@@ -165,6 +166,7 @@ export function EvidenceGraph({ run, onSelect }: Props) {
               {isRetrieved && <circle cx={p.x} cy={p.y} r={R_NODE + 16} fill="url(#glow)" />}
               <circle cx={p.x} cy={p.y} r={R_NODE} fill={fill} stroke="#fff" strokeWidth={4} />
               {isRetrieved && <circle cx={p.x} cy={p.y} r={R_NODE + 4} fill="none" stroke="#c9a227" strokeWidth={1.5} strokeOpacity={0.6} />}
+              {ev?.is_repealed && <circle cx={p.x} cy={p.y} r={R_NODE + 7} fill="none" stroke="#b23a48" strokeWidth={2} strokeDasharray="4 4" />}
               <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#fff" fontFamily="Inter, sans-serif">
                 {label(id)}
               </text>
@@ -194,6 +196,9 @@ export function EvidenceGraph({ run, onSelect }: Props) {
             <span className="legend-swatch" style={{ background: (RELATION_STYLE[t] ?? DEFAULT_REL).color }} />{t}
           </span>
         ))}
+        {pack.evidence.some((e) => e.is_repealed) && (
+          <span className="legend-item"><span className="legend-dot" style={{ border: '2px dashed #b23a48', background: 'transparent' }} />Possiblement abrogé</span>
+        )}
         <span className="legend-item" style={{ color: 'var(--ink-400)' }}>Trait épais = relation vérifiée</span>
       </div>
     </div>

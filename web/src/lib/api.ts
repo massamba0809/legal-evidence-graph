@@ -28,6 +28,9 @@ export interface Evidence {
   matched_terms: string[]
   source_verified: boolean
   is_demo: boolean
+  is_repealed?: boolean
+  repealed_by?: string | null
+  source_quality?: string | null
   relations: RelationRef[]
   linked_via?: string
   link_verified?: boolean
@@ -35,6 +38,9 @@ export interface Evidence {
 
 export interface Relation extends RelationRef {
   verified: boolean
+  backend?: string
+  source_method?: string | null
+  confidence?: number | null
   source_number?: string | null
   target_number?: string | null
 }
@@ -48,6 +54,7 @@ export interface EvidencePack {
   related_count: number
   sufficient_evidence: boolean
   warnings: string[]
+  unknown_terms?: string[]
 }
 
 export interface Citation {
@@ -83,7 +90,7 @@ export interface TraceStep {
 export interface Run {
   question: string
   corpus_source: 'processed' | 'demo' | 'empty'
-  graph_source: 'neo4j' | 'demo' | 'none'
+  graph_source: 'neo4j' | 'json_fallback' | 'demo' | 'none'
   search_info: { method: string; message: string; embedder: string | null }
   evidence_pack: EvidencePack
   result: AnswerResult | null

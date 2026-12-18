@@ -14,6 +14,7 @@ function highlight(text: string, stems: string[]): ReactNode {
 }
 
 function statusChip(ev: Evidence) {
+  if (ev.is_repealed) return <span className="chip err">Possiblement abrogé{ev.repealed_by ? ` par ${ev.repealed_by}` : ''}</span>
   if (ev.is_demo) return <span className="chip warn">Démo — non officiel</span>
   if (ev.source_verified) return <span className="chip ok">Source vérifiée</span>
   return <span className="chip warn">Statut : {ev.status || 'inconnu'} — à vérifier</span>
@@ -50,6 +51,7 @@ function EvidenceCard({ ev, i, flash }: { ev: Evidence; i: number; flash: boolea
       )}
       <div className="ev-meta">
         <span><FileText aria-hidden />Page PDF {ev.pdf_page ?? '?'}</span>
+        {ev.source_quality === 'ocr' && <span title="Texte issu d'une reconnaissance optique : comparer avec le PDF">Texte OCR</span>}
         <span>
           <BookOpen aria-hidden />
           {url.startsWith('http') ? <a href={url} target="_blank" rel="noreferrer">Source <ExternalLink size={11} aria-hidden /></a> : url || '—'}

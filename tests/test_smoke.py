@@ -130,3 +130,26 @@ def test_export_keeps_original_text_and_sources():
 
     refused = build_markdown(run_pipeline("Quelle est la recette du thiéboudienne ?"))
     assert "NO EVIDENCE, NO ANSWER" in refused and "Aucune preuve documentaire" in refused
+
+
+def test_out_of_corpus_guard(monkeypatch):
+    """Terme inconnu du corpus + un seul terme commun => aucun résultat (actif sur les grands corpus)."""
+    from retrieval.search import unknown_terms
+
+    q = "Licenciement et football ?"
+    assert unknown_terms(q, ARTICLES) == ["football"]
+    assert search_articles(q, ARTICLES)  # corpus de démo (8 articles) : garde-fou inactif
+    monkeypatch.setattr(settings, "OOV_GUARD_MIN_ARTICLES", 0)
+    assert search_articles(q, ARTICLES) == []
+    assert search_articles("Dans quels cas un préavis peut-il ne pas être exigé ?", ARTICLES)
+
+
+def test_repealed_articles_are_flagged():
+    art = {**ARTICLES[0], "status": "possibly_repealed", "repealed_by": "CODE_TRAVAIL_2026",
+           "document_id": "CODE_TRAVAIL_1997", "source_quality": "ocr"}
+    pack = build_evidence("q", [{**art, "bm25_score": 3.0}], [])
+    ev = pack["evidence"][0]
+    assert ev["is_repealed"] and ev["repealed_by"] == "CODE_TRAVAIL_2026"
+    assert ev["content"] == art["content"]
+    assert any("POSSIBLEMENT ABROGÉ par CODE_TRAVAIL_2026" in w for w in pack["warnings"])
+    assert any("OCR" in w for w in pack["warnings"])

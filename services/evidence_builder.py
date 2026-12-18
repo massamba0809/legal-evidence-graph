@@ -43,6 +43,9 @@ def _evidence_item(article: dict, origin: str) -> dict:
     item["retrieval_method"] = article.get("retrieval_method", "bm25") if origin == "retrieved" else None
     item["source_verified"] = str(article.get("status", "")).lower() == "verified"
     item["is_demo"] = str(article.get("status", "")).lower() == "demo" or article.get("document_type") == "demo"
+    item["is_repealed"] = str(article.get("status", "")).lower() in ("possibly_repealed", "repealed")
+    item["repealed_by"] = article.get("repealed_by")
+    item["source_quality"] = article.get("source_quality")
     item["relations"] = []
     return item
 
@@ -90,13 +93,28 @@ def build_evidence(question: str, retrieved_articles: list[dict], related_articl
         warnings.append("Aucun article pertinent n'a été retrouvé dans le corpus pour cette question.")
     if any(e["is_demo"] for e in items):
         warnings.append("Les preuves proviennent du CORPUS DE DÉMONSTRATION : textes fictifs, sans valeur juridique.")
-    unverified = [e["article_number"] for e in items if not e["source_verified"] and not e["is_demo"]]
-    if unverified:
+    repealed: dict[str, list[str]] = {}
+    for it in items:
+        if it["is_repealed"]:
+            repealed.setdefault(f"{it['document_id']}|{it.get('repealed_by') or '?'}", []).append(str(it["article_number"]))
+    for key, nums in repealed.items():
+        doc, by = key.split("|")
         warnings.append(
-            "Statut non vérifié pour les articles "
-            + ", ".join(str(n) for n in unverified)
-            + " : leur version et leur applicabilité actuelle doivent être contrôlées."
+            f"Articles {', '.join(dict.fromkeys(nums))} : issus de {doc}, POSSIBLEMENT ABROGÉ"
+            + (f" par {by}" if by != "?" else "")
+            + ". Ils ne doivent pas être présentés comme le droit en vigueur."
         )
+    unverified: dict[str, list[str]] = {}
+    for it in items:
+        if not it["source_verified"] and not it["is_demo"] and not it["is_repealed"]:
+            unverified.setdefault(it["document_id"], []).append(str(it["article_number"]))
+    for doc, nums in unverified.items():
+        warnings.append(f"Statut non vérifié ({doc}, articles {', '.join(dict.fromkeys(nums))}) : version et applicabilité "
+                        "actuelle à contrôler au Journal officiel.")
+    ocr = sorted({it["document_id"] for it in items if it.get("source_quality") == "ocr"})
+    if ocr:
+        warnings.append(f"Texte issu d'une reconnaissance optique (OCR) pour {', '.join(ocr)} : "
+                        "des erreurs de lecture sont possibles, comparer avec le PDF.")
     if any(not r["verified"] for r in graph_relations):
         warnings.append("Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration).")
 

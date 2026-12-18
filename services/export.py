@@ -14,7 +14,8 @@ MODE_LABEL = {
     "no_evidence": "NO EVIDENCE, NO ANSWER — aucune réponse juridique produite",
 }
 CORPUS_LABEL = {"processed": "corpus réel", "demo": "CORPUS DE DÉMONSTRATION (fictif)", "empty": "corpus vide"}
-GRAPH_LABEL = {"neo4j": "Neo4j", "demo": "relations de DÉMONSTRATION", "none": "aucune"}
+GRAPH_LABEL = {"neo4j": "Neo4j", "json_fallback": "secours JSON du module graph (Neo4j injoignable)",
+               "demo": "relations de DÉMONSTRATION", "none": "aucune"}
 
 
 def _quote(text: str) -> str:
@@ -96,13 +97,17 @@ def build_markdown(out: dict, now: datetime | None = None) -> str:
         else:
             origin = (f"lié via la relation {ev.get('linked_via')} "
                       f"({'vérifiée' if ev.get('link_verified') else 'non vérifiée'})")
-        status = ("DÉMONSTRATION — non officiel" if ev["is_demo"]
+        status = (f"POSSIBLEMENT ABROGÉ par {ev.get('repealed_by') or '?'} — ne pas présenter comme droit en vigueur"
+                  if ev.get("is_repealed") else
+                  "DÉMONSTRATION — non officiel" if ev["is_demo"]
                   else "vérifié" if ev["source_verified"] else f"{ev.get('status') or 'inconnu'} — à vérifier")
         add("| Champ | Valeur |")
         add("|---|---|")
         for k, v in (("Document", ev["document_title"]), ("Identifiant", ev["article_id"]),
                      ("Page PDF", ev["pdf_page"]), ("Source", ev["source_url"]),
-                     ("Statut", status), ("Origine", origin)):
+                     ("Statut", status), ("Origine", origin),
+                     ("Qualité du texte", "OCR (erreurs de lecture possibles)" if ev.get("source_quality") == "ocr"
+                      else ev.get("source_quality") or "—")):
             add(f"| {k} | {_cell(v)} |")
         add("")
         add("**Texte intégral (original) :**")

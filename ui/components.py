@@ -128,6 +128,9 @@ def render_answer(result: dict) -> None:
 
 
 def _status_pill(ev: dict) -> str:
+    if ev.get("is_repealed"):
+        by = f" par {esc(ev['repealed_by'])}" if ev.get("repealed_by") else ""
+        return f'<span class="leg-pill pill-err">Possiblement abrogé{by}</span>'
     if ev["is_demo"]:
         return '<span class="leg-pill pill-warn">DÉMO — non officiel</span>'
     if ev["source_verified"]:

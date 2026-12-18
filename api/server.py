@@ -91,4 +91,5 @@ if DIST.exists():
         target = DIST / path
         if path and target.is_file() and DIST in target.resolve().parents:
             return FileResponse(target)
-        return FileResponse(DIST / "index.html")
+        # La page d'accueil est toujours revérifiée : jamais d'ancienne interface servie depuis le cache.
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})

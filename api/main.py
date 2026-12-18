@@ -230,4 +230,5 @@ if (WEB_DIST / "index.html").is_file():
         target = (dist / path).resolve()
         if path and dist in target.parents and target.is_file():
             return FileResponse(target)
-        return FileResponse(dist / "index.html")
+        # La page d'accueil est toujours revérifiée : jamais d'ancienne interface servie depuis le cache.
+        return FileResponse(dist / "index.html", headers={"Cache-Control": "no-cache"})

@@ -64,19 +64,23 @@ export function deriveAlerts(run: PipelineResult, ctx: AlertContext = {}): UiAle
     ]
   }
 
-  // 2. Bloquée par un garde-fou
+  // 2. Refusée par la politique de sécurité : message contextualisé du moteur (jamais de détail technique)
+  const security = result.security ?? run.security
   if (result.generation_mode === 'blocked') {
     const stage = result.blocked_stage ?? 'input'
-    const verdicts = stage === 'input' ? run.guardrails?.input ?? [] : run.guardrails?.output ? [run.guardrails.output] : []
-    const reasons = verdicts.filter((v) => v.status === 'blocked').map((v) => `${v.detector} : ${v.detail}`)
+    const beforeAnswer = stage !== 'output'
     alerts.push({
       id: `blocked-${stage}`,
       level: 'critical',
-      title: stage === 'input' ? fr.blocked.inputTitle : fr.blocked.outputTitle,
-      body: stage === 'input' ? fr.blocked.inputBody : fr.blocked.outputBody,
-      details: reasons.length ? reasons : undefined,
+      title: security?.title || (beforeAnswer ? fr.blocked.inputTitle : fr.blocked.outputTitle),
+      body: security?.message || (beforeAnswer ? fr.blocked.inputBody : fr.blocked.outputBody),
+      details: security?.incident_id ? [fr.blocked.reference(security.incident_id)] : undefined,
     })
-    if (stage === 'input') return alerts
+    if (beforeAnswer) return alerts
+  }
+  // Informations de sécurité (consignes ignorées, document écarté, mode restreint)
+  for (const [i, notice] of (security?.status === 'notice' ? security.notices : []).entries()) {
+    alerts.push({ id: `security-notice-${i}`, level: 'warning', title: fr.blocked.noticeTitle, body: notice })
   }
 
   // 3. Textes possiblement abrogés, par document
@@ -144,14 +148,6 @@ export function deriveAlerts(run: PipelineResult, ctx: AlertContext = {}): UiAle
       title: fr.alerts.unknownTermsTitle,
       body: fr.alerts.unknownTermsBody(terms.map((t) => `« ${t} »`).join(', ')),
     })
-  }
-  for (const v of [...(run.guardrails?.input ?? []), ...(run.guardrails?.output ? [run.guardrails.output] : [])]) {
-    if (v.status === 'error') {
-      alerts.push({ id: `guard-error-${v.detector}-${v.stage}`, level: 'warning', title: fr.alerts.guardErrorTitle, body: fr.alerts.guardErrorBody(v.detector) })
-    }
-    if (v.status === 'tolerated') {
-      alerts.push({ id: `guard-tolerated-${v.stage}`, level: 'info', title: fr.alerts.toleratedTitle, body: `${v.detector} : ${v.detail}.` })
-    }
   }
   if (run.graph_source === 'json_fallback') {
     alerts.push({ id: 'graph-fallback', level: 'warning', title: fr.alerts.graphFallbackTitle, body: fr.alerts.graphFallbackBody })

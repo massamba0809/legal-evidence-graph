@@ -30,7 +30,8 @@ from api.streaming import stream_pipeline
 from config import settings
 from graph import Neo4jUnavailable, check_neo4j_connection, get_article, get_document, get_subgraph
 from retrieval.search import load_corpus
-from services.pipeline import run_pipeline
+from services.pipeline import public_view, run_pipeline
+from services.security import SecurityIntentClassifier
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIST = ROOT / "web-ui" / "dist"
@@ -93,7 +94,7 @@ def _neo4j_available() -> bool:
 
 @app.get("/api/health")
 def health() -> dict:
-    """État du corpus, de Neo4j (ou du secours JSON), du LLM et des garde-fous."""
+    """État du corpus, de Neo4j (ou du secours JSON), du LLM et de la protection (sans détail des mécanismes)."""
     corpus, source = load_corpus()
     documents = {a.get("document_id") for a in corpus if a.get("document_id")}
     return {
@@ -101,11 +102,7 @@ def health() -> dict:
         "corpus": {"source": source, "article_count": len(corpus), "document_count": len(documents)},
         "neo4j": {"available": _neo4j_available(), "fallback_json": settings.GRAPH_FALLBACK_JSON},
         "llm": {"configured": settings.llm_configured(), "model": settings.LLM_MODEL or None},
-        "guardrails": {
-            "prompt_guard": settings.prompt_guard_configured(),
-            "llama_guard": settings.llama_guard_configured(),
-            "fail_mode": settings.GUARD_FAIL_MODE,
-        },
+        "protection": "active" if SecurityIntentClassifier.configured() else "restricted",
     }
 
 
@@ -114,8 +111,8 @@ def health() -> dict:
 # --------------------------------------------------------------------------- #
 @app.post("/api/ask")
 def ask(body: Question) -> dict:
-    """Résultat complet de services.pipeline.run_pipeline."""
-    return run_pipeline(body.question.strip())
+    """Résultat de services.pipeline.run_pipeline, sans les données internes de sécurité."""
+    return public_view(run_pipeline(body.question.strip()))
 
 
 @app.post("/api/ask/stream")

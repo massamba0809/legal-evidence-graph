@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from api.main import app  # noqa: E402
 from api.tests.sse import comparable, only, parse_sse  # noqa: E402
-from services.pipeline import run_pipeline  # noqa: E402
+from services.pipeline import public_view, run_pipeline  # noqa: E402
 
 client = TestClient(app)
 
@@ -24,7 +24,7 @@ def test_ask_returns_run_pipeline_result():
     question = "Quelle est la durée légale du travail par semaine ?"
     response = client.post("/api/ask", json={"question": question})
     assert response.status_code == 200
-    assert comparable(response.json()) == comparable(run_pipeline(question))
+    assert comparable(response.json()) == comparable(public_view(run_pipeline(question)))
 
 
 def test_ask_stream_is_server_sent_events():

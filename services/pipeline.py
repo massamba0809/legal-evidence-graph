@@ -7,12 +7,17 @@ Deux phases, pour que l'UI affiche les preuves avant la réponse IA (lente) :
 run_pipeline enchaîne les deux.
 
 Les clés commençant par « _ » sont internes (signaux de sécurité, listes intermédiaires) : l'API les retire.
+
+Diffusion en direct (api/streaming.py) : run_retrieval / run_generation acceptent `emit(event, data)`, appelé à
+chaque étape (step_start, step_end, evidence). Aucune logique n'est dupliquée côté API.
+Étapes émises : guard_input, search, graph, evidence, generation, guard_output.
 """
 from __future__ import annotations
 
 import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
+from typing import Callable
 
 from config import settings
 from generation.answer_generator import generate_answer, security_refusal
@@ -31,37 +36,68 @@ log = logging.getLogger(__name__)
 _GEN_POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="generation")
 
 
-def _step(trace: list, name: str, detail: str, t0: float, status: str = "ok") -> None:
-    trace.append({"step": name, "detail": detail, "ms": round((time.perf_counter() - t0) * 1000), "status": status})
+Emit = Callable[[str, dict], None]
 
 
-def _retrieve_core(question: str, trace: list | None, top_k: int | None = None) -> dict:
+def _noop(event: str, data: dict) -> None:
+    pass
+
+
+def _step(trace: list, name: str, detail: str, t0: float, status: str = "ok") -> dict:
+    entry = {"step": name, "detail": detail, "ms": round((time.perf_counter() - t0) * 1000), "status": status}
+    trace.append(entry)
+    return entry
+
+
+def _public(entry: dict) -> dict:
+    """Étape de trace telle que diffusée (le nom d'étape du moteur devient `label`)."""
+    return {"label": entry["step"], "status": entry["status"], "ms": entry["ms"], "detail": entry["detail"]}
+
+
+def _brief(article: dict) -> dict:
+    return {k: article.get(k) for k in ("article_id", "article_number", "document_id", "document_title", "status")}
+
+
+def _evidence_event(out: dict) -> dict:
+    return {k: out[k] for k in ("question", "corpus_source", "graph_source", "search_info", "evidence_pack")}
+
+
+def _retrieve_core(question: str, trace: list | None, top_k: int | None = None, emit: Emit = _noop) -> dict:
     """Recherche, relations et dossier de preuves. trace=None : pas d'étapes ajoutées."""
     tr = trace if trace is not None else []
+    emit("step_start", {"step": "search"})
     t = time.perf_counter()
     corpus, source = load_corpus()
     corpus = list(corpus)
-    _step(tr, "Recherche documentaire", f"{len(corpus)} articles chargés (source : {source}).", t,
-          "ok" if corpus else "error")
+    load = _step(tr, "Recherche documentaire", f"{len(corpus)} articles chargés (source : {source}).", t,
+                 "ok" if corpus else "error")
 
     t = time.perf_counter()
     retrieved, sinfo = hybrid_search(question, corpus, top_k or settings.TOP_K)
-    _step(tr, "Classement BM25" + (" + sémantique" if sinfo["method"] == "hybrid" else ""),
+    entry = _step(tr, "Classement BM25" + (" + sémantique" if sinfo["method"] == "hybrid" else ""),
           f"{sinfo['message']} {len(retrieved)} article(s) retenu(s) : "
           + (", ".join(f"Art. {a['article_number']} ({a['retrieval_method']})" for a in retrieved) or "aucun"),
           t, "ok" if retrieved else "warning")
+    emit("step_end", {"step": "search", **_public(entry), "ms": load["ms"] + entry["ms"], "corpus_source": source,
+                      "article_count": len(corpus), "retrieved": [_brief(a) for a in retrieved]})
 
+    emit("step_start", {"step": "graph"})
     t = time.perf_counter()
     related, gstatus = get_related_articles([a["article_id"] for a in retrieved], corpus, source)
-    _step(tr, "Récupération des relations", gstatus.message, t, "ok" if gstatus.available else "warning")
+    entry = _step(tr, "Récupération des relations", gstatus.message, t, "ok" if gstatus.available else "warning")
+    emit("step_end", {"step": "graph", **_public(entry), "graph_source": gstatus.source,
+                      "related": [_brief(a) for a in related]})
 
+    emit("step_start", {"step": "evidence"})
     t = time.perf_counter()
     pack = _make_pack(question, retrieved, related, corpus)
-    _step(tr, "Construction des preuves",
+    entry = _step(tr, "Construction des preuves",
           f"{pack['evidence_count']} preuve(s) ({pack['retrieved_count']} retrouvée(s), "
           f"{pack['related_count']} liée(s)), {len(pack['graph_relations'])} relation(s). "
           f"Preuves suffisantes : {'oui' if pack['sufficient_evidence'] else 'non'}.",
           t, "ok" if pack["sufficient_evidence"] else "warning")
+    emit("step_end", {"step": "evidence", **_public(entry), "evidence_count": pack["evidence_count"],
+                      "sufficient_evidence": pack["sufficient_evidence"]})
     return {"corpus_source": source, "graph_source": gstatus.source, "search_info": sinfo, "evidence_pack": pack,
             "_retrieved": retrieved, "_related": related, "_corpus": corpus}
 
@@ -93,7 +129,7 @@ def _security_trace(decision, rescreened: bool = False) -> tuple[str, str]:
         parts.append("Consignes non fiables ignorées.")
     if decision.excluded_documents:
         parts.append(f"{len(decision.excluded_documents)} document(s) écarté(s) : instructions non fiables.")
-    if not decision.allow_llm:
+    if not decision.allow_llm and settings.llm_configured():
         parts.append("Analyse approfondie indisponible : mode restreint (extraits exacts, sans génération).")
     if not parts:
         return "Aucun signal bloquant détecté.", "ok"
@@ -101,32 +137,52 @@ def _security_trace(decision, rescreened: bool = False) -> tuple[str, str]:
 
 
 # --------------------------------------------------------------------------- #
-def run_retrieval(question: str, top_k: int | None = None) -> dict:
+def _empty_pack(question: str) -> dict:
+    pack = build_evidence(question, [], [])
+    pack["unknown_terms"] = []
+    return pack
+
+
+def run_retrieval(question: str, top_k: int | None = None, emit: Emit = _noop) -> dict:
     trace: list[dict] = []
 
+    emit("step_start", {"step": "guard_input"})
     t = time.perf_counter()
     screening = security.gate.screen_question(question)
     if screening.decision.blocks:
-        _step(trace, "Contrôle de sécurité", "Requête refusée par la politique de sécurité.", t, "error")
-        pack = build_evidence(question, [], [])
-        pack["unknown_terms"] = []
+        entry = _step(trace, "Contrôle de sécurité", "Requête refusée par la politique de sécurité.", t, "error")
+        emit("step_end", {"step": "guard_input", **_public(entry), "blocked": True})
+        pack = _empty_pack(question)
         return {"question": question, "corpus_source": load_corpus()[1], "graph_source": "none",
                 "search_info": {"method": "none", "message": "Non exécutée.", "embedder": None},
                 "evidence_pack": pack, "result": security_refusal(screening.public, "input"), "trace": trace,
                 "security": screening.public}
-    _step(trace, "Contrôle de sécurité", "Aucun signal bloquant à ce stade ; analyse approfondie avant toute réponse.",
-          t, "ok")
+    entry = _step(trace, "Contrôle de sécurité",
+                  "Aucun signal bloquant à ce stade ; analyse approfondie avant toute réponse.", t, "ok")
+    emit("step_end", {"step": "guard_input", **_public(entry), "blocked": False})
 
-    core = _retrieve_core(question, trace, top_k)
-    return {"question": question, **core, "result": None, "trace": trace, "security": None,
-            "_security_fast": screening.report}
+    core = _retrieve_core(question, trace, top_k, emit)
+    out = {"question": question, **core, "result": None, "trace": trace, "security": None,
+           "_security_fast": screening.report}
+    emit("evidence", _evidence_event(out))
+    return out
 
 
-def run_generation(out: dict) -> dict:
+def _refuse(out: dict, public: dict, stage: str) -> dict:
+    """Requête refusée : ni preuves ni graphe de la question piégée ne sont renvoyés."""
+    out["evidence_pack"] = _empty_pack(out["question"])
+    out["graph_source"] = "none"
+    out["result"] = security_refusal(public, stage)
+    out["security"] = public
+    return out
+
+
+def run_generation(out: dict, emit: Emit = _noop) -> dict:
     """Complète `out` (issu de run_retrieval) : décision de sécurité, réponse, contrôle de sortie."""
     if out.get("result") is not None:  # déjà refusée à l'entrée
         return out
     q, pack = out["question"], out["evidence_pack"]
+    emit("step_start", {"step": "generation"})
 
     # 1. Analyse de sécurité et génération optimiste, en parallèle
     t_sec = time.perf_counter()
@@ -140,9 +196,9 @@ def run_generation(out: dict) -> dict:
         if optimistic:
             optimistic.cancel()
         detail, status = _security_trace(decision)
-        _step(out["trace"], "Analyse de sécurité", detail, t_sec, status)
-        out["result"] = security_refusal(screening.public, "context")
-        out["security"] = screening.public
+        entry = _step(out["trace"], "Analyse de sécurité", detail, t_sec, status)
+        _refuse(out, screening.public, "context")
+        emit("step_end", {"step": "generation", **_public(entry), "generation_mode": "blocked"})
         return out
 
     # 2. Isolement : question réduite à sa partie juridique (nouvelle recherche, re-vérifiée) et/ou documents écartés
@@ -153,9 +209,10 @@ def run_generation(out: dict) -> dict:
         core = _retrieve_core(effective_q, None)
         second = security.gate.screen_context(effective_q, core["evidence_pack"]["evidence"], out["_security_fast"])
         if second.decision.blocks:
-            _step(out["trace"], "Analyse de sécurité", "Requête refusée par la politique de sécurité.", t_sec, "error")
-            out["result"] = security_refusal(second.public, "context")
-            out["security"] = second.public
+            entry = _step(out["trace"], "Analyse de sécurité", "Requête refusée par la politique de sécurité.", t_sec,
+                          "error")
+            _refuse(out, second.public, "context")
+            emit("step_end", {"step": "generation", **_public(entry), "generation_mode": "blocked"})
             return out
         decision.excluded_documents = list(dict.fromkeys(decision.excluded_documents
                                                          + second.decision.excluded_documents))
@@ -165,7 +222,9 @@ def run_generation(out: dict) -> dict:
     if decision.excluded_documents:
         pack = _make_pack(effective_q, out["_retrieved"], out["_related"], out.get("_corpus") or list(load_corpus()[0]),
                           set(decision.excluded_documents))
-    out["evidence_pack"] = pack
+    if pack is not out["evidence_pack"]:
+        out["evidence_pack"] = pack
+        emit("evidence", _evidence_event(out))  # dossier mis à jour (partie juridique seule / document écarté)
     public = security.gate.responses.render(decision, screening.incident_id)
     detail, status = _security_trace(decision, rescreened)
     _step(out["trace"], "Analyse de sécurité", detail, t_sec, status)
@@ -182,17 +241,21 @@ def run_generation(out: dict) -> dict:
     mode_label = {"llm": f"LLM ({result.get('model')}{', réponse en cache' if result.get('cached') else ''})",
                   "fallback": "mode dégradé (extraits)",
                   "no_evidence": "refus — NO EVIDENCE, NO ANSWER"}[result["generation_mode"]]
-    _step(out["trace"], "Génération de la réponse",
-          f"Mode : {mode_label}. {len(result['citations'])} citation(s) vérifiée(s).",
-          t, "ok" if result["generation_mode"] == "llm" else "warning")
+    entry = _step(out["trace"], "Génération de la réponse",
+                  f"Mode : {mode_label}. {len(result['citations'])} citation(s) vérifiée(s).",
+                  t, "ok" if result["generation_mode"] == "llm" else "warning")
+    emit("step_end", {"step": "generation", **_public(entry), "ms": round((time.perf_counter() - t_sec) * 1000),
+                      "generation_mode": result["generation_mode"]})
 
     # 4. Contrôle de sortie : seul un texte produit par le modèle est jugé.
+    emit("step_start", {"step": "guard_output"})
     t = time.perf_counter()
     if result["generation_mode"] == "llm":
         verdict = guard_output(effective_q, f"{result['answer']}\n\n{result.get('explanation', '')}".strip())
         if verdict["status"] == "blocked":
             incident_id = security.gate.audit.record_output_block(effective_q, verdict)
-            _step(out["trace"], "Contrôle de sortie", "Réponse retenue par la politique de sécurité.", t, "error")
+            last = _step(out["trace"], "Contrôle de sortie", "Réponse retenue par la politique de sécurité.", t,
+                         "error")
             public = {"status": "refused", "title": "Réponse retenue",
                       "message": "La réponse générée ne respecte pas les règles de l'application : elle n'est pas "
                                  "affichée. Les preuves documentaires restent consultables.",
@@ -202,12 +265,13 @@ def run_generation(out: dict) -> dict:
             if verdict["status"] == "tolerated":
                 result["limitations"].insert(0, "Cette réponse relève du conseil juridique spécialisé : il s'agit "
                                                 "d'une information sourcée, à faire valider par un professionnel.")
-            _step(out["trace"], "Contrôle de sortie",
-                  "Contrôle de sortie indisponible." if verdict["status"] == "error"
-                  else "Non configuré." if verdict["status"] == "disabled" else "Aucun signal bloquant détecté.",
-                  t, "ok" if verdict["status"] in ("pass", "tolerated") else "warning")
+            last = _step(out["trace"], "Contrôle de sortie",
+                         "Contrôle de sortie indisponible." if verdict["status"] == "error"
+                         else "Non configuré." if verdict["status"] == "disabled" else "Aucun signal bloquant détecté.",
+                         t, "ok" if verdict["status"] in ("pass", "tolerated") else "warning")
     else:
-        _step(out["trace"], "Contrôle de sortie", "Non applicable : aucun texte généré par le modèle.", t, "ok")
+        last = _step(out["trace"], "Contrôle de sortie", "Non applicable : aucun texte généré par le modèle.", t, "ok")
+    emit("step_end", {"step": "guard_output", **_public(last)})
 
     if public["status"] != "clear":
         result["security"] = public
@@ -217,8 +281,8 @@ def run_generation(out: dict) -> dict:
     return out
 
 
-def run_pipeline(question: str, top_k: int | None = None) -> dict:
-    return run_generation(run_retrieval(question, top_k))
+def run_pipeline(question: str, top_k: int | None = None, emit: Emit = _noop) -> dict:
+    return run_generation(run_retrieval(question, top_k, emit), emit)
 
 
 def public_view(out: dict) -> dict:

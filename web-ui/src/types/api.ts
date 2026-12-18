@@ -98,7 +98,8 @@ export interface AnswerResult {
   citations: Citation[]
   limitations: string[]
   generation_mode: GenerationMode
-  blocked_stage?: 'input' | 'output'
+  blocked_stage?: 'input' | 'context' | 'output'
+  security?: SecurityNotice
   model: string | null
   cached?: boolean
   model_says_insufficient?: boolean
@@ -118,15 +119,13 @@ export interface GuardCategory {
   tolerated: boolean
 }
 
-export interface GuardVerdict {
-  detector: 'Prompt Guard 2' | 'Llama Guard 4' | (string & {})
-  stage: 'input' | 'output'
-  status: 'pass' | 'blocked' | 'tolerated' | 'error' | 'disabled'
-  label: string
-  score: number | null
-  categories: GuardCategory[]
-  detail: string
-  ms: number
+/** Message de sécurité public (services/security) : jamais de score, de détecteur ni de règle. */
+export interface SecurityNotice {
+  status: 'clear' | 'notice' | 'refused'
+  title: string
+  message: string
+  notices: string[]
+  incident_id: string | null
 }
 
 export interface SearchInfo {
@@ -144,7 +143,7 @@ export interface PipelineResult {
   evidence_pack: EvidencePack
   result: AnswerResult
   trace: TraceStep[]
-  guardrails?: { input: GuardVerdict[]; output: GuardVerdict | null }
+  security?: SecurityNotice | null
 }
 
 /* ------------------------------------------------------------------ Flux SSE */
@@ -165,7 +164,6 @@ export interface StepEndData {
   status: TraceStatus
   ms: number
   detail: string
-  verdicts?: GuardVerdict[]
   blocked?: boolean
   corpus_source?: CorpusSource
   article_count?: number
@@ -175,7 +173,6 @@ export interface StepEndData {
   evidence_count?: number
   sufficient_evidence?: boolean
   generation_mode?: GenerationMode
-  verdict?: GuardVerdict | null
 }
 
 export interface EvidenceEventData {
@@ -200,7 +197,7 @@ export interface Health {
   corpus: { source: CorpusSource; article_count: number; document_count: number }
   neo4j: { available: boolean; fallback_json: boolean }
   llm: { configured: boolean; model: string | null }
-  guardrails: { prompt_guard: boolean; llama_guard: boolean; fail_mode: string }
+  protection: 'active' | 'restricted'
 }
 
 export interface DocumentRelation {

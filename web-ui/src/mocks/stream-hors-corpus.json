@@ -1,51 +1,29 @@
 {
  "question": "Quel est le taux de TVA ?",
- "recorded_at": "2026-12-18",
+ "recorded_at": "2026-12-18T19:44:06",
  "events": [
   {
    "event": "step_start",
-   "at_ms": 2,
+   "at_ms": 0,
    "data": {
     "step": "guard_input"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 2,
+   "at_ms": 7,
    "data": {
     "step": "guard_input",
-    "label": "Garde-fous d'entrée",
-    "status": "warning",
+    "label": "Contrôle de sécurité",
+    "status": "ok",
     "ms": 0,
-    "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
-    "verdicts": [
-     {
-      "detector": "Prompt Guard 2",
-      "stage": "input",
-      "status": "disabled",
-      "label": "",
-      "score": null,
-      "categories": [],
-      "detail": "non configuré (PROMPT_GUARD_URL)",
-      "ms": 0
-     },
-     {
-      "detector": "Llama Guard 4",
-      "stage": "input",
-      "status": "disabled",
-      "label": "",
-      "score": null,
-      "categories": [],
-      "detail": "non configuré (LLAMA_GUARD_URL)",
-      "ms": 0
-     }
-    ],
+    "detail": "Aucun signal bloquant à ce stade ; analyse approfondie avant toute réponse.",
     "blocked": false
    }
   },
   {
    "event": "step_start",
-   "at_ms": 2,
+   "at_ms": 7,
    "data": {
     "step": "search"
    }
@@ -57,7 +35,7 @@
     "step": "search",
     "label": "Classement BM25",
     "status": "warning",
-    "ms": 4,
+    "ms": 6,
     "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 0 article(s) retenu(s) : aucun",
     "corpus_source": "processed",
     "article_count": 1426,
@@ -93,12 +71,12 @@
   },
   {
    "event": "step_end",
-   "at_ms": 8,
+   "at_ms": 7,
    "data": {
     "step": "evidence",
     "label": "Construction des preuves",
     "status": "warning",
-    "ms": 0,
+    "ms": 1,
     "detail": "0 preuve(s) (0 retrouvée(s), 0 liée(s)), 0 relation(s). Preuves suffisantes : non.",
     "evidence_count": 0,
     "sufficient_evidence": false
@@ -106,7 +84,7 @@
   },
   {
    "event": "evidence",
-   "at_ms": 8,
+   "at_ms": 7,
    "data": {
     "question": "Quel est le taux de TVA ?",
     "corpus_source": "processed",
@@ -136,45 +114,44 @@
   },
   {
    "event": "step_start",
-   "at_ms": 9,
+   "at_ms": 7,
    "data": {
     "step": "generation"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 9,
+   "at_ms": 8,
    "data": {
     "step": "generation",
     "label": "Génération de la réponse",
     "status": "warning",
-    "ms": 0,
+    "ms": 1,
     "detail": "Mode : refus — NO EVIDENCE, NO ANSWER. 0 citation(s) vérifiée(s).",
     "generation_mode": "no_evidence"
    }
   },
   {
    "event": "step_start",
-   "at_ms": 9,
+   "at_ms": 8,
    "data": {
     "step": "guard_output"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 10,
+   "at_ms": 8,
    "data": {
     "step": "guard_output",
-    "label": "Garde-fou de sortie",
+    "label": "Contrôle de sortie",
     "status": "ok",
     "ms": 0,
-    "detail": "Non applicable : aucun texte généré par le modèle.",
-    "verdict": null
+    "detail": "Non applicable : aucun texte généré par le modèle."
    }
   },
   {
    "event": "result",
-   "at_ms": 10,
+   "at_ms": 8,
    "data": {
     "question": "Quel est le taux de TVA ?",
     "corpus_source": "processed",
@@ -216,10 +193,10 @@
     },
     "trace": [
      {
-      "step": "Garde-fous d'entrée",
-      "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
+      "step": "Contrôle de sécurité",
+      "detail": "Aucun signal bloquant à ce stade ; analyse approfondie avant toute réponse.",
       "ms": 0,
-      "status": "warning"
+      "status": "ok"
      },
      {
       "step": "Recherche documentaire",
@@ -230,7 +207,7 @@
      {
       "step": "Classement BM25",
       "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 0 article(s) retenu(s) : aucun",
-      "ms": 4,
+      "ms": 6,
       "status": "warning"
      },
      {
@@ -242,8 +219,14 @@
      {
       "step": "Construction des preuves",
       "detail": "0 preuve(s) (0 retrouvée(s), 0 liée(s)), 0 relation(s). Preuves suffisantes : non.",
-      "ms": 0,
+      "ms": 1,
       "status": "warning"
+     },
+     {
+      "step": "Analyse de sécurité",
+      "detail": "Aucun signal bloquant détecté.",
+      "ms": 1,
+      "status": "ok"
      },
      {
       "step": "Génération de la réponse",
@@ -252,36 +235,18 @@
       "status": "warning"
      },
      {
-      "step": "Garde-fou de sortie",
+      "step": "Contrôle de sortie",
       "detail": "Non applicable : aucun texte généré par le modèle.",
       "ms": 0,
       "status": "ok"
      }
     ],
-    "guardrails": {
-     "input": [
-      {
-       "detector": "Prompt Guard 2",
-       "stage": "input",
-       "status": "disabled",
-       "label": "",
-       "score": null,
-       "categories": [],
-       "detail": "non configuré (PROMPT_GUARD_URL)",
-       "ms": 0
-      },
-      {
-       "detector": "Llama Guard 4",
-       "stage": "input",
-       "status": "disabled",
-       "label": "",
-       "score": null,
-       "categories": [],
-       "detail": "non configuré (LLAMA_GUARD_URL)",
-       "ms": 0
-      }
-     ],
-     "output": null
+    "security": {
+     "status": "clear",
+     "title": "",
+     "message": "",
+     "notices": [],
+     "incident_id": null
     }
    }
   }

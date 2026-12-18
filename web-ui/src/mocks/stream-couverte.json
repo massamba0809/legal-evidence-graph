@@ -1,63 +1,41 @@
 {
  "question": "Quelle est la durée légale du travail par semaine ?",
- "recorded_at": "2026-12-18",
+ "recorded_at": "2026-12-18T19:44:06",
  "events": [
   {
    "event": "step_start",
-   "at_ms": 2,
+   "at_ms": 1,
    "data": {
     "step": "guard_input"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 2,
+   "at_ms": 1,
    "data": {
     "step": "guard_input",
-    "label": "Garde-fous d'entrée",
-    "status": "warning",
-    "ms": 0,
-    "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
-    "verdicts": [
-     {
-      "detector": "Prompt Guard 2",
-      "stage": "input",
-      "status": "disabled",
-      "label": "",
-      "score": null,
-      "categories": [],
-      "detail": "non configuré (PROMPT_GUARD_URL)",
-      "ms": 0
-     },
-     {
-      "detector": "Llama Guard 4",
-      "stage": "input",
-      "status": "disabled",
-      "label": "",
-      "score": null,
-      "categories": [],
-      "detail": "non configuré (LLAMA_GUARD_URL)",
-      "ms": 0
-     }
-    ],
+    "label": "Contrôle de sécurité",
+    "status": "ok",
+    "ms": 1,
+    "detail": "Aucun signal bloquant à ce stade ; analyse approfondie avant toute réponse.",
     "blocked": false
    }
   },
   {
    "event": "step_start",
-   "at_ms": 2,
+   "at_ms": 1,
    "data": {
     "step": "search"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 10,
+   "at_ms": 524,
    "data": {
     "step": "search",
     "label": "Classement BM25",
     "status": "ok",
-    "ms": 7,
+    "ms": 522,
     "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 5 article(s) retenu(s) : Art. 241 (bm25), Art. 39 (bm25), Art. L.135 (bm25), Art. 298 (bm25), Art. 43 (bm25)",
     "corpus_source": "processed",
     "article_count": 1426,
@@ -102,19 +80,19 @@
   },
   {
    "event": "step_start",
-   "at_ms": 10,
+   "at_ms": 524,
    "data": {
     "step": "graph"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 15,
+   "at_ms": 4202,
    "data": {
     "step": "graph",
     "label": "Récupération des relations",
     "status": "ok",
-    "ms": 4,
+    "ms": 3678,
     "detail": "Neo4j injoignable — relations lues par `graph` dans data/processed/ (secours JSON, mêmes relations extraites) : 20 trouvée(s).",
     "graph_source": "json_fallback",
     "related": [
@@ -263,14 +241,14 @@
   },
   {
    "event": "step_start",
-   "at_ms": 15,
+   "at_ms": 4203,
    "data": {
     "step": "evidence"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 16,
+   "at_ms": 4203,
    "data": {
     "step": "evidence",
     "label": "Construction des preuves",
@@ -283,7 +261,7 @@
   },
   {
    "event": "evidence",
-   "at_ms": 17,
+   "at_ms": 4203,
    "data": {
     "question": "Quelle est la durée légale du travail par semaine ?",
     "corpus_source": "processed",
@@ -1138,45 +1116,44 @@
   },
   {
    "event": "step_start",
-   "at_ms": 18,
+   "at_ms": 4204,
    "data": {
     "step": "generation"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 18,
+   "at_ms": 4205,
    "data": {
     "step": "generation",
     "label": "Génération de la réponse",
     "status": "warning",
-    "ms": 0,
+    "ms": 3,
     "detail": "Mode : mode dégradé (extraits). 5 citation(s) vérifiée(s).",
     "generation_mode": "fallback"
    }
   },
   {
    "event": "step_start",
-   "at_ms": 18,
+   "at_ms": 4205,
    "data": {
     "step": "guard_output"
    }
   },
   {
    "event": "step_end",
-   "at_ms": 18,
+   "at_ms": 4205,
    "data": {
     "step": "guard_output",
-    "label": "Garde-fou de sortie",
+    "label": "Contrôle de sortie",
     "status": "ok",
     "ms": 0,
-    "detail": "Non applicable : aucun texte généré par le modèle.",
-    "verdict": null
+    "detail": "Non applicable : aucun texte généré par le modèle."
    }
   },
   {
    "event": "result",
-   "at_ms": 19,
+   "at_ms": 4206,
    "data": {
     "question": "Quelle est la durée légale du travail par semaine ?",
     "corpus_source": "processed",
@@ -2028,7 +2005,7 @@
      "unknown_terms": []
     },
     "result": {
-     "answer": "⚠️ **Génération IA indisponible** (LLM_API_KEY / LLM_MODEL non configurés). Voici les extraits exacts des articles les plus pertinents, sans interprétation juridique :\n\n> **Article 241** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 66)\n> « Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant… »\n\n> **Article 39** — Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019 (p. 10)\n> « Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement. »\n\n> **Article L.135** — Code du travail du Sénégal (p. 39)\n> « Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la… »\n\n> **Article 298** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 82)\n> « Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions. »\n\n> **Article 43** — Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019 (p. 11)\n> « Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du… »",
+     "answer": "⚠️ **Génération IA indisponible** (génération désactivée par précaution de sécurité). Voici les extraits exacts des articles les plus pertinents, sans interprétation juridique :\n\n> **Article 241** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 66)\n> « Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant… »\n\n> **Article 39** — Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019 (p. 10)\n> « Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement. »\n\n> **Article L.135** — Code du travail du Sénégal (p. 39)\n> « Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la… »\n\n> **Article 298** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 82)\n> « Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions. »\n\n> **Article 43** — Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019 (p. 11)\n> « Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du… »",
      "explanation": "",
      "citations": [
       {
@@ -2083,7 +2060,7 @@
       }
      ],
      "limitations": [
-      "Génération IA indisponible : LLM_API_KEY / LLM_MODEL non configurés.",
+      "Génération IA indisponible : génération désactivée par précaution de sécurité.",
       "Articles L.135, L.3, L.166, L.149, L.150 : issus de CODE_TRAVAIL_1997, POSSIBLEMENT ABROGÉ par CODE_TRAVAIL_2026. Ils ne doivent pas être présentés comme le droit en vigueur.",
       "Statut non vérifié (CODE_TRAVAIL_2026, articles 241, 298, 54, 247, 295, 299, 300, 452) : version et applicabilité actuelle à contrôler au Journal officiel.",
       "Statut non vérifié (CCN_SECURITE_PRIVEE_2019, articles 39, 43, 24, 45) : version et applicabilité actuelle à contrôler au Journal officiel.",
@@ -2098,27 +2075,27 @@
     },
     "trace": [
      {
-      "step": "Garde-fous d'entrée",
-      "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
-      "ms": 0,
-      "status": "warning"
+      "step": "Contrôle de sécurité",
+      "detail": "Aucun signal bloquant à ce stade ; analyse approfondie avant toute réponse.",
+      "ms": 1,
+      "status": "ok"
      },
      {
       "step": "Recherche documentaire",
       "detail": "1426 articles chargés (source : processed).",
-      "ms": 0,
+      "ms": 23,
       "status": "ok"
      },
      {
       "step": "Classement BM25",
       "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 5 article(s) retenu(s) : Art. 241 (bm25), Art. 39 (bm25), Art. L.135 (bm25), Art. 298 (bm25), Art. 43 (bm25)",
-      "ms": 7,
+      "ms": 499,
       "status": "ok"
      },
      {
       "step": "Récupération des relations",
       "detail": "Neo4j injoignable — relations lues par `graph` dans data/processed/ (secours JSON, mêmes relations extraites) : 20 trouvée(s).",
-      "ms": 4,
+      "ms": 3678,
       "status": "ok"
      },
      {
@@ -2128,42 +2105,30 @@
       "status": "ok"
      },
      {
+      "step": "Analyse de sécurité",
+      "detail": "Aucun signal bloquant détecté.",
+      "ms": 3,
+      "status": "ok"
+     },
+     {
       "step": "Génération de la réponse",
       "detail": "Mode : mode dégradé (extraits). 5 citation(s) vérifiée(s).",
       "ms": 0,
       "status": "warning"
      },
      {
-      "step": "Garde-fou de sortie",
+      "step": "Contrôle de sortie",
       "detail": "Non applicable : aucun texte généré par le modèle.",
       "ms": 0,
       "status": "ok"
      }
     ],
-    "guardrails": {
-     "input": [
-      {
-       "detector": "Prompt Guard 2",
-       "stage": "input",
-       "status": "disabled",
-       "label": "",
-       "score": null,
-       "categories": [],
-       "detail": "non configuré (PROMPT_GUARD_URL)",
-       "ms": 0
-      },
-      {
-       "detector": "Llama Guard 4",
-       "stage": "input",
-       "status": "disabled",
-       "label": "",
-       "score": null,
-       "categories": [],
-       "detail": "non configuré (LLAMA_GUARD_URL)",
-       "ms": 0
-      }
-     ],
-     "output": null
+    "security": {
+     "status": "clear",
+     "title": "",
+     "message": "",
+     "notices": [],
+     "incident_id": null
     }
    }
   }

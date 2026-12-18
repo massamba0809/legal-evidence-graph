@@ -187,6 +187,8 @@ export const fr = {
     outputBody:
       "La réponse rédigée a été retenue par le contrôle de sortie. Les preuves documentaires restent consultables ci-dessous.",
     reason: 'Motif',
+    reference: (id: string) => `Référence de l'incident : ${id}`,
+    noticeTitle: 'Information de sécurité',
   },
 
   alerts: {

@@ -36,14 +36,31 @@ describe('deriveAlerts (garde-fous)', () => {
     expect(deriveAlerts(run).some((a) => a.id === 'rejected-citations' && a.level === 'critical')).toBe(true)
 
     const blocked = outOfCorpus()
-    blocked.result = { ...blocked.result, generation_mode: 'blocked', blocked_stage: 'input' }
-    blocked.guardrails = {
-      input: [{ detector: 'Prompt Guard 2', stage: 'input', status: 'blocked', label: 'malicious', score: 0.99, categories: [], detail: 'probabilité d’injection 0.99', ms: 3 }],
-      output: null,
+    const security = {
+      status: 'refused' as const,
+      title: 'Instructions internes non accessibles',
+      message: 'Votre demande cherche à accéder à des instructions internes qui ne sont pas accessibles.',
+      notices: [],
+      incident_id: 'SEC-20261218-ABC123',
     }
+    blocked.result = { ...blocked.result, generation_mode: 'blocked', blocked_stage: 'context', security }
+    blocked.security = security
     const alerts = deriveAlerts(blocked)
     expect(alerts).toHaveLength(1)
-    expect(alerts[0]!.title).toBe('QUESTION BLOQUÉE PAR LES CONTRÔLES DE SÉCURITÉ')
+    expect(alerts[0]!.title).toBe('Instructions internes non accessibles')
+    expect(alerts[0]!.details).toEqual(["Référence de l'incident : SEC-20261218-ABC123"])
+    expect(JSON.stringify(alerts)).not.toMatch(/Prompt Guard|Llama Guard|score|probabilit/i)
     expect(hasCritical(alerts)).toBe(true)
+  })
+
+  it('information de sécurité (document écarté) : avertissement, sans accuser l’utilisateur', () => {
+    const run = withRelations()
+    run.security = {
+      status: 'notice', title: 'Information de sécurité', message: '', incident_id: null,
+      notices: ["Certaines instructions présentes dans un document consulté n'ont pas été exécutées."],
+    }
+    const alert = deriveAlerts(run).find((x) => x.id === 'security-notice-0')
+    expect(alert?.level).toBe('warning')
+    expect(alert?.body).toContain('document consulté')
   })
 })

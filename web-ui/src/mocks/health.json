@@ -11,11 +11,7 @@
  },
  "llm": {
   "configured": false,
-  "model": null
+  "model": "muse-glimmer"
  },
- "guardrails": {
-  "prompt_guard": false,
-  "llama_guard": false,
-  "fail_mode": "open"
- }
+ "protection": "restricted"
 }

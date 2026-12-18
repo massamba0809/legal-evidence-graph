@@ -16,10 +16,9 @@ if str(ROOT) not in sys.path:
 
 
 @pytest.fixture(autouse=True)
-def offline_engine(monkeypatch):
+def offline_engine(monkeypatch, tmp_path):
     from config import settings
     from retrieval import search
-    from services import guardrails
 
     # load_corpus() est mis en cache pour tout le processus (lru_cache) : on le vide avant le test, et après
     # pour que les suites suivantes rechargent leur propre corpus (démonstration pour tests/).
@@ -33,8 +32,8 @@ def offline_engine(monkeypatch):
         "LLAMA_GUARD_URL": "",
         "PROMPT_GUARD_URL": "",
         "PROMPT_GUARD_API": "vllm",
+        "SECURITY_AUDIT_FILE": tmp_path / "audit.jsonl",  # jamais le vrai journal de sécurité
     }.items():
         monkeypatch.setattr(settings, name, value)
-    monkeypatch.setattr(guardrails, "_input_cache", {})
     yield
     search.load_corpus.cache_clear()

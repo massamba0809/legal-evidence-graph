@@ -48,7 +48,7 @@ export function findRecording(question: string): RecordingKey | null {
 
 export async function replayRecorded(
   question: string,
-  { signal, onEvent }: { signal?: AbortSignal; onEvent: (event: StreamEvent) => void },
+  { signal, onEvent, delayScale = 1 }: { signal?: AbortSignal; onEvent: (event: StreamEvent) => void; delayScale?: number },
 ): Promise<PipelineResult> {
   const key = findRecording(question)
   if (!key) throw new ApiError('not_found', 'offline_unknown')
@@ -58,8 +58,8 @@ export async function replayRecorded(
     for (const raw of recording.events) {
       const event = { event: raw.event, data: raw.data } as StreamEvent
       onEvent(event)
-      if (event.event === 'step_start') await sleep(STEP_DELAY[event.data.step] ?? 300, signal)
-      else await sleep(80, signal)
+      if (event.event === 'step_start') await sleep((STEP_DELAY[event.data.step] ?? 300) * delayScale, signal)
+      else await sleep(80 * delayScale, signal)
       if (event.event === 'result') result = event.data
     }
   } catch (err) {

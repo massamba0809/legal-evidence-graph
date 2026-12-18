@@ -34,6 +34,15 @@ export default function ConversationPage({ id }: { id: string }) {
     if (run?.phase === 'running') bottom.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'end' })
   }, [run?.messageId, run?.phase, reduced])
 
+  // Résultat arrivé : afficher le début du dossier (question et alertes critiques en premier).
+  useEffect(() => {
+    if (run?.phase !== 'done' || !run.messageId) return
+    const t = setTimeout(() => {
+      document.getElementById(`q-${run.messageId}`)?.closest('[data-dossier]')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    }, 120)
+    return () => clearTimeout(t)
+  }, [run?.phase, run?.messageId, reduced])
+
   // Après le résultat : le guide présente la réponse, puis désigne l'alerte rouge s'il y en a une.
   const finishedResult = run?.phase === 'done' ? run.result : undefined
   useEffect(() => {

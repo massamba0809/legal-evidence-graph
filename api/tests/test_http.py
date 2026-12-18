@@ -70,3 +70,15 @@ def test_subgraph_nodes_carry_their_document():
     assert all(n["document_id"] for n in body["nodes"])
     assert all(e["source"] in ids and e["target"] in ids for e in body["edges"])
     assert client.get("/api/subgraph", params={"ids": ""}).status_code == 422
+
+
+def test_compression_spares_stream_and_pdf():
+    gz = {"Accept-Encoding": "gzip"}
+    question = "Quelle est la durée légale du travail par semaine ?"
+    big = client.post("/api/ask", json={"question": question}, headers=gz)
+    if "gzip" not in big.headers.get("content-encoding", ""):
+        pytest.skip("Compression non activée avec cette version de Starlette")
+    stream = client.post("/api/ask/stream", json={"question": question}, headers=gz)
+    assert "content-encoding" not in stream.headers
+    pdf = client.get("/api/documents/CODE_TRAVAIL_2026/pdf", headers={**gz, "Range": "bytes=0-1023"})
+    assert pdf.status_code == 206 and "content-encoding" not in pdf.headers

@@ -1,4 +1,3 @@
-import { m } from 'framer-motion'
 import { Info, OctagonAlert, TriangleAlert } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useReducedMotion } from '@/hooks/useMotion'
@@ -45,16 +44,13 @@ export function GuardrailAlert({ level, title, children, details, shake = level 
   const Icon = style.icon
   const critical = level === 'critical'
   return (
-    <m.div
+    <div
       id={id}
       data-alert={level}
       role={critical ? 'alert' : 'note'}
       aria-live={critical ? 'assertive' : undefined}
       aria-label={`${fr.alerts.levels[level]} : ${title}`}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-      animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      className={cn('rounded-xl', level === 'info' ? 'px-3.5 py-2.5' : 'px-4 py-3.5 sm:px-5', style.box, critical && shake && !reduced && 'animate-shake', className)}
+      className={cn('rounded-xl', level === 'info' ? 'px-3.5 py-2.5' : 'px-4 py-3.5 sm:px-5', style.box, critical && shake && !reduced ? 'animate-alert-critical' : 'animate-rise', className)}
     >
       <div className="flex gap-3">
         <Icon className={cn('mt-0.5 shrink-0', level === 'info' ? 'size-4' : 'size-6', style.iconClass)} aria-hidden strokeWidth={critical ? 2.4 : 2} />
@@ -81,6 +77,6 @@ export function GuardrailAlert({ level, title, children, details, shake = level 
           )}
         </div>
       </div>
-    </m.div>
+    </div>
   )
 }

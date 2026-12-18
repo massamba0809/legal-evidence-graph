@@ -77,7 +77,7 @@ export const fr = {
 
   ask: {
     label: 'Votre question',
-    placeholder: 'Écrivez votre question sur le droit du travail…',
+    placeholder: 'Écrivez votre question…',
     send: 'Rechercher',
     cancel: 'Arrêter la recherche',
     hint: 'Entrée pour envoyer · Maj + Entrée pour aller à la ligne · Ctrl + Espace pour dicter',

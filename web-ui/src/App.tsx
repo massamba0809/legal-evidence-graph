@@ -8,8 +8,8 @@ import { Toaster } from '@/components/ui/toast'
 import { useAppearance } from '@/hooks/useAppearance'
 import { useReducedMotion } from '@/hooks/useMotion'
 import { fr } from '@/i18n/fr'
+import HomePage from '@/pages/HomePage'
 
-const HomePage = lazy(() => import('@/pages/HomePage'))
 const ConversationPage = lazy(() => import('@/pages/ConversationPage'))
 const DesignPage = lazy(() => import('@/pages/DesignPage'))
 const CreditsPage = lazy(() => import('@/pages/CreditsPage'))

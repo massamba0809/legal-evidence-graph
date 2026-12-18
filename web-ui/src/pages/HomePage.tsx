@@ -1,4 +1,3 @@
-import { m } from 'framer-motion'
 import { BookOpenCheck, Briefcase, CalendarDays, Clock, Hourglass, Network, ScrollText, Search, ShieldCheck, UserRound, Users, type LucideIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link } from 'wouter'
@@ -7,7 +6,6 @@ import { TextileMotif } from '@/components/brand/TextileMotif'
 import { ActionBar } from '@/components/layout/ActionBar'
 import { AppShell } from '@/components/layout/AppShell'
 import { useAsk } from '@/hooks/useAsk'
-import { useReducedMotion } from '@/hooks/useMotion'
 import { fr } from '@/i18n/fr'
 import { cn } from '@/lib/utils'
 import { useSession } from '@/store/session'
@@ -24,14 +22,12 @@ const EXAMPLES: { key: keyof typeof fr.examples; icon: LucideIcon }[] = [
 
 export default function HomePage() {
   const { ask, cancel, running } = useAsk()
-  const reduced = useReducedMotion()
   const focusMessage = useUi((s) => s.focusMessage)
   const run = useSession((s) => s.run)
   useEffect(() => {
     focusMessage(null)
     if (useSession.getState().run?.phase !== 'running') useSession.getState().clear()
   }, [focusMessage])
-  const appear = (i: number) => (reduced ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.3, delay: 0.05 * i, ease: 'easeOut' as const } })
 
   return (
     <AppShell showPanel>
@@ -39,7 +35,7 @@ export default function HomePage() {
         <div className="relative">
           <TextileMotif />
           <section className="relative mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-6 sm:px-6 md:grid-cols-[1.1fr_1fr] md:items-center md:pt-10">
-            <m.div {...appear(0)} className="space-y-4">
+            <div className="space-y-4">
               <p className="inline-flex items-center gap-2 rounded-full border border-primary-soft-2 bg-primary-soft px-3 py-1 text-sm font-semibold text-primary">
                 <ScrollText className="size-4" aria-hidden />
                 {fr.home.eyebrow}
@@ -49,10 +45,10 @@ export default function HomePage() {
               <p className="max-w-xl rounded-xl border border-border bg-surface/80 px-4 py-3 text-[0.95rem] leading-relaxed text-ink-2">
                 <strong className="text-ink">{fr.home.noEvidenceRule}</strong> {fr.home.noEvidenceRuleText} {fr.home.notAdvice}
               </p>
-            </m.div>
-            <m.div {...appear(1)}>
+            </div>
+            <div>
               <Photo slug="port-dakar" eager sizes="(min-width: 768px) 45vw, 100vw" className="aspect-[3/2] rounded-2xl border border-border shadow-md" />
-            </m.div>
+            </div>
           </section>
         </div>
 
@@ -68,7 +64,7 @@ export default function HomePage() {
             </div>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {EXAMPLES.map(({ key, icon: Icon }, i) => (
-                <m.li key={key} {...appear(i + 2)}>
+                <li key={key} className="animate-rise" style={{ animationDelay: `${i * 60}ms` }}>
                   <button
                     type="button"
                     disabled={running}
@@ -83,7 +79,7 @@ export default function HomePage() {
                     </span>
                     <span className="text-[1rem] font-semibold leading-snug text-ink group-hover:text-primary">{fr.examples[key].question}</span>
                   </button>
-                </m.li>
+                </li>
               ))}
             </ul>
           </section>

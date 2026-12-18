@@ -18,12 +18,12 @@ export function Header({ showPanelButton }: { showPanelButton: boolean }) {
   return (
     <header data-app-header className="no-print z-30 shrink-0 border-b border-border bg-surface">
       <div className="lisere" aria-hidden />
-      <div className="flex min-h-16 items-center gap-2 px-3 sm:px-5">
+      <div className="flex min-h-14 items-center gap-1 px-1.5 sm:min-h-16 sm:gap-2 sm:px-5">
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setHistoryOpen(true)} aria-label={fr.nav.openHistory}>
           <History aria-hidden />
         </Button>
         <Brand />
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
           <HealthIndicator />
           <div className="hidden md:block">
             <Segmented

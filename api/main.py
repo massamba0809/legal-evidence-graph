@@ -12,6 +12,7 @@ par des virgules, par défaut le serveur de développement Vite).
 """
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import re
@@ -20,6 +21,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -53,6 +55,17 @@ app.add_middleware(
     allow_headers=["Content-Type", "Range"],
     expose_headers=["Accept-Ranges", "Content-Range", "Content-Length"],
 )
+
+# Compression des réponses (interface compilée, JSON) pour les réseaux mobiles. Activée seulement si Starlette
+# sait exclure des types : le flux SSE (text/event-stream) ne doit jamais être retenu, et le PDF reste servi
+# tel quel pour les requêtes Range.
+try:
+    from starlette.middleware.gzip import DEFAULT_EXCLUDED_CONTENT_TYPES as _GZIP_EXCLUDED
+except ImportError:  # Starlette ancien : pas de compression
+    _GZIP_EXCLUDED = None
+if _GZIP_EXCLUDED is not None and "exclude_content_types" in inspect.signature(GZipMiddleware.__init__).parameters:
+    app.add_middleware(GZipMiddleware, minimum_size=1024,
+                       exclude_content_types=(*_GZIP_EXCLUDED, "text/event-stream", "application/pdf"))
 
 
 class Question(BaseModel):

@@ -50,11 +50,11 @@ export function AvatarMedallion() {
   const { state, character, caption } = useAvatar()
   const update = useUi((s) => s.update)
   return (
-    <div className="mb-1 flex items-center gap-3 rounded-2xl border border-border bg-surface px-2 py-1.5 shadow-sm">
-      <div className="relative size-14 shrink-0 overflow-hidden rounded-full border-2 border-primary-soft-2 bg-primary-soft">
+    <div className="mb-1.5 flex items-center gap-2.5 rounded-xl border border-border bg-surface px-1.5 py-1 shadow-sm">
+      <div className="relative size-11 shrink-0 overflow-hidden rounded-full border-2 border-primary-soft-2 bg-primary-soft">
         <AvatarFigure state={state} character={character} className="absolute left-1/2 top-[-6%] h-[230%] w-[230%] -translate-x-1/2" title={fr.avatar.alt} />
       </div>
-      <p aria-live="polite" className="min-w-0 flex-1 text-sm font-semibold leading-snug text-ink-2">
+      <p aria-live="polite" className="line-clamp-2 min-w-0 flex-1 text-[0.85rem] font-semibold leading-snug text-ink-2">
         {caption}
       </p>
       <button type="button" onClick={() => update({ avatarVisible: false })} className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-bg-subtle hover:text-ink" aria-label={fr.avatar.hide}>

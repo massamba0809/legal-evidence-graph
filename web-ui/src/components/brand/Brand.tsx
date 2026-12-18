@@ -6,16 +6,17 @@ import { cn } from '@/lib/utils'
 /** Marque : emplacement de logo institutionnel (vide par défaut) + nom et sous-titre. Aucun emblème officiel. */
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="group flex min-h-11 items-center gap-3 rounded-lg text-ink no-underline" aria-label={`${fr.app.name} — ${fr.nav.home}`}>
+    <Link href="/" className="group flex min-h-11 items-center gap-3 rounded-lg text-ink no-underline">
       {LOGO_URL ? (
         <img src={LOGO_URL} alt={LOGO_ALT} className="h-10 w-auto" />
       ) : (
         <span data-logo-slot aria-hidden className="hidden" />
       )}
-      <GraphMark className="size-9 shrink-0" />
+      <GraphMark className="hidden size-9 shrink-0 sm:block" />
       <span className="flex flex-col leading-tight">
-        <span className="text-[1.05rem] font-bold tracking-[0.01em] text-ink group-hover:text-primary">{fr.app.name}</span>
-        {!compact && <span className="text-[0.8rem] text-muted">{fr.app.subtitle}</span>}
+        <span className="whitespace-nowrap text-[0.98rem] font-bold tracking-[0.01em] text-ink group-hover:text-primary sm:text-[1.05rem]">{fr.app.name}</span>
+        {!compact && <span className="hidden text-[0.8rem] text-muted sm:block">{fr.app.subtitle}</span>}
+        <span className="sr-only"> — {fr.nav.home}</span>
       </span>
     </Link>
   )

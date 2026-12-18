@@ -4,7 +4,7 @@ import { OctagonAlert } from 'lucide-react'
 import { memo, useMemo, type CSSProperties } from 'react'
 import { documentMeta } from '@/config/documents'
 import { fr } from '@/i18n/fr'
-import { artLabel, docShort, relationVerb } from '@/lib/format'
+import { artLabel, relationVerb } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useViewers } from '@/store/viewers'
 import type { Evidence, EvidencePack, GraphSource } from '@/types/api'
@@ -31,7 +31,6 @@ const ArticleNodeView = memo(function ArticleNodeView({ data }: NodeProps<Articl
           e.origin === 'retrieved' ? 'border-[var(--doc)] dark:border-[var(--doc-dark)]' : 'border-dashed border-[var(--doc)] dark:border-[var(--doc-dark)]',
           e.is_repealed && 'outline outline-2 outline-offset-2 outline-dashed outline-crit',
         )}
-        aria-label={`${fr.answer.article(e.article_number)}, ${docShort(e.document_id, e.document_title)}, ${e.origin === 'retrieved' ? fr.status.retrieved : fr.status.related}${e.is_repealed ? `, ${fr.status.possibly_repealed}` : ''}`}
       >
         <span className="flex items-center justify-between gap-1">
           <span className="text-[0.95rem] font-bold text-ink">{artLabel(e.article_number)}</span>
@@ -42,6 +41,10 @@ const ArticleNodeView = memo(function ArticleNodeView({ data }: NodeProps<Articl
           <span className="line-clamp-2">{meta.short}</span>
         </span>
         {data.expert && <span className="mt-1 block truncate font-mono text-[0.62rem] text-muted">{e.article_id}</span>}
+        <span className="sr-only">
+          , {e.origin === 'retrieved' ? fr.status.retrieved : fr.status.related}
+          {e.is_repealed ? `, ${fr.status.possibly_repealed}` : ''}
+        </span>
       </button>
       <Handle type="source" position={Position.Right} className="!size-2 !border-0 !bg-border-strong" />
     </div>

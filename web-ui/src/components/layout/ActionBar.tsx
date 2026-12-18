@@ -87,14 +87,14 @@ export function ActionBar({ onSubmit, onCancel, running }: { onSubmit: (q: strin
   const message = dictation.status === 'listening' || dictation.status === 'error' || dictation.status === 'unsupported' ? dictation.message : notice
 
   return (
-    <div data-action-bar className="no-print sticky bottom-0 z-20 border-t border-border bg-bg/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur supports-[backdrop-filter]:bg-bg/85 sm:px-6">
+    <div data-action-bar className="no-print sticky bottom-0 z-20 border-t border-border bg-bg/95 px-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur supports-[backdrop-filter]:bg-bg/85 sm:px-6 sm:pt-2">
       <div className="mx-auto w-full max-w-3xl">
         {!desktop && avatarVisible && (
           <Suspense fallback={null}>
             <AvatarMedallion />
           </Suspense>
         )}
-        <div className={cn('mb-2 flex justify-center', desktop && '-mt-10')}>
+        <div className={cn('mb-1.5 flex justify-center sm:mb-2', desktop && '-mt-10')}>
           <MicButton listening={dictation.status === 'listening'} supported={dictation.supported} level={dictation.level} onToggle={dictation.toggle} disabled={running} />
         </div>
         <form

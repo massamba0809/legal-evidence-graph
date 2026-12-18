@@ -9,7 +9,7 @@ import streamlit as st
 from config import settings
 from retrieval.embeddings import get_embedder
 from retrieval.search import load_corpus, search_articles
-from services.pipeline import run_pipeline
+from services.pipeline import run_generation, run_retrieval
 from ui import components as ui
 from ui.graph_visualizer import RELATION_STYLE, build_graph_figure
 
@@ -53,7 +53,7 @@ question = st.text_area(
 )
 c1, c2 = st.columns([1, 4])
 with c1:
-    analyse = st.button("⚖️ Analyser la question", type="primary", width="stretch")
+    analyse = st.button("Analyser la question", icon=":material/gavel:", type="primary", width="stretch", key="analyse")
 
 examples = covered_examples(corpus_source, len(corpus))
 if examples:
@@ -70,20 +70,16 @@ if analyse or st.session_state.pop("run", False):
     if not st.session_state.question.strip():
         st.warning("Saisissez une question.")
     else:
-        wait = " La génération IA peut prendre jusqu'à une minute." if settings.llm_configured() else ""
-        with st.status(f"Analyse en cours…{wait}", expanded=False) as status:
-            st.write("Recherche documentaire et classement BM25…")
-            out = run_pipeline(st.session_state.question.strip())
-            st.write("Relations, dossier de preuves et génération terminés.")
-            status.update(label="Analyse terminée", state="complete")
-        st.session_state.last = out
+        # Phase rapide (< 1 s) : la réponse IA est générée en fin de script, voir plus bas.
+        st.session_state.last = run_retrieval(st.session_state.question.strip())
 
 out = st.session_state.get("last")
+answer_slot = trace_slot = lim_slot = None
 if out:
-    pack, result = out["evidence_pack"], out["result"]
+    pack = out["evidence_pack"]
 
     ui.section("A · Réponse")
-    ui.render_answer(result)
+    answer_slot = st.container()  # rempli en fin de script, après l'affichage des preuves
 
     tab_ev, tab_graph, tab_trace, tab_lim = st.tabs([
         f"B · Preuves juridiques ({pack['evidence_count']})",
@@ -112,9 +108,9 @@ if out:
             } for r in pack["graph_relations"]]
             st.dataframe(rows, width="stretch", hide_index=True)
     with tab_trace:
-        ui.render_trace(out["trace"])
+        trace_slot = st.empty()
     with tab_lim:
-        ui.render_limitations(result)
+        lim_slot = st.empty()
 
 st.markdown(
     "<div style='text-align:center;color:#9AA3B5;font-size:.78rem;margin-top:2.5rem'>"
@@ -122,3 +118,24 @@ st.markdown(
     "</div>",
     unsafe_allow_html=True,
 )
+
+# --------------------------------------------------------------------------- #
+# Réponse IA : lente (30 s à 1 min 30 avec Muse Glimmer), donc exécutée EN DERNIER.
+# Preuves, graphe et trace sont déjà affichés ; la réponse remplit son emplacement réservé.
+# --------------------------------------------------------------------------- #
+if out:
+    if out["result"] is None:
+        trace_slot.container().markdown(ui.trace_html(out["trace"], pending=True), unsafe_allow_html=True)
+        lim_slot.info("Les limites s'afficheront avec la réponse.")
+        msg = (f"{settings.LLM_MODEL} rédige la réponse à partir des preuves (30 s à 1 min 30)…"
+               if settings.llm_configured() else "Préparation de la réponse…")
+        with answer_slot.skeleton(height=220):
+            with st.spinner(msg):
+                run_generation(out)
+            ui.render_answer(out["result"])
+    else:
+        with answer_slot:
+            ui.render_answer(out["result"])
+    trace_slot.container().markdown(ui.trace_html(out["trace"]), unsafe_allow_html=True)
+    with lim_slot.container():
+        ui.render_limitations(out["result"])

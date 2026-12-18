@@ -181,15 +181,21 @@ def render_evidence(pack: dict) -> None:
                "indicateur de validité juridique ; le nombre de preuves ne l'est pas non plus.")
 
 
-def render_trace(trace: list[dict]) -> None:
-    color = {"ok": "#2E8B57", "warning": "#C9A227", "error": "#B23A48"}
+def trace_html(trace: list[dict], pending: bool = False) -> str:
+    color = {"ok": "#2E8B57", "warning": "#C9A227", "error": "#B23A48", "pending": "#B8C0CC"}
+    if pending:
+        trace = trace + [{"step": "Génération de la réponse", "detail": "En cours…", "ms": 0, "status": "pending"}]
     rows = "".join(
         f"""<div class="leg-step"><div class="dot" style="background:{color[s['status']]}">{i}</div>
-        <div><div class="t">{esc(s['step'])} <span style="color:#9AA3B5;font-weight:400;font-size:.78rem">· {s['ms']} ms</span></div>
+        <div><div class="t">{esc(s['step'])} <span style="color:#9AA3B5;font-weight:400;font-size:.78rem">{'· ' + str(s['ms']) + ' ms' if s['status'] != 'pending' else ''}</span></div>
         <div class="d">{esc(s['detail'])}</div></div></div>"""
         for i, s in enumerate(trace, 1)
     )
-    st.markdown(f'<div class="leg-card">{rows}</div>', unsafe_allow_html=True)
+    return f'<div class="leg-card">{rows}</div>'
+
+
+def render_trace(trace: list[dict]) -> None:
+    st.markdown(trace_html(trace), unsafe_allow_html=True)
 
 
 def render_limitations(result: dict) -> None:

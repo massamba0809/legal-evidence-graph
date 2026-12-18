@@ -53,3 +53,20 @@ EXCERPT_CHARS = int(os.getenv("EXCERPT_CHARS", "600"))
 
 def llm_configured() -> bool:
     return bool(LLM_API_KEY and LLM_MODEL)
+
+
+# --------------------------------------------------------------------------- #
+# Ingestion & graphe Neo4j (modules ingestion/ et graph/)
+# --------------------------------------------------------------------------- #
+DOCUMENTS_DIR = Path(os.getenv("DOCUMENTS_DIR", ROOT_DIR / "data" / "documents"))
+SOURCES_FILE = Path(os.getenv("SOURCES_FILE", DOCUMENTS_DIR / "sources.json"))
+
+NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
+NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
+NEO4J_TIMEOUT = float(os.getenv("NEO4J_TIMEOUT", "5"))
+
+# Si Neo4j est injoignable, graph.retrieve_related lit les relations déjà extraites
+# dans data/processed/ (mêmes relations déterministes, marquées backend="json_fallback").
+GRAPH_FALLBACK_JSON = os.getenv("GRAPH_FALLBACK_JSON", "true").lower() in ("1", "true", "yes")

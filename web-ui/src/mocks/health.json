@@ -1,0 +1,17 @@
+{
+ "status": "ok",
+ "corpus": {
+  "source": "processed",
+  "article_count": 1426,
+  "document_count": 6
+ },
+ "neo4j": {
+  "available": false,
+  "fallback_json": true
+ },
+ "llm": {
+  "configured": false,
+  "model": "muse-glimmer"
+ },
+ "protection": "restricted"
+}

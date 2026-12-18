@@ -1,0 +1,104 @@
+{
+ "CODE_TRAVAIL_2026": {
+  "status": "to_verify",
+  "document_type": "code",
+  "file_name": "DOCUMENT JURIDIQUE/TRAVAIL/loi-2026-19-portant-code-du-travail-senegal.pdf",
+  "document_id": "CODE_TRAVAIL_2026",
+  "title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+  "number": "2026-19",
+  "publication_date": "2026-09-03",
+  "effective_date": null,
+  "source_url": null,
+  "publisher": "Version scannée signée (pas une édition du Journal officiel)",
+  "retrieved_at": "2026-12-18",
+  "version_note": "PDF scanné, texte obtenu par OCR (Tesseract, fra). En-tête lu sur l'image : « Loi n° 2026-19 portant Code du Travail ». Adoptée par l'Assemblée nationale le 18 août 2026, signée à Dakar le 3 septembre 2026 (date utilisée comme publication_date, faute de référence au JO). L'article 462 abroge la loi n° 97-17 du 1er décembre 1997 portant Code du Travail. CONFLIT DE NUMÉRO : le JO n° 7932 du 18 septembre 2026 publie la loi n° 2026-19 portant Code de la Sécurité sociale (mêmes dates d'adoption et de signature). Numéro et publication au JO à vérifier.",
+  "quality_notes": [
+   "PDF scanné de 130 pages, une colonne : OCR de bonne qualité mais pas parfait (un premier essai d'OCR avait lu « 2026-10 »)",
+   "Les extraits doivent être relus sur le scan avant d'être cités",
+   "URL d'origine inconnue : à compléter",
+   "130 page(s) issues d'OCR : texte à relire avant citation"
+  ],
+  "file_sha256": "207ae47564ebd9b362b32e3d685764ca92db9ddea2fc86d1d876a2b3e20e4910",
+  "relations": [
+   {
+    "source_document_id": "CODE_TRAVAIL_2026",
+    "target_document_id": "CODE_TRAVAIL_1997",
+    "relation_type": "REPEALS",
+    "source_method": "regex",
+    "confidence": 1.0,
+    "validation_status": "to_verify",
+    "evidence_text": "Abrogation La présente loi abroge la loi n° 97-17 du 1°\" décembre 1997 portant Code du Travail.",
+    "evidence_article_id": "CODE_TRAVAIL_2026_ARTICLE_462",
+    "evidence_page": 130,
+    "raw_citation": "abroge la loi n° 97-17",
+    "source_quality": "ocr",
+    "direction": "out"
+   }
+  ],
+  "backend": "json_fallback",
+  "pdf_available": true
+ },
+ "CCN_SECURITE_PRIVEE_2019": {
+  "status": "to_verify",
+  "document_type": "convention_collective",
+  "file_name": "DOCUMENT JURIDIQUE/convention/JO-7276-du-29-fevrier-2020.pdf",
+  "document_id": "CCN_SECURITE_PRIVEE_2019",
+  "title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+  "number": null,
+  "publication_date": "2020-02-29",
+  "effective_date": null,
+  "source_url": null,
+  "publisher": "Journal officiel de la République du Sénégal, n° 7276 du 29 février 2020 (copie diffusée par vie-publique.sn)",
+  "retrieved_at": "2026-12-18",
+  "version_note": "Convention sectorielle (sécurité privée), datée du 17 janvier 2019 et publiée au JO du 29 février 2020. Elle ne s'applique qu'aux employeurs et salariés de ce secteur. Les annexes (classification, grille de salaires) ne sont pas extraites comme articles.",
+  "quality_notes": [
+   "PDF textuel, 26 pages, deux colonnes",
+   "Table des matières écartée ; partie non officielle (annonces) ignorée",
+   "URL d'origine inconnue : à compléter"
+  ],
+  "file_sha256": "aa408a9b3da713f000398ad1b1fb5830160d5188ca9ef6b41d653d089bf810af",
+  "relations": [],
+  "backend": "json_fallback",
+  "pdf_available": true
+ },
+ "CODE_TRAVAIL_1997": {
+  "status": "possibly_repealed",
+  "document_type": "code",
+  "file_name": "DOCUMENT JURIDIQUE/TRAVAIL/code-travail-senegal.pdf",
+  "document_id": "CODE_TRAVAIL_1997",
+  "title": "Code du travail du Sénégal",
+  "number": "97-17",
+  "publication_date": "1997-12-01",
+  "effective_date": null,
+  "source_url": null,
+  "publisher": "JURISCONSULT (bibliothèque juridique numérique) — compilation non officielle",
+  "retrieved_at": "2026-12-18",
+  "version_note": "Version consolidée non officielle (PDF généré par TCPDF le 2018-05-29). Les articles L.49 et L.76 bis portent la mention « Loi 2015-04 du 12 février 2015 ». Le numéro de loi 97-17 du 1er décembre 1997 n'est pas imprimé dans le PDF (référence externe, à vérifier). Le corpus contient aussi un PDF scanné nommé « loi-2026-19-portant-code-du-travail » : si un nouveau Code du travail a été adopté, ce texte de 1997 peut ne plus être en vigueur. À confronter au Journal officiel.",
+  "quality_notes": [
+   "PDF textuel, 78 pages",
+   "Page 1 vide, page 2 : mentions de l'éditeur (ignorées)",
+   "URL d'origine du téléchargement inconnue : à compléter",
+   "1 page(s) issues d'OCR : texte à relire avant citation"
+  ],
+  "file_sha256": "fdcae129b52374c0177034d7ecc32da40ecb3834a438000749d4761858813572",
+  "repealed_by": "CODE_TRAVAIL_2026",
+  "relations": [
+   {
+    "source_document_id": "CODE_TRAVAIL_2026",
+    "target_document_id": "CODE_TRAVAIL_1997",
+    "relation_type": "REPEALS",
+    "source_method": "regex",
+    "confidence": 1.0,
+    "validation_status": "to_verify",
+    "evidence_text": "Abrogation La présente loi abroge la loi n° 97-17 du 1°\" décembre 1997 portant Code du Travail.",
+    "evidence_article_id": "CODE_TRAVAIL_2026_ARTICLE_462",
+    "evidence_page": 130,
+    "raw_citation": "abroge la loi n° 97-17",
+    "source_quality": "ocr",
+    "direction": "in"
+   }
+  ],
+  "backend": "json_fallback",
+  "pdf_available": true
+ }
+}

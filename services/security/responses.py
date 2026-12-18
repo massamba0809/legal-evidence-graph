@@ -5,6 +5,7 @@ Une instruction trouvée dans un document n'est jamais imputée à l'utilisateur
 """
 from __future__ import annotations
 
+from config import settings
 from services.security.policy import Action, Decision
 
 REDIRECT = "Je peux en revanche vous aider à analyser une question relevant du droit du travail sénégalais."
@@ -81,7 +82,7 @@ class SecurityResponseService:
             notices.append(LOW_NOTICE)
         if has_docs:
             notices.append(DOCUMENT_NOTICE)
-        if not decision.allow_llm:
+        if not decision.allow_llm and settings.llm_configured():  # sans LLM, rien n'est « restreint »
             notices.append(RESTRICTED_NOTICE)
         status = "notice" if notices else "clear"
         return {"status": status, "title": "Information de sécurité" if notices else "", "message": "",

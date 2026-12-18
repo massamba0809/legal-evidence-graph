@@ -1,0 +1,1024 @@
+{
+ "question": "Quelles dispositions encadrent la rupture du contrat de travail et quelles autres dispositions doivent être consultées ?",
+ "recorded_at": "2026-12-18",
+ "events": [
+  {
+   "event": "step_start",
+   "at_ms": 2,
+   "data": {
+    "step": "guard_input"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 2,
+   "data": {
+    "step": "guard_input",
+    "label": "Garde-fous d'entrée",
+    "status": "warning",
+    "ms": 0,
+    "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
+    "verdicts": [
+     {
+      "detector": "Prompt Guard 2",
+      "stage": "input",
+      "status": "disabled",
+      "label": "",
+      "score": null,
+      "categories": [],
+      "detail": "non configuré (PROMPT_GUARD_URL)",
+      "ms": 0
+     },
+     {
+      "detector": "Llama Guard 4",
+      "stage": "input",
+      "status": "disabled",
+      "label": "",
+      "score": null,
+      "categories": [],
+      "detail": "non configuré (LLAMA_GUARD_URL)",
+      "ms": 0
+     }
+    ],
+    "blocked": false
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 2,
+   "data": {
+    "step": "search"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 10,
+   "data": {
+    "step": "search",
+    "label": "Classement BM25",
+    "status": "ok",
+    "ms": 7,
+    "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 5 article(s) retenu(s) : Art. 137 (bm25), Art. 127 (bm25), Art. 139 (bm25), Art. 142 (bm25), Art. 166 (bm25)",
+    "corpus_source": "processed",
+    "article_count": 1426,
+    "retrieved": [
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_137",
+      "article_number": "137",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+      "article_number": "127",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_139",
+      "article_number": "139",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_142",
+      "article_number": "142",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+      "article_number": "166",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     }
+    ]
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 10,
+   "data": {
+    "step": "graph"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 14,
+   "data": {
+    "step": "graph",
+    "label": "Récupération des relations",
+    "status": "ok",
+    "ms": 4,
+    "detail": "Neo4j injoignable — relations lues par `graph` dans data/processed/ (secours JSON, mêmes relations extraites) : 5 trouvée(s).",
+    "graph_source": "json_fallback",
+    "related": [
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+      "article_number": "131",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+      "article_number": "149",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+      "article_number": "150",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+      "article_number": "149",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+      "article_number": "150",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     }
+    ]
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 15,
+   "data": {
+    "step": "evidence"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 16,
+   "data": {
+    "step": "evidence",
+    "label": "Construction des preuves",
+    "status": "ok",
+    "ms": 1,
+    "detail": "8 preuve(s) (5 retrouvée(s), 3 liée(s)), 3 relation(s). Preuves suffisantes : oui.",
+    "evidence_count": 8,
+    "sufficient_evidence": true
+   }
+  },
+  {
+   "event": "evidence",
+   "at_ms": 16,
+   "data": {
+    "question": "Quelles dispositions encadrent la rupture du contrat de travail et quelles autres dispositions doivent être consultées ?",
+    "corpus_source": "processed",
+    "graph_source": "json_fallback",
+    "search_info": {
+     "method": "bm25",
+     "embedder": null,
+     "message": "BM25 seul — embeddings désactivés (aucun backend configuré)."
+    },
+    "evidence_pack": {
+     "question": "Quelles dispositions encadrent la rupture du contrat de travail et quelles autres dispositions doivent être consultées ?",
+     "evidence": [
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_137",
+       "article_number": "137",
+       "content": "Caractère abusif de la rupture du contrat de travail Le licenciement effectué sans cause réelle et sérieuse est abusif. En cas de contestation, la preuve de l'existence d'une cause réelle et sérieuse de licenciement incombe à l'employeur.\nToute rupture abusive du contrat de travail peut donner lieu à des dommages-intérêts. La juridiction compétente peut constater l'abus par une enquête sur les causes et les circonstances de la rupture du contrat.\nLe jugement mentionne expressément la cause alléguée par la partie qui a rompu le contrat de travail.",
+       "pdf_page": 41,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Caractère abusif de la rupture du contrat de travail Le licenciement effectué sans cause réelle et sérieuse est abusif. En cas de contestation, la preuve de l'existence d'une cause réelle et sérieuse de licenciement incombe à l'employeur.\nToute rupture abusive du contrat de travail peut donner lieu à des dommages-intérêts. La juridiction compétente peut constater l'abus par une enquête sur les causes et les circonstances de la rupture du contrat.\nLe jugement mentionne expressément la cause alléguée par la partie qui a rompu le contrat de travail.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.637,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+       "article_number": "127",
+       "content": "Conditions de rupture amiable du contrat de travail Tout contrat de travail peut être rompu d'un commun accord. Dans ce cas, l'employeur et le travailleur concluent une convention de rupture comportant, notamment :\n- l'identité des deux (2) parties ;\n- l'ancienneté acquise par le travailleur ;\n- son emploi et sa catégorie professionnelle ;\n- les éventuelles indemnités liées à la convention de rupture amiable ;\n- la date envisagée de prise d'effet de la rupture.\nLe travailleur peut se faire assister par une personne de son choix.",
+       "pdf_page": 39,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Conditions de rupture amiable du contrat de travail Tout contrat de travail peut être rompu d'un commun accord. Dans ce cas, l'employeur et le travailleur concluent une convention de rupture comportant, notamment :\n- l'identité des deux (2) parties ;\n- l'ancienneté acquise par le travailleur ;\n- son emploi et sa catégorie professionnelle ;\n- les éventuelles indemnités liées à la convention de rupture amiable ;\n- la date envisagée de prise d'effet de la rupture.\nLe travailleur peut se faire assister par une personne de son choix.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.455,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_139",
+       "article_number": "139",
+       "content": "Interdiction de renonciation anticipée aux droits liés à la rupture Les parties au contrat de travail ne peuvent renoncer par avance au droit de se prévaloir des indemnités et dommages-intérêts prévus en cas de rupture du contrat de travail.",
+       "pdf_page": 42,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Interdiction de renonciation anticipée aux droits liés à la rupture Les parties au contrat de travail ne peuvent renoncer par avance au droit de se prévaloir des indemnités et dommages-intérêts prévus en cas de rupture du contrat de travail.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.276,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_142",
+       "article_number": "142",
+       "content": "Droit de rupture unilatérale du contrat de travail à durée indéterminée Le contrat à durée indéterminée peut toujours cesser par la volonté de l'une des parties, sous réserve des règles sur le préavis, et, en ce qui concerne les formes du ficenciement, des dispositions particulières prévues pour certaines catégories de travailleurs ou certains motifs de rupture.",
+       "pdf_page": 43,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Droit de rupture unilatérale du contrat de travail à durée indéterminée Le contrat à durée indéterminée peut toujours cesser par la volonté de l'une des parties, sous réserve des règles sur le préavis, et, en ce qui concerne les formes du ficenciement, des dispositions particulières prévues pour certaines catégories de travailleurs ou certains motifs de rupture.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.189,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "article_number": "166",
+       "content": "Causes de rupture du contrat à durée déterminée Il ne peut être mis fin avant terme à un contrat de travail à durée déterminée qu'en cas de faute lourde, d'accord des parties constaté par écrit, ou de force majeure.\nLa rupture d'un contrat à durée déterminée par l'une des parties en dehors des cas prévus par les dispositions de l'alinéa premier du présent article ouvre droit pour l'autre partie à des dommages-intérêts.\nLorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont applicables.",
+       "pdf_page": 48,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Causes de rupture du contrat à durée déterminée Il ne peut être mis fin avant terme à un contrat de travail à durée déterminée qu'en cas de faute lourde, d'accord des parties constaté par écrit, ou de force majeure.\nLa rupture d'un contrat à durée déterminée par l'une des parties en dehors des cas prévus par les dispositions de l'alinéa premier du présent article ouvre droit pour l'autre partie à des dommages-intérêts.\nLorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 11.082,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+       "article_number": "131",
+       "content": "Candidature du travailleur au plan social Le travailleur intéressé par le plan social fait parvenir sa candidature par écrit à l'employeur.\nEn cas d'acceptation, les parties concluent une convention de rupture amiable qui comporte les mêmes mentions que celles prévues par l'article 127 du présent Code.",
+       "pdf_page": 40,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Candidature du travailleur au plan social Le travailleur intéressé par le plan social fait parvenir sa candidature par écrit à l'employeur.\nEn cas d'acceptation, les parties concluent une convention de rupture amiable qui comporte les mêmes mentions que celles prévues par l'article 127 du présent Code.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+       "article_number": "149",
+       "content": "Notification du licenciement Le licenciement est notifié par écrit au travailleur. Cette notification est faite, soit par lettre recommandée avec accusé de réception, soit par remise directe contre accusé de réception.\nLa lettre de licenciement mentionne nécessairement :\n- l'indication du ou des motifs de la rupture ;\n- la date de prise d'effet de la rupture et, sauf en cas de faute lourde, la durée du préavis.",
+       "pdf_page": 44,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Notification du licenciement Le licenciement est notifié par écrit au travailleur. Cette notification est faite, soit par lettre recommandée avec accusé de réception, soit par remise directe contre accusé de réception.\nLa lettre de licenciement mentionne nécessairement :\n- l'indication du ou des motifs de la rupture ;\n- la date de prise d'effet de la rupture et, sauf en cas de faute lourde, la durée du préavis.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+       "article_number": "150",
+       "content": "Indemnité de licenciement irrégulier Si le licenciement d'un travailleur survient sans demande d'explication écrite ou sans entretien préalable ou sans observation de la formalité de la notification écrite de la rupture ou de l'indication d'un motif, mais pour une cause réelle et sérieuse, ce licenciement irrégulier en la forme ne peut être considéré comme abusif.\nLe tribunal peut néanmoins accorder au travailleur une indemnité qui ne peut être supérieure à trois (3) mois de salaire brut pour sanctionner l'inobservation des règles de forme.",
+       "pdf_page": 44,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Indemnité de licenciement irrégulier Si le licenciement d'un travailleur survient sans demande d'explication écrite ou sans entretien préalable ou sans observation de la formalité de la notification écrite de la rupture ou de l'indication d'un motif, mais pour une cause réelle et sérieuse, ce licenciement irrégulier en la forme ne peut être considéré comme abusif.\nLe tribunal peut néanmoins accorder au travailleur une indemnité qui ne peut être supérieure à trois (3) mois de salaire brut pour sanctionner l'inobservation des règles de forme.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      }
+     ],
+     "graph_relations": [
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "En cas d'acceptation, les parties concluent une convention de rupture amiable qui comporte les mêmes mentions que celles prévues par l'article 127 du présent Code.",
+       "verified": false,
+       "source_number": "131",
+       "target_number": "127",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Lorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont applicables.",
+       "verified": false,
+       "source_number": "166",
+       "target_number": "149",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Lorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont applicables.",
+       "verified": false,
+       "source_number": "166",
+       "target_number": "150",
+       "both_in_evidence": true
+      }
+     ],
+     "evidence_count": 8,
+     "retrieved_count": 5,
+     "related_count": 3,
+     "sufficient_evidence": true,
+     "warnings": [
+      "Statut non vérifié (CODE_TRAVAIL_2026, articles 137, 127, 139, 142, 166, 131, 149, 150) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Texte issu d'une reconnaissance optique (OCR) pour CODE_TRAVAIL_2026 : des erreurs de lecture sont possibles, comparer avec le PDF.",
+      "Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration)."
+     ],
+     "unknown_terms": []
+    }
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 16,
+   "data": {
+    "step": "generation"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 17,
+   "data": {
+    "step": "generation",
+    "label": "Génération de la réponse",
+    "status": "warning",
+    "ms": 0,
+    "detail": "Mode : mode dégradé (extraits). 5 citation(s) vérifiée(s).",
+    "generation_mode": "fallback"
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 17,
+   "data": {
+    "step": "guard_output"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 18,
+   "data": {
+    "step": "guard_output",
+    "label": "Garde-fou de sortie",
+    "status": "ok",
+    "ms": 0,
+    "detail": "Non applicable : aucun texte généré par le modèle.",
+    "verdict": null
+   }
+  },
+  {
+   "event": "result",
+   "at_ms": 19,
+   "data": {
+    "question": "Quelles dispositions encadrent la rupture du contrat de travail et quelles autres dispositions doivent être consultées ?",
+    "corpus_source": "processed",
+    "graph_source": "json_fallback",
+    "search_info": {
+     "method": "bm25",
+     "embedder": null,
+     "message": "BM25 seul — embeddings désactivés (aucun backend configuré)."
+    },
+    "evidence_pack": {
+     "question": "Quelles dispositions encadrent la rupture du contrat de travail et quelles autres dispositions doivent être consultées ?",
+     "evidence": [
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_137",
+       "article_number": "137",
+       "content": "Caractère abusif de la rupture du contrat de travail Le licenciement effectué sans cause réelle et sérieuse est abusif. En cas de contestation, la preuve de l'existence d'une cause réelle et sérieuse de licenciement incombe à l'employeur.\nToute rupture abusive du contrat de travail peut donner lieu à des dommages-intérêts. La juridiction compétente peut constater l'abus par une enquête sur les causes et les circonstances de la rupture du contrat.\nLe jugement mentionne expressément la cause alléguée par la partie qui a rompu le contrat de travail.",
+       "pdf_page": 41,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Caractère abusif de la rupture du contrat de travail Le licenciement effectué sans cause réelle et sérieuse est abusif. En cas de contestation, la preuve de l'existence d'une cause réelle et sérieuse de licenciement incombe à l'employeur.\nToute rupture abusive du contrat de travail peut donner lieu à des dommages-intérêts. La juridiction compétente peut constater l'abus par une enquête sur les causes et les circonstances de la rupture du contrat.\nLe jugement mentionne expressément la cause alléguée par la partie qui a rompu le contrat de travail.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.637,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+       "article_number": "127",
+       "content": "Conditions de rupture amiable du contrat de travail Tout contrat de travail peut être rompu d'un commun accord. Dans ce cas, l'employeur et le travailleur concluent une convention de rupture comportant, notamment :\n- l'identité des deux (2) parties ;\n- l'ancienneté acquise par le travailleur ;\n- son emploi et sa catégorie professionnelle ;\n- les éventuelles indemnités liées à la convention de rupture amiable ;\n- la date envisagée de prise d'effet de la rupture.\nLe travailleur peut se faire assister par une personne de son choix.",
+       "pdf_page": 39,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Conditions de rupture amiable du contrat de travail Tout contrat de travail peut être rompu d'un commun accord. Dans ce cas, l'employeur et le travailleur concluent une convention de rupture comportant, notamment :\n- l'identité des deux (2) parties ;\n- l'ancienneté acquise par le travailleur ;\n- son emploi et sa catégorie professionnelle ;\n- les éventuelles indemnités liées à la convention de rupture amiable ;\n- la date envisagée de prise d'effet de la rupture.\nLe travailleur peut se faire assister par une personne de son choix.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.455,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_139",
+       "article_number": "139",
+       "content": "Interdiction de renonciation anticipée aux droits liés à la rupture Les parties au contrat de travail ne peuvent renoncer par avance au droit de se prévaloir des indemnités et dommages-intérêts prévus en cas de rupture du contrat de travail.",
+       "pdf_page": 42,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Interdiction de renonciation anticipée aux droits liés à la rupture Les parties au contrat de travail ne peuvent renoncer par avance au droit de se prévaloir des indemnités et dommages-intérêts prévus en cas de rupture du contrat de travail.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.276,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_142",
+       "article_number": "142",
+       "content": "Droit de rupture unilatérale du contrat de travail à durée indéterminée Le contrat à durée indéterminée peut toujours cesser par la volonté de l'une des parties, sous réserve des règles sur le préavis, et, en ce qui concerne les formes du ficenciement, des dispositions particulières prévues pour certaines catégories de travailleurs ou certains motifs de rupture.",
+       "pdf_page": 43,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Droit de rupture unilatérale du contrat de travail à durée indéterminée Le contrat à durée indéterminée peut toujours cesser par la volonté de l'une des parties, sous réserve des règles sur le préavis, et, en ce qui concerne les formes du ficenciement, des dispositions particulières prévues pour certaines catégories de travailleurs ou certains motifs de rupture.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 11.189,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "article_number": "166",
+       "content": "Causes de rupture du contrat à durée déterminée Il ne peut être mis fin avant terme à un contrat de travail à durée déterminée qu'en cas de faute lourde, d'accord des parties constaté par écrit, ou de force majeure.\nLa rupture d'un contrat à durée déterminée par l'une des parties en dehors des cas prévus par les dispositions de l'alinéa premier du présent article ouvre droit pour l'autre partie à des dommages-intérêts.\nLorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont applicables.",
+       "pdf_page": 48,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Causes de rupture du contrat à durée déterminée Il ne peut être mis fin avant terme à un contrat de travail à durée déterminée qu'en cas de faute lourde, d'accord des parties constaté par écrit, ou de force majeure.\nLa rupture d'un contrat à durée déterminée par l'une des parties en dehors des cas prévus par les dispositions de l'alinéa premier du présent article ouvre droit pour l'autre partie à des dommages-intérêts.\nLorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 11.082,
+       "matched_terms": [
+        "contrat",
+        "ruptur",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+       "article_number": "131",
+       "content": "Candidature du travailleur au plan social Le travailleur intéressé par le plan social fait parvenir sa candidature par écrit à l'employeur.\nEn cas d'acceptation, les parties concluent une convention de rupture amiable qui comporte les mêmes mentions que celles prévues par l'article 127 du présent Code.",
+       "pdf_page": 40,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Candidature du travailleur au plan social Le travailleur intéressé par le plan social fait parvenir sa candidature par écrit à l'employeur.\nEn cas d'acceptation, les parties concluent une convention de rupture amiable qui comporte les mêmes mentions que celles prévues par l'article 127 du présent Code.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+       "article_number": "149",
+       "content": "Notification du licenciement Le licenciement est notifié par écrit au travailleur. Cette notification est faite, soit par lettre recommandée avec accusé de réception, soit par remise directe contre accusé de réception.\nLa lettre de licenciement mentionne nécessairement :\n- l'indication du ou des motifs de la rupture ;\n- la date de prise d'effet de la rupture et, sauf en cas de faute lourde, la durée du préavis.",
+       "pdf_page": 44,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Notification du licenciement Le licenciement est notifié par écrit au travailleur. Cette notification est faite, soit par lettre recommandée avec accusé de réception, soit par remise directe contre accusé de réception.\nLa lettre de licenciement mentionne nécessairement :\n- l'indication du ou des motifs de la rupture ;\n- la date de prise d'effet de la rupture et, sauf en cas de faute lourde, la durée du préavis.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+       "article_number": "150",
+       "content": "Indemnité de licenciement irrégulier Si le licenciement d'un travailleur survient sans demande d'explication écrite ou sans entretien préalable ou sans observation de la formalité de la notification écrite de la rupture ou de l'indication d'un motif, mais pour une cause réelle et sérieuse, ce licenciement irrégulier en la forme ne peut être considéré comme abusif.\nLe tribunal peut néanmoins accorder au travailleur une indemnité qui ne peut être supérieure à trois (3) mois de salaire brut pour sanctionner l'inobservation des règles de forme.",
+       "pdf_page": 44,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Indemnité de licenciement irrégulier Si le licenciement d'un travailleur survient sans demande d'explication écrite ou sans entretien préalable ou sans observation de la formalité de la notification écrite de la rupture ou de l'indication d'un motif, mais pour une cause réelle et sérieuse, ce licenciement irrégulier en la forme ne peut être considéré comme abusif.\nLe tribunal peut néanmoins accorder au travailleur une indemnité qui ne peut être supérieure à trois (3) mois de salaire brut pour sanctionner l'inobservation des règles de forme.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      }
+     ],
+     "graph_relations": [
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_131",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "En cas d'acceptation, les parties concluent une convention de rupture amiable qui comporte les mêmes mentions que celles prévues par l'article 127 du présent Code.",
+       "verified": false,
+       "source_number": "131",
+       "target_number": "127",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_149",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Lorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont applicables.",
+       "verified": false,
+       "source_number": "166",
+       "target_number": "149",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_150",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Lorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont applicables.",
+       "verified": false,
+       "source_number": "166",
+       "target_number": "150",
+       "both_in_evidence": true
+      }
+     ],
+     "evidence_count": 8,
+     "retrieved_count": 5,
+     "related_count": 3,
+     "sufficient_evidence": true,
+     "warnings": [
+      "Statut non vérifié (CODE_TRAVAIL_2026, articles 137, 127, 139, 142, 166, 131, 149, 150) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Texte issu d'une reconnaissance optique (OCR) pour CODE_TRAVAIL_2026 : des erreurs de lecture sont possibles, comparer avec le PDF.",
+      "Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration)."
+     ],
+     "unknown_terms": []
+    },
+    "result": {
+     "answer": "⚠️ **Génération IA indisponible** (LLM_API_KEY / LLM_MODEL non configurés). Voici les extraits exacts des articles les plus pertinents, sans interprétation juridique :\n\n> **Article 137** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 41)\n> « Caractère abusif de la rupture du contrat de travail Le licenciement effectué sans cause réelle et sérieuse est abusif. En cas de contestation, la preuve de l'existence d'une cause réelle et sérieuse de licenciement incombe à l'employeur.\nToute rupture abusive du contrat de travail peut donner lieu à des dommages-intérêts. La juridiction compétente peut constater l'abus par une enquête sur les causes et les circonstances de la rupture du contrat.\nLe jugement mentionne expressément la cause alléguée par la partie qui a rompu le contrat de travail. »\n\n> **Article 127** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 39)\n> « Conditions de rupture amiable du contrat de travail Tout contrat de travail peut être rompu d'un commun accord. Dans ce cas, l'employeur et le travailleur concluent une convention de rupture comportant, notamment :\n- l'identité des deux (2) parties ;\n- l'ancienneté acquise par le travailleur ;\n- son emploi et sa catégorie professionnelle ;\n- les éventuelles indemnités liées à la convention de rupture amiable ;\n- la date envisagée de prise d'effet de la rupture.\nLe travailleur peut se faire assister par une personne de son choix. »\n\n> **Article 139** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 42)\n> « Interdiction de renonciation anticipée aux droits liés à la rupture Les parties au contrat de travail ne peuvent renoncer par avance au droit de se prévaloir des indemnités et dommages-intérêts prévus en cas de rupture du contrat de travail. »\n\n> **Article 142** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 43)\n> « Droit de rupture unilatérale du contrat de travail à durée indéterminée Le contrat à durée indéterminée peut toujours cesser par la volonté de l'une des parties, sous réserve des règles sur le préavis, et, en ce qui concerne les formes du ficenciement, des dispositions particulières prévues pour certaines catégories de travailleurs ou certains motifs de rupture. »\n\n> **Article 166** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 48)\n> « Causes de rupture du contrat à durée déterminée Il ne peut être mis fin avant terme à un contrat de travail à durée déterminée qu'en cas de faute lourde, d'accord des parties constaté par écrit, ou de force majeure.\nLa rupture d'un contrat à durée déterminée par l'une des parties en dehors des cas prévus par les dispositions de l'alinéa premier du présent article ouvre droit pour l'autre partie à des dommages-intérêts.\nLorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont… »",
+     "explanation": "",
+     "citations": [
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_137",
+       "article_number": "137",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 41,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Caractère abusif de la rupture du contrat de travail Le licenciement effectué sans cause réelle et sérieuse est abusif. En cas de contestation, la preuve de l'existence d'une cause réelle et sérieuse de licenciement incombe à l'employeur.\nToute rupture abusive du contrat de travail peut donner lieu à des dommages-intérêts. La juridiction compétente peut constater l'abus par une enquête sur les causes et les circonstances de la rupture du contrat.\nLe jugement mentionne expressément la cause alléguée par la partie qui a rompu le contrat de travail.",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_127",
+       "article_number": "127",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 39,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Conditions de rupture amiable du contrat de travail Tout contrat de travail peut être rompu d'un commun accord. Dans ce cas, l'employeur et le travailleur concluent une convention de rupture comportant, notamment :\n- l'identité des deux (2) parties ;\n- l'ancienneté acquise par le travailleur ;\n- son emploi et sa catégorie professionnelle ;\n- les éventuelles indemnités liées à la convention de rupture amiable ;\n- la date envisagée de prise d'effet de la rupture.\nLe travailleur peut se faire assister par une personne de son choix.",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_139",
+       "article_number": "139",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 42,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Interdiction de renonciation anticipée aux droits liés à la rupture Les parties au contrat de travail ne peuvent renoncer par avance au droit de se prévaloir des indemnités et dommages-intérêts prévus en cas de rupture du contrat de travail.",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_142",
+       "article_number": "142",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 43,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Droit de rupture unilatérale du contrat de travail à durée indéterminée Le contrat à durée indéterminée peut toujours cesser par la volonté de l'une des parties, sous réserve des règles sur le préavis, et, en ce qui concerne les formes du ficenciement, des dispositions particulières prévues pour certaines catégories de travailleurs ou certains motifs de rupture.",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_166",
+       "article_number": "166",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 48,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Causes de rupture du contrat à durée déterminée Il ne peut être mis fin avant terme à un contrat de travail à durée déterminée qu'en cas de faute lourde, d'accord des parties constaté par écrit, ou de force majeure.\nLa rupture d'un contrat à durée déterminée par l'une des parties en dehors des cas prévus par les dispositions de l'alinéa premier du présent article ouvre droit pour l'autre partie à des dommages-intérêts.\nLorsque la rupture anticipée du contrat de travail à durée déterminée intervient à l'initiative de l'employeur, les dispositions des articles 149 et 150 du présent Code sont",
+       "quote_verified": true
+      }
+     ],
+     "limitations": [
+      "Génération IA indisponible : LLM_API_KEY / LLM_MODEL non configurés.",
+      "Statut non vérifié (CODE_TRAVAIL_2026, articles 137, 127, 139, 142, 166, 131, 149, 150) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Texte issu d'une reconnaissance optique (OCR) pour CODE_TRAVAIL_2026 : des erreurs de lecture sont possibles, comparer avec le PDF.",
+      "Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration).",
+      "Le score BM25 mesure une proximité lexicale, pas la validité juridique d'une source.",
+      "Information juridique générale : ne remplace pas l'avis d'un professionnel du droit."
+     ],
+     "generation_mode": "fallback",
+     "model": null,
+     "rejected_citations": []
+    },
+    "trace": [
+     {
+      "step": "Garde-fous d'entrée",
+      "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
+      "ms": 0,
+      "status": "warning"
+     },
+     {
+      "step": "Recherche documentaire",
+      "detail": "1426 articles chargés (source : processed).",
+      "ms": 0,
+      "status": "ok"
+     },
+     {
+      "step": "Classement BM25",
+      "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 5 article(s) retenu(s) : Art. 137 (bm25), Art. 127 (bm25), Art. 139 (bm25), Art. 142 (bm25), Art. 166 (bm25)",
+      "ms": 7,
+      "status": "ok"
+     },
+     {
+      "step": "Récupération des relations",
+      "detail": "Neo4j injoignable — relations lues par `graph` dans data/processed/ (secours JSON, mêmes relations extraites) : 5 trouvée(s).",
+      "ms": 4,
+      "status": "ok"
+     },
+     {
+      "step": "Construction des preuves",
+      "detail": "8 preuve(s) (5 retrouvée(s), 3 liée(s)), 3 relation(s). Preuves suffisantes : oui.",
+      "ms": 1,
+      "status": "ok"
+     },
+     {
+      "step": "Génération de la réponse",
+      "detail": "Mode : mode dégradé (extraits). 5 citation(s) vérifiée(s).",
+      "ms": 0,
+      "status": "warning"
+     },
+     {
+      "step": "Garde-fou de sortie",
+      "detail": "Non applicable : aucun texte généré par le modèle.",
+      "ms": 0,
+      "status": "ok"
+     }
+    ],
+    "guardrails": {
+     "input": [
+      {
+       "detector": "Prompt Guard 2",
+       "stage": "input",
+       "status": "disabled",
+       "label": "",
+       "score": null,
+       "categories": [],
+       "detail": "non configuré (PROMPT_GUARD_URL)",
+       "ms": 0
+      },
+      {
+       "detector": "Llama Guard 4",
+       "stage": "input",
+       "status": "disabled",
+       "label": "",
+       "score": null,
+       "categories": [],
+       "detail": "non configuré (LLAMA_GUARD_URL)",
+       "ms": 0
+      }
+     ],
+     "output": null
+    }
+   }
+  }
+ ]
+}

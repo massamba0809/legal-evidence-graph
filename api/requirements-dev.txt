@@ -1,0 +1,3 @@
+# Dépendances supplémentaires pour les tests HTTP de l'API web-ui (api/tests/test_http.py).
+# Les dépendances d'exécution sont celles du fichier requirements.txt à la racine.
+httpx>=0.27

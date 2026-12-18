@@ -1,0 +1,2171 @@
+{
+ "question": "Quelle est la durée légale du travail par semaine ?",
+ "recorded_at": "2026-12-18",
+ "events": [
+  {
+   "event": "step_start",
+   "at_ms": 2,
+   "data": {
+    "step": "guard_input"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 2,
+   "data": {
+    "step": "guard_input",
+    "label": "Garde-fous d'entrée",
+    "status": "warning",
+    "ms": 0,
+    "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
+    "verdicts": [
+     {
+      "detector": "Prompt Guard 2",
+      "stage": "input",
+      "status": "disabled",
+      "label": "",
+      "score": null,
+      "categories": [],
+      "detail": "non configuré (PROMPT_GUARD_URL)",
+      "ms": 0
+     },
+     {
+      "detector": "Llama Guard 4",
+      "stage": "input",
+      "status": "disabled",
+      "label": "",
+      "score": null,
+      "categories": [],
+      "detail": "non configuré (LLAMA_GUARD_URL)",
+      "ms": 0
+     }
+    ],
+    "blocked": false
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 2,
+   "data": {
+    "step": "search"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 10,
+   "data": {
+    "step": "search",
+    "label": "Classement BM25",
+    "status": "ok",
+    "ms": 7,
+    "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 5 article(s) retenu(s) : Art. 241 (bm25), Art. 39 (bm25), Art. L.135 (bm25), Art. 298 (bm25), Art. 43 (bm25)",
+    "corpus_source": "processed",
+    "article_count": 1426,
+    "retrieved": [
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+      "article_number": "241",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_039",
+      "article_number": "39",
+      "document_id": "CCN_SECURITE_PRIVEE_2019",
+      "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+      "article_number": "L.135",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+      "article_number": "298",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+      "article_number": "43",
+      "document_id": "CCN_SECURITE_PRIVEE_2019",
+      "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+      "status": "to_verify"
+     }
+    ]
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 10,
+   "data": {
+    "step": "graph"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 15,
+   "data": {
+    "step": "graph",
+    "label": "Récupération des relations",
+    "status": "ok",
+    "ms": 4,
+    "detail": "Neo4j injoignable — relations lues par `graph` dans data/processed/ (secours JSON, mêmes relations extraites) : 20 trouvée(s).",
+    "graph_source": "json_fallback",
+    "related": [
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+      "article_number": "54",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+      "article_number": "247",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+      "article_number": "L.3",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+      "article_number": "L.166",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+      "article_number": "295",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+      "article_number": "299",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+      "article_number": "300",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+      "article_number": "452",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+      "article_number": "295",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+      "article_number": "24",
+      "document_id": "CCN_SECURITE_PRIVEE_2019",
+      "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+      "article_number": "45",
+      "document_id": "CCN_SECURITE_PRIVEE_2019",
+      "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+      "article_number": "L.149",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+      "article_number": "L.150",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+      "article_number": "247",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+      "article_number": "L.3",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+      "article_number": "295",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+      "article_number": "295",
+      "document_id": "CODE_TRAVAIL_2026",
+      "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+      "article_number": "24",
+      "document_id": "CCN_SECURITE_PRIVEE_2019",
+      "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+      "status": "to_verify"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+      "article_number": "L.149",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     },
+     {
+      "article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+      "article_number": "L.150",
+      "document_id": "CODE_TRAVAIL_1997",
+      "document_title": "Code du travail du Sénégal",
+      "status": "possibly_repealed"
+     }
+    ]
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 15,
+   "data": {
+    "step": "evidence"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 16,
+   "data": {
+    "step": "evidence",
+    "label": "Construction des preuves",
+    "status": "ok",
+    "ms": 1,
+    "detail": "17 preuve(s) (5 retrouvée(s), 12 liée(s)), 13 relation(s). Preuves suffisantes : oui.",
+    "evidence_count": 17,
+    "sufficient_evidence": true
+   }
+  },
+  {
+   "event": "evidence",
+   "at_ms": 17,
+   "data": {
+    "question": "Quelle est la durée légale du travail par semaine ?",
+    "corpus_source": "processed",
+    "graph_source": "json_fallback",
+    "search_info": {
+     "method": "bm25",
+     "embedder": null,
+     "message": "BM25 seul — embeddings désactivés (aucun backend configuré)."
+    },
+    "evidence_pack": {
+     "question": "Quelle est la durée légale du travail par semaine ?",
+     "evidence": [
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "article_number": "241",
+       "content": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant que de besoin, les adapter aux spécificités de certaines branches d'activité ou professions. Ces modalités portent notamment sur l'aménagement et la répartition des horaires de travail dans un cycle donné, les dérogations permanentes ou temporaires applicables dans certains cas et pour certains emplois, les modalités de récupération des heures de travail perdues ainsi que les mesures de contrôle.\nDes accords collectifs relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "pdf_page": 66,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 15.734,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_039",
+       "article_number": "39",
+       "content": "Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "pdf_page": 10,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 13.479,
+       "matched_terms": [
+        "dure",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "article_number": "L.135",
+       "content": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la répartition des horaires de travail dans un cycle donné, les dérogations permanentes ou temporaires applicables dans certains cas et pour certains emplois, les modalités de récupération des heures de travail perdues et les mesures de contrôle. Des accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "pdf_page": 39,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 14.26,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "article_number": "298",
+       "content": "Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "pdf_page": 82,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 9.718,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "EXCEPTS",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "article_number": "43",
+       "content": "Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du congé fixée au premier alinéa du présent article est augmentée de :\n- un (1) jour ouvrable de congé supplémentaire après dix (10) ans de services continus ou non, dans la même entreprise ;\n- deux (2) jours ouvrables de congé supplémentaire après quinze (15) ans ;\n- trois (3) jours ouvrables de congé supplémentaire après vingt (20) ans ;\n- six (6) jours ouvrables de congé supplémentaire après vingt-cinq (25) ans.\nLes femmes salariées bénéficient d'un jour de congé supplémentaire, en sus de leur congé légal, pour chacun de leurs enfants à charge âgé de moins de quatorze (14) ans et enregistré à l'état civil.\nA condition qu'elles aient accompli la période de référence prévue à l'article L.150 du Code du Travail, les femmes salariées ou apprenties bénéficient d'un congé supplémentaire payé sur les bases suivantes :\n- deux (2) jours de congé supplémentaires par enfant à charge si elles ont moins de vingt-et-un (21) ans au dernier jour de la période de référence ;\n- deux (2) jours de congé supplémentaires par enfant mineur à charge à compter du 4ème si elles ont plus de vingt-et-un (21) ans au dernier jour de la période de référence.\nEst réputé enfant à charge, pour l'application du présent article, celui qui remplit les conditions fixées par la législation en matière de sécurité sociale.\nLes travailleurs logés à proximité ou dans l'établissement dont ils ont la garde et astreints à une durée de présence de vingt-quatre (24) heures continues par jour ont droit, en sus du congé légal, à un congé supplémentaire de deux (2) semaines par an.",
+       "pdf_page": 11,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 8.417,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        },
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        },
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+       "article_number": "54",
+       "content": "Institution d'un Conseil consultatif national du Travail et de la Sécurité sociale Un Conseil consultatif national du Travail et de la Sécurité sociale est institué auprès du Ministère en charge du Travail et de la Sécurité sociale.\nIl a pour mission générale d'étudier les problèmes relatifs au travail et à la sécurité sociale.\nSont soumis à l'avis du Conseil consultatif national du Travail et de la Sécurité sociale tout projet de loi relatif au travail et à la sécurité sociale ainsi que tout projet de décret pris pour l'application du Code du Travail et du Code de la Sécurité sociale, à l'exception de ceux relatifs à la sécurité et à la santé au travail et des textes régissant l'organisation et le fonctionnement du Ministère en charge du Travail.\nLe Conseil consultatif national du Travail et de la Sécurité sociale est également consulté pour les arrêtés prévus aux articles 44, 79, 195 et 241 du présent Code.\nIl est chargé d'étudier les éléments pouvant servir de base à la détermination du salaire minimum tels que le minimum vital et les conditions économiques générales.",
+       "pdf_page": 18,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Institution d'un Conseil consultatif national du Travail et de la Sécurité sociale Un Conseil consultatif national du Travail et de la Sécurité sociale est institué auprès du Ministère en charge du Travail et de la Sécurité sociale.\nIl a pour mission générale d'étudier les problèmes relatifs au travail et à la sécurité sociale.\nSont soumis à l'avis du Conseil consultatif national du Travail et de la Sécurité sociale tout projet de loi relatif au travail et à la sécurité sociale ainsi que tout projet de décret pris pour l'application du Code du Travail et du Code de la Sécurité sociale, à",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+       "article_number": "247",
+       "content": "Durée du travail dans ies établissements et services publics La durée du travail dans les établissements et services publics est fixée par décret.\nLes modalités du repos hebdomadaire dans les établissements et services publics sont fixées par décret.",
+       "pdf_page": 68,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Durée du travail dans ies établissements et services publics La durée du travail dans les établissements et services publics est fixée par décret.\nLes modalités du repos hebdomadaire dans les établissements et services publics sont fixées par décret.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+       "article_number": "L.3",
+       "content": "Toute personne physique ou morale, de droit public ou de droit privé employant un ou plusieurs travailleurs au sens de l'article L 2 est soumise aux dispositions du présent Code visant les employeurs et constitue une entreprise.\nL'entreprise comprend un ou plusieurs établissements formés d'un groupe de personnes travaillant en commun en un lieu déterminé (usine, local ou chantier) sous une autorité commune représentant l'entreprise.\nUn établissement donné relève toujours d'une entreprise.\nUn établissement unique et indépendant constitue à la fois une entreprise et un établissement.\nExceptionnellement, l'établissement peut ne comporter qu'une seule personne.",
+       "pdf_page": 3,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Toute personne physique ou morale, de droit public ou de droit privé employant un ou plusieurs travailleurs au sens de l'article L 2 est soumise aux dispositions du présent Code visant les employeurs et constitue une entreprise.\nL'entreprise comprend un ou plusieurs établissements formés d'un groupe de personnes travaillant en commun en un lieu déterminé (usine, local ou chantier) sous une autorité commune représentant l'entreprise.\nUn établissement donné relève toujours d'une entreprise.\nUn établissement unique et indépendant constitue à la fois une entreprise et un",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+       "article_number": "L.166",
+       "content": "Sont exclus des interdictions prononcées par les articles L.162 à L 165 :\na) Les travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux oeuvres d'intérêt général notamment d'enseignement, d'éducation et de bienfaisance ;\nb) Les travaux effectués pour son propre compte ou à titre gratuit ;\nc) Les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\nd) Les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires inférieurs à la durée légale sans que le nombre d'heures de travail cumulées puisse être supérieur à celui de la durée maxima de travail telle qu'elle résulte des articles L.135 à L 139 et des arrêtés ministériels prévus pour son application.\nLes décrets prévus par l'article L.224 pourront instituer, en tant que de besoin, d'autres dérogations aux interdictions prononcées par les articles L 162 à L 165.",
+       "pdf_page": 45,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Sont exclus des interdictions prononcées par les articles L.162 à L 165 :\na) Les travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux oeuvres d'intérêt général notamment d'enseignement, d'éducation et de bienfaisance ;\nb) Les travaux effectués pour son propre compte ou à titre gratuit ;\nc) Les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\nd) Les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+       "article_number": "295",
+       "content": "Obligation de non-concurrence du travailleur Le travailleur consacre toute son activité professionnelle à l'entreprise, sauf dérogation stipulée au contrat.\nToutefois, il lui est loisible, sauf convention contraire, d'exercer, en dehors de son temps de travail, toute activité à caractère professionnel non susceptible de concurrencer l'entreprise ou de nuire à la bonne exécution des services convenus.\nEst nulle de plein droit toute clause d'un contrat de travail portant interdiction pour le travailleur d'exercer une activité quelconque à l'expiration du contrat, sauf lorsque la rupture est imputable au travailleur.\nDans ce cas, l'interdiction ne peut porter que sur une activité de nature à concurrencer l'employeur ; elle ne peut dépasser six (6) mois et ne peut s'apptiquer que dans un rayon de trente (30) kilomètres autour du lieu de travail.\nL'interdiction d'exercer une activité professionnelle à l'expiration du contrat s'accompagne d'une compensation financière convenue au moment de la conclusion du contrat de travail.\nCette interdiction n'est licite que si elle est nécessaire à la protection des intérêts légitimes de l'entreprise et si elle n'a pas pour seul objet d'interdire au travailleur l'exercice d'une activité professionnelle.",
+       "pdf_page": 81,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Obligation de non-concurrence du travailleur Le travailleur consacre toute son activité professionnelle à l'entreprise, sauf dérogation stipulée au contrat.\nToutefois, il lui est loisible, sauf convention contraire, d'exercer, en dehors de son temps de travail, toute activité à caractère professionnel non susceptible de concurrencer l'entreprise ou de nuire à la bonne exécution des services convenus.\nEst nulle de plein droit toute clause d'un contrat de travail portant interdiction pour le travailleur d'exercer une activité quelconque à l'expiration du contrat, sauf lorsque la rupture est",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "EXCEPTS",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+       "article_number": "299",
+       "content": "Interdiction de recourir à un travailleur en cumui irrégulier d'emplois Nul ne peut recourir aux services d'un travailleur qui contrevient aux dispositions des articles 295 à 298 du présent Code.",
+       "pdf_page": 82,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Interdiction de recourir à un travailleur en cumui irrégulier d'emplois Nul ne peut recourir aux services d'un travailleur qui contrevient aux dispositions des articles 295 à 298 du présent Code.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+       "article_number": "300",
+       "content": "Dérogations aux interdictions de cumul d'emplois Sont exclus des interdictions prononcées par les articles 296 à 298 du présent Code :\nles travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux œuvres d'intérêt général, notamment d'enseignement, d'éducation et de bienfaisance;\n- les travaux effectués pour son propre compte ou à titre gratuit ;\n- les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\n- les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires inférieurs à la durée légale, sans que le nombre d'heures de travail cumulées puisse être supérieur à la durée maximale de travail prévue par le présent Code et les arrêtés pris pour son application.\nLes décrets prévus par l'article 192 du présent Code peuvent instituer, en tant que de besoin, d'autres dérogations aux interdictions prononcées par les articles 296 à 298 du présent Code.",
+       "pdf_page": 82,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Dérogations aux interdictions de cumul d'emplois Sont exclus des interdictions prononcées par les articles 296 à 298 du présent Code :\nles travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux œuvres d'intérêt général, notamment d'enseignement, d'éducation et de bienfaisance;\n- les travaux effectués pour son propre compte ou à titre gratuit ;\n- les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\n- les travaux à temps partiel de ceux qui font métier de louer leurs",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+       "article_number": "452",
+       "content": "Fraude contractuelle, emploi irrégulier et pratiques illicites en matière de travail Sera puni d'une amende de cinq cent mille (500 000) à cinq millions (5 000 000) de francs CFA et d'un emprisonnement de trois (3) mois à un (1) an ou de l'une de ces deux peines seulement :\ntoute personne qui, par violence, par menace, par tromperie, par doi ou par promesse, a contraint ou tenté de contraindre un travailleur à se faire embaucher, contre son gré, ou qui, par les mêmes moyens, a tenté de l'empêcher ou l'a empêché de se faire embaucher ou de remplir les obligations imposées par son contrat ;\ntoute personne qui, en faisant Usage d'un contrat fictif contenant des indications inexactes, s'est fait embaucher ou s'est substituée volontairement à un autre travailleur ;\ntout employeur ou représentant de l'employeur qui a porté sciemment sur le registre du personnel ou tout autre document des attestations mensongères relatives à la durée et aux conditions du travail accomplies par le travailleur ainsi que tout travailleur qui a sciemment fait usage de ces attestations ;\ntout employeur ou représentant de l'employeur qui a sciemment engagé, tenté d'engager ou conservé à son service, un travailleur encore lié à un autre employeur par contrat de travail, un apprenti encore lié par un contrat d'apprentissage ou un stagiaire encore lié par un contrat de stage, indépendamment du droit à des dommages-intérêts qui peut être reconnu à la partie lésée ;\nquiconque, employeur ou travailleur, a enfreint, en toute connaissance de cause, les dispositions des articles 296 à 298 du présent Code relatives au cumul irrégulier d'emplois :\ntoute personne auteur d‘une entente illicite visant à contourner la règlementation encadrant le travail temporaire ;\ntoute personne qui a exigé ou accepté du travailleur une rémunération quelconque, à titre d'intermédiaire, dans le règlement ou le paiement des salaires, indemnités, allocations et frais de toute nature ;\ntoute personne qui a offert ou remis à un agent s'occupant de la main-d'œuvre, une rétribution sous quelque forme que ce soit et toute personne s'occupant de la maind'œuvre qui a accepté une telle rétribution ;\ntoute personne qui a exigé d'un demandeur d'emploi un paiement sous quelque forme que ce soit, au titre de son inscription, de son placement ou de toute autre prestation liée à ces opérations ;\n- tout employeur qui à retenu ou utilisé pour son intérêt personnel ou pour les besoins de son entreprise, les prélèvements sur le salaire des travailleurs en application des dispositions législatives, règlementaires ou des stipulations conventionnelles en vigueur.",
+       "pdf_page": 127,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Fraude contractuelle, emploi irrégulier et pratiques illicites en matière de travail Sera puni d'une amende de cinq cent mille (500 000) à cinq millions (5 000 000) de francs CFA et d'un emprisonnement de trois (3) mois à un (1) an ou de l'une de ces deux peines seulement :\ntoute personne qui, par violence, par menace, par tromperie, par doi ou par promesse, a contraint ou tenté de contraindre un travailleur à se faire embaucher, contre son gré, ou qui, par les mêmes moyens, a tenté de l'empêcher ou l'a empêché de se faire embaucher ou de remplir les obligations imposées par son contrat",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+       "article_number": "24",
+       "content": "Permissions exceptionnelles pour événements familiaux Dans la limite de quinze (15) jours ouvrables par an, non déductibles du congé réglementaire et n'entraînant aucune retenue de salaire, des permissions d'absence seront accordées au travailleur ayant six mois au moins d'ancienneté dans l'entreprise, à l'occasion des événements familiaux ci-dessous :\n- mariage du travailleur ................................. 3 jours - mariage d'un de ses enfants, d'un frère ou d'une soeur............................. 1 jour - décès d'un conjoint ou d'un descendant en ligne directe ................ 4 jours - décès d'un ascendant en ligne directe, d'un frère ou d'une soeur............................ 2 jours - décès d'un beau-père ou d'une belle-mère........................................... 2 jours - naissance d'un enfant ................................... 1 jour - baptême d'un enfant..................................... 1 jour - première communion .................................... 1 jour - hospitalisation d'un conjoint ou d'un enfant du travailleur .............................1 jour.\nToute permission de cette nature doit faire l'objet d'une autorisation écrite préalable du chef d'établissement, sauf cas de force majeure.\nDans cette dernière éventualité, le travailleur doit aviser son employeur dès la reprise du travail. Le document attestant de l'événement doit être présenté à l'employeur dans le plus bref délai et, au plus tard dix jours après l'événement.\nSi l'événement se produit hors du lieu d'emploi et nécessite le déplacement du travailleur, les délais ci-dessus pourront être prolongés d'accord parties. Cette prolongation ne sera pas rémunérée.",
+       "pdf_page": 7,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Permissions exceptionnelles pour événements familiaux Dans la limite de quinze (15) jours ouvrables par an, non déductibles du congé réglementaire et n'entraînant aucune retenue de salaire, des permissions d'absence seront accordées au travailleur ayant six mois au moins d'ancienneté dans l'entreprise, à l'occasion des événements familiaux ci-dessous :\n- mariage du travailleur ................................. 3 jours - mariage d'un de ses enfants, d'un frère ou d'une soeur............................. 1 jour - décès d'un conjoint ou d'un descendant en ligne directe ................ 4 jours -",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": true
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+       "article_number": "45",
+       "content": "Allocation de congé Au moment de son départ en congé, le travailleur percevra une allocation égale au douzième (1/12ème) des sommes perçues pendant la période de référence, à l'ex-clusion des indemnités ayant un caractère de remboursement de frais, des prestations en nature liées accessoirement à l'emploi ou des indemnités forfaitaires en tenant lieu, telle que notamment, l'indemnité de logement.\nEn ce qui concerne les jours de congés supplémentaires accordés conformément à l'article 43 de la présente convention, le calcul de l'allocation s'effectue sur les mêmes bases.\nPour ce faire, l'allocation de congé normal étant calculée, son montant est divisé par le nombre de jours de congés concernés et multiplié par le nombre de jours dus au titre des congés supplémentaires.",
+       "pdf_page": 11,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Allocation de congé Au moment de son départ en congé, le travailleur percevra une allocation égale au douzième (1/12ème) des sommes perçues pendant la période de référence, à l'ex-clusion des indemnités ayant un caractère de remboursement de frais, des prestations en nature liées accessoirement à l'emploi ou des indemnités forfaitaires en tenant lieu, telle que notamment, l'indemnité de logement.\nEn ce qui concerne les jours de congés supplémentaires accordés conformément à l'article 43 de la présente convention, le calcul de l'allocation s'effectue sur les mêmes bases.\nPour ce faire,",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": true
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+       "article_number": "L.149",
+       "content": "Les services effectués temporairement pour le compte d'un même employeur, en dehors de la République du Sénégal, ouvrent droit au congé dans les mêmes conditions.\nDans la limite annuelle de dix jours, ne peuvent être déduites de la durée du congé acquis, les permissions exceptionnelles qui auraient été accordées au travailleur à l'occasion d'événements familiaux touchant directement son propre foyer.\nDans une limite annuelle de quinze jours ouvrables non déductibles de la durée du congé payé, des autorisations d'absence sans solde pourront être accordées au travailleur afin de lui permettre :\n- soit de suivre un stage officiel de perfectionnement d'éducation populaire et sportive internationale ;\n- soit d'assister à des congrès syndicaux auxquels il est délégué en vertu d'un mandat régulier.\nDans une autre limite annuelle de 30 jours, outre le temps de déplacement, non déductible de la durée du congé payé, un régime spécial complémentaire d'autorisations d'absence sans solde et sans restriction de nombre peut être établi par décret en faveur des travailleurs appelés par l'autorité administrative compétente à participer à des stages de formation de cadres sportifs ou à des stages préparatoires aux sélections sportives nationales.",
+       "pdf_page": 41,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Les services effectués temporairement pour le compte d'un même employeur, en dehors de la République du Sénégal, ouvrent droit au congé dans les mêmes conditions.\nDans la limite annuelle de dix jours, ne peuvent être déduites de la durée du congé acquis, les permissions exceptionnelles qui auraient été accordées au travailleur à l'occasion d'événements familiaux touchant directement son propre foyer.\nDans une limite annuelle de quinze jours ouvrables non déductibles de la durée du congé payé, des autorisations d'absence sans solde pourront être accordées au travailleur afin de lui permettre",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+       "article_number": "L.150",
+       "content": "Le droit de jouissance au congé est acquis après une période minimale de service effectif, appelée période de référence égale à 12 mois.\nDans tous les cas, la jouissance effective du congé peut être reportée d'accord parties, sans que la durée de service effectif puisse excéder trois ans, et sous réserve d'un congé de six jours ouvrables à prendre obligatoirement chaque année».",
+       "pdf_page": 42,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Le droit de jouissance au congé est acquis après une période minimale de service effectif, appelée période de référence égale à 12 mois.\nDans tous les cas, la jouissance effective du congé peut être reportée d'accord parties, sans que la durée de service effectif puisse excéder trois ans, et sous réserve d'un congé de six jours ouvrables à prendre obligatoirement chaque année».",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      }
+     ],
+     "graph_relations": [
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Le Conseil consultatif national du Travail et de la Sécurité sociale est également consulté pour les arrêtés prévus aux articles 44, 79, 195 et 241 du présent Code.",
+       "verified": false,
+       "source_number": "54",
+       "target_number": "241",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.",
+       "verified": false,
+       "source_number": "241",
+       "target_number": "247",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.",
+       "verified": false,
+       "source_number": "L.135",
+       "target_number": "L.3",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "d) Les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires inférieurs à la durée légale sans que le nombre d'heures de travail cumulées puisse être supérieur à celui de la durée maxima de travail telle qu'elle résulte des articles L.135 à L 139 et des arrêtés ministériels prévus pour son application.",
+       "verified": false,
+       "source_number": "L.166",
+       "target_number": "L.135",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Par dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "verified": false,
+       "source_number": "298",
+       "target_number": "295",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Interdiction de recourir à un travailleur en cumui irrégulier d'emplois Nul ne peut recourir aux services d'un travailleur qui contrevient aux dispositions des articles 295 à 298 du présent Code.",
+       "verified": false,
+       "source_number": "299",
+       "target_number": "298",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Dérogations aux interdictions de cumul d'emplois Sont exclus des interdictions prononcées par les articles 296 à 298 du présent Code :\n",
+       "verified": false,
+       "source_number": "300",
+       "target_number": "298",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "quiconque, employeur ou travailleur, a enfreint, en toute connaissance de cause, les dispositions des articles 296 à 298 du présent Code relatives au cumul irrégulier d'emplois :\n",
+       "verified": false,
+       "source_number": "452",
+       "target_number": "298",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+       "relation_type": "EXCEPTS",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "rule_cue",
+       "confidence": 0.6,
+       "evidence_text": "Par dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "verified": false,
+       "source_number": "298",
+       "target_number": "295",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+       "relation_type": "REFERENCES",
+       "status": "verified",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Les permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.",
+       "verified": true,
+       "source_number": "43",
+       "target_number": "24",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+       "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "relation_type": "REFERENCES",
+       "status": "verified",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "En ce qui concerne les jours de congés supplémentaires accordés conformément à l'article 43 de la présente convention, le calcul de l'allocation s'effectue sur les mêmes bases.",
+       "verified": true,
+       "source_number": "45",
+       "target_number": "43",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex_cross_document",
+       "confidence": 0.7,
+       "evidence_text": "Les permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.",
+       "verified": false,
+       "source_number": "43",
+       "target_number": "L.149",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex_cross_document",
+       "confidence": 0.7,
+       "evidence_text": "A condition qu'elles aient accompli la période de référence prévue à l'article L.150 du Code du Travail, les femmes salariées ou apprenties bénéficient d'un congé supplémentaire payé sur les bases suivantes :\n",
+       "verified": false,
+       "source_number": "43",
+       "target_number": "L.150",
+       "both_in_evidence": true
+      }
+     ],
+     "evidence_count": 17,
+     "retrieved_count": 5,
+     "related_count": 12,
+     "sufficient_evidence": true,
+     "warnings": [
+      "Articles L.135, L.3, L.166, L.149, L.150 : issus de CODE_TRAVAIL_1997, POSSIBLEMENT ABROGÉ par CODE_TRAVAIL_2026. Ils ne doivent pas être présentés comme le droit en vigueur.",
+      "Statut non vérifié (CODE_TRAVAIL_2026, articles 241, 298, 54, 247, 295, 299, 300, 452) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Statut non vérifié (CCN_SECURITE_PRIVEE_2019, articles 39, 43, 24, 45) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Texte issu d'une reconnaissance optique (OCR) pour CODE_TRAVAIL_1997, CODE_TRAVAIL_2026 : des erreurs de lecture sont possibles, comparer avec le PDF.",
+      "Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration)."
+     ],
+     "unknown_terms": []
+    }
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 18,
+   "data": {
+    "step": "generation"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 18,
+   "data": {
+    "step": "generation",
+    "label": "Génération de la réponse",
+    "status": "warning",
+    "ms": 0,
+    "detail": "Mode : mode dégradé (extraits). 5 citation(s) vérifiée(s).",
+    "generation_mode": "fallback"
+   }
+  },
+  {
+   "event": "step_start",
+   "at_ms": 18,
+   "data": {
+    "step": "guard_output"
+   }
+  },
+  {
+   "event": "step_end",
+   "at_ms": 18,
+   "data": {
+    "step": "guard_output",
+    "label": "Garde-fou de sortie",
+    "status": "ok",
+    "ms": 0,
+    "detail": "Non applicable : aucun texte généré par le modèle.",
+    "verdict": null
+   }
+  },
+  {
+   "event": "result",
+   "at_ms": 19,
+   "data": {
+    "question": "Quelle est la durée légale du travail par semaine ?",
+    "corpus_source": "processed",
+    "graph_source": "json_fallback",
+    "search_info": {
+     "method": "bm25",
+     "embedder": null,
+     "message": "BM25 seul — embeddings désactivés (aucun backend configuré)."
+    },
+    "evidence_pack": {
+     "question": "Quelle est la durée légale du travail par semaine ?",
+     "evidence": [
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "article_number": "241",
+       "content": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant que de besoin, les adapter aux spécificités de certaines branches d'activité ou professions. Ces modalités portent notamment sur l'aménagement et la répartition des horaires de travail dans un cycle donné, les dérogations permanentes ou temporaires applicables dans certains cas et pour certains emplois, les modalités de récupération des heures de travail perdues ainsi que les mesures de contrôle.\nDes accords collectifs relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "pdf_page": 66,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 15.734,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_039",
+       "article_number": "39",
+       "content": "Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "pdf_page": 10,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 13.479,
+       "matched_terms": [
+        "dure",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": []
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "article_number": "L.135",
+       "content": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la répartition des horaires de travail dans un cycle donné, les dérogations permanentes ou temporaires applicables dans certains cas et pour certains emplois, les modalités de récupération des heures de travail perdues et les mesures de contrôle. Des accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "pdf_page": 39,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 14.26,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "article_number": "298",
+       "content": "Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "pdf_page": 82,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "excerpt_truncated": false,
+       "origin": "retrieved",
+       "bm25_score": 9.718,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "EXCEPTS",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "article_number": "43",
+       "content": "Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du congé fixée au premier alinéa du présent article est augmentée de :\n- un (1) jour ouvrable de congé supplémentaire après dix (10) ans de services continus ou non, dans la même entreprise ;\n- deux (2) jours ouvrables de congé supplémentaire après quinze (15) ans ;\n- trois (3) jours ouvrables de congé supplémentaire après vingt (20) ans ;\n- six (6) jours ouvrables de congé supplémentaire après vingt-cinq (25) ans.\nLes femmes salariées bénéficient d'un jour de congé supplémentaire, en sus de leur congé légal, pour chacun de leurs enfants à charge âgé de moins de quatorze (14) ans et enregistré à l'état civil.\nA condition qu'elles aient accompli la période de référence prévue à l'article L.150 du Code du Travail, les femmes salariées ou apprenties bénéficient d'un congé supplémentaire payé sur les bases suivantes :\n- deux (2) jours de congé supplémentaires par enfant à charge si elles ont moins de vingt-et-un (21) ans au dernier jour de la période de référence ;\n- deux (2) jours de congé supplémentaires par enfant mineur à charge à compter du 4ème si elles ont plus de vingt-et-un (21) ans au dernier jour de la période de référence.\nEst réputé enfant à charge, pour l'application du présent article, celui qui remplit les conditions fixées par la législation en matière de sécurité sociale.\nLes travailleurs logés à proximité ou dans l'établissement dont ils ont la garde et astreints à une durée de présence de vingt-quatre (24) heures continues par jour ont droit, en sus du congé légal, à un congé supplémentaire de deux (2) semaines par an.",
+       "pdf_page": 11,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du",
+       "excerpt_truncated": true,
+       "origin": "retrieved",
+       "bm25_score": 8.417,
+       "matched_terms": [
+        "dure",
+        "legal",
+        "semain",
+        "travail"
+       ],
+       "semantic_score": null,
+       "retrieval_method": "bm25",
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        },
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        },
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ]
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+       "article_number": "54",
+       "content": "Institution d'un Conseil consultatif national du Travail et de la Sécurité sociale Un Conseil consultatif national du Travail et de la Sécurité sociale est institué auprès du Ministère en charge du Travail et de la Sécurité sociale.\nIl a pour mission générale d'étudier les problèmes relatifs au travail et à la sécurité sociale.\nSont soumis à l'avis du Conseil consultatif national du Travail et de la Sécurité sociale tout projet de loi relatif au travail et à la sécurité sociale ainsi que tout projet de décret pris pour l'application du Code du Travail et du Code de la Sécurité sociale, à l'exception de ceux relatifs à la sécurité et à la santé au travail et des textes régissant l'organisation et le fonctionnement du Ministère en charge du Travail.\nLe Conseil consultatif national du Travail et de la Sécurité sociale est également consulté pour les arrêtés prévus aux articles 44, 79, 195 et 241 du présent Code.\nIl est chargé d'étudier les éléments pouvant servir de base à la détermination du salaire minimum tels que le minimum vital et les conditions économiques générales.",
+       "pdf_page": 18,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Institution d'un Conseil consultatif national du Travail et de la Sécurité sociale Un Conseil consultatif national du Travail et de la Sécurité sociale est institué auprès du Ministère en charge du Travail et de la Sécurité sociale.\nIl a pour mission générale d'étudier les problèmes relatifs au travail et à la sécurité sociale.\nSont soumis à l'avis du Conseil consultatif national du Travail et de la Sécurité sociale tout projet de loi relatif au travail et à la sécurité sociale ainsi que tout projet de décret pris pour l'application du Code du Travail et du Code de la Sécurité sociale, à",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+       "article_number": "247",
+       "content": "Durée du travail dans ies établissements et services publics La durée du travail dans les établissements et services publics est fixée par décret.\nLes modalités du repos hebdomadaire dans les établissements et services publics sont fixées par décret.",
+       "pdf_page": 68,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Durée du travail dans ies établissements et services publics La durée du travail dans les établissements et services publics est fixée par décret.\nLes modalités du repos hebdomadaire dans les établissements et services publics sont fixées par décret.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+       "article_number": "L.3",
+       "content": "Toute personne physique ou morale, de droit public ou de droit privé employant un ou plusieurs travailleurs au sens de l'article L 2 est soumise aux dispositions du présent Code visant les employeurs et constitue une entreprise.\nL'entreprise comprend un ou plusieurs établissements formés d'un groupe de personnes travaillant en commun en un lieu déterminé (usine, local ou chantier) sous une autorité commune représentant l'entreprise.\nUn établissement donné relève toujours d'une entreprise.\nUn établissement unique et indépendant constitue à la fois une entreprise et un établissement.\nExceptionnellement, l'établissement peut ne comporter qu'une seule personne.",
+       "pdf_page": 3,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Toute personne physique ou morale, de droit public ou de droit privé employant un ou plusieurs travailleurs au sens de l'article L 2 est soumise aux dispositions du présent Code visant les employeurs et constitue une entreprise.\nL'entreprise comprend un ou plusieurs établissements formés d'un groupe de personnes travaillant en commun en un lieu déterminé (usine, local ou chantier) sous une autorité commune représentant l'entreprise.\nUn établissement donné relève toujours d'une entreprise.\nUn établissement unique et indépendant constitue à la fois une entreprise et un",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+       "article_number": "L.166",
+       "content": "Sont exclus des interdictions prononcées par les articles L.162 à L 165 :\na) Les travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux oeuvres d'intérêt général notamment d'enseignement, d'éducation et de bienfaisance ;\nb) Les travaux effectués pour son propre compte ou à titre gratuit ;\nc) Les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\nd) Les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires inférieurs à la durée légale sans que le nombre d'heures de travail cumulées puisse être supérieur à celui de la durée maxima de travail telle qu'elle résulte des articles L.135 à L 139 et des arrêtés ministériels prévus pour son application.\nLes décrets prévus par l'article L.224 pourront instituer, en tant que de besoin, d'autres dérogations aux interdictions prononcées par les articles L 162 à L 165.",
+       "pdf_page": 45,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Sont exclus des interdictions prononcées par les articles L.162 à L 165 :\na) Les travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux oeuvres d'intérêt général notamment d'enseignement, d'éducation et de bienfaisance ;\nb) Les travaux effectués pour son propre compte ou à titre gratuit ;\nc) Les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\nd) Les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+       "article_number": "295",
+       "content": "Obligation de non-concurrence du travailleur Le travailleur consacre toute son activité professionnelle à l'entreprise, sauf dérogation stipulée au contrat.\nToutefois, il lui est loisible, sauf convention contraire, d'exercer, en dehors de son temps de travail, toute activité à caractère professionnel non susceptible de concurrencer l'entreprise ou de nuire à la bonne exécution des services convenus.\nEst nulle de plein droit toute clause d'un contrat de travail portant interdiction pour le travailleur d'exercer une activité quelconque à l'expiration du contrat, sauf lorsque la rupture est imputable au travailleur.\nDans ce cas, l'interdiction ne peut porter que sur une activité de nature à concurrencer l'employeur ; elle ne peut dépasser six (6) mois et ne peut s'apptiquer que dans un rayon de trente (30) kilomètres autour du lieu de travail.\nL'interdiction d'exercer une activité professionnelle à l'expiration du contrat s'accompagne d'une compensation financière convenue au moment de la conclusion du contrat de travail.\nCette interdiction n'est licite que si elle est nécessaire à la protection des intérêts légitimes de l'entreprise et si elle n'a pas pour seul objet d'interdire au travailleur l'exercice d'une activité professionnelle.",
+       "pdf_page": 81,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Obligation de non-concurrence du travailleur Le travailleur consacre toute son activité professionnelle à l'entreprise, sauf dérogation stipulée au contrat.\nToutefois, il lui est loisible, sauf convention contraire, d'exercer, en dehors de son temps de travail, toute activité à caractère professionnel non susceptible de concurrencer l'entreprise ou de nuire à la bonne exécution des services convenus.\nEst nulle de plein droit toute clause d'un contrat de travail portant interdiction pour le travailleur d'exercer une activité quelconque à l'expiration du contrat, sauf lorsque la rupture est",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        },
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+         "relation_type": "EXCEPTS",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+       "article_number": "299",
+       "content": "Interdiction de recourir à un travailleur en cumui irrégulier d'emplois Nul ne peut recourir aux services d'un travailleur qui contrevient aux dispositions des articles 295 à 298 du présent Code.",
+       "pdf_page": 82,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Interdiction de recourir à un travailleur en cumui irrégulier d'emplois Nul ne peut recourir aux services d'un travailleur qui contrevient aux dispositions des articles 295 à 298 du présent Code.",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+       "article_number": "300",
+       "content": "Dérogations aux interdictions de cumul d'emplois Sont exclus des interdictions prononcées par les articles 296 à 298 du présent Code :\nles travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux œuvres d'intérêt général, notamment d'enseignement, d'éducation et de bienfaisance;\n- les travaux effectués pour son propre compte ou à titre gratuit ;\n- les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\n- les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires inférieurs à la durée légale, sans que le nombre d'heures de travail cumulées puisse être supérieur à la durée maximale de travail prévue par le présent Code et les arrêtés pris pour son application.\nLes décrets prévus par l'article 192 du présent Code peuvent instituer, en tant que de besoin, d'autres dérogations aux interdictions prononcées par les articles 296 à 298 du présent Code.",
+       "pdf_page": 82,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Dérogations aux interdictions de cumul d'emplois Sont exclus des interdictions prononcées par les articles 296 à 298 du présent Code :\nles travaux d'ordre scientifique, littéraire, artistique et les concours apportés aux œuvres d'intérêt général, notamment d'enseignement, d'éducation et de bienfaisance;\n- les travaux effectués pour son propre compte ou à titre gratuit ;\n- les travaux d'extrême urgence dont l'exécution immédiate est nécessaire pour prévenir un danger imminent ou pour organiser des mesures de sauvetage ;\n- les travaux à temps partiel de ceux qui font métier de louer leurs",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_2026",
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+       "article_number": "452",
+       "content": "Fraude contractuelle, emploi irrégulier et pratiques illicites en matière de travail Sera puni d'une amende de cinq cent mille (500 000) à cinq millions (5 000 000) de francs CFA et d'un emprisonnement de trois (3) mois à un (1) an ou de l'une de ces deux peines seulement :\ntoute personne qui, par violence, par menace, par tromperie, par doi ou par promesse, a contraint ou tenté de contraindre un travailleur à se faire embaucher, contre son gré, ou qui, par les mêmes moyens, a tenté de l'empêcher ou l'a empêché de se faire embaucher ou de remplir les obligations imposées par son contrat ;\ntoute personne qui, en faisant Usage d'un contrat fictif contenant des indications inexactes, s'est fait embaucher ou s'est substituée volontairement à un autre travailleur ;\ntout employeur ou représentant de l'employeur qui a porté sciemment sur le registre du personnel ou tout autre document des attestations mensongères relatives à la durée et aux conditions du travail accomplies par le travailleur ainsi que tout travailleur qui a sciemment fait usage de ces attestations ;\ntout employeur ou représentant de l'employeur qui a sciemment engagé, tenté d'engager ou conservé à son service, un travailleur encore lié à un autre employeur par contrat de travail, un apprenti encore lié par un contrat d'apprentissage ou un stagiaire encore lié par un contrat de stage, indépendamment du droit à des dommages-intérêts qui peut être reconnu à la partie lésée ;\nquiconque, employeur ou travailleur, a enfreint, en toute connaissance de cause, les dispositions des articles 296 à 298 du présent Code relatives au cumul irrégulier d'emplois :\ntoute personne auteur d‘une entente illicite visant à contourner la règlementation encadrant le travail temporaire ;\ntoute personne qui a exigé ou accepté du travailleur une rémunération quelconque, à titre d'intermédiaire, dans le règlement ou le paiement des salaires, indemnités, allocations et frais de toute nature ;\ntoute personne qui a offert ou remis à un agent s'occupant de la main-d'œuvre, une rétribution sous quelque forme que ce soit et toute personne s'occupant de la maind'œuvre qui a accepté une telle rétribution ;\ntoute personne qui a exigé d'un demandeur d'emploi un paiement sous quelque forme que ce soit, au titre de son inscription, de son placement ou de toute autre prestation liée à ces opérations ;\n- tout employeur qui à retenu ou utilisé pour son intérêt personnel ou pour les besoins de son entreprise, les prélèvements sur le salaire des travailleurs en application des dispositions législatives, règlementaires ou des stipulations conventionnelles en vigueur.",
+       "pdf_page": 127,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "document_type": "code",
+       "status": "to_verify",
+       "excerpt": "Fraude contractuelle, emploi irrégulier et pratiques illicites en matière de travail Sera puni d'une amende de cinq cent mille (500 000) à cinq millions (5 000 000) de francs CFA et d'un emprisonnement de trois (3) mois à un (1) an ou de l'une de ces deux peines seulement :\ntoute personne qui, par violence, par menace, par tromperie, par doi ou par promesse, a contraint ou tenté de contraindre un travailleur à se faire embaucher, contre son gré, ou qui, par les mêmes moyens, a tenté de l'empêcher ou l'a empêché de se faire embaucher ou de remplir les obligations imposées par son contrat",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+         "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+       "article_number": "24",
+       "content": "Permissions exceptionnelles pour événements familiaux Dans la limite de quinze (15) jours ouvrables par an, non déductibles du congé réglementaire et n'entraînant aucune retenue de salaire, des permissions d'absence seront accordées au travailleur ayant six mois au moins d'ancienneté dans l'entreprise, à l'occasion des événements familiaux ci-dessous :\n- mariage du travailleur ................................. 3 jours - mariage d'un de ses enfants, d'un frère ou d'une soeur............................. 1 jour - décès d'un conjoint ou d'un descendant en ligne directe ................ 4 jours - décès d'un ascendant en ligne directe, d'un frère ou d'une soeur............................ 2 jours - décès d'un beau-père ou d'une belle-mère........................................... 2 jours - naissance d'un enfant ................................... 1 jour - baptême d'un enfant..................................... 1 jour - première communion .................................... 1 jour - hospitalisation d'un conjoint ou d'un enfant du travailleur .............................1 jour.\nToute permission de cette nature doit faire l'objet d'une autorisation écrite préalable du chef d'établissement, sauf cas de force majeure.\nDans cette dernière éventualité, le travailleur doit aviser son employeur dès la reprise du travail. Le document attestant de l'événement doit être présenté à l'employeur dans le plus bref délai et, au plus tard dix jours après l'événement.\nSi l'événement se produit hors du lieu d'emploi et nécessite le déplacement du travailleur, les délais ci-dessus pourront être prolongés d'accord parties. Cette prolongation ne sera pas rémunérée.",
+       "pdf_page": 7,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Permissions exceptionnelles pour événements familiaux Dans la limite de quinze (15) jours ouvrables par an, non déductibles du congé réglementaire et n'entraînant aucune retenue de salaire, des permissions d'absence seront accordées au travailleur ayant six mois au moins d'ancienneté dans l'entreprise, à l'occasion des événements familiaux ci-dessous :\n- mariage du travailleur ................................. 3 jours - mariage d'un de ses enfants, d'un frère ou d'une soeur............................. 1 jour - décès d'un conjoint ou d'un descendant en ligne directe ................ 4 jours -",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": true
+      },
+      {
+       "document_id": "CCN_SECURITE_PRIVEE_2019",
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+       "article_number": "45",
+       "content": "Allocation de congé Au moment de son départ en congé, le travailleur percevra une allocation égale au douzième (1/12ème) des sommes perçues pendant la période de référence, à l'ex-clusion des indemnités ayant un caractère de remboursement de frais, des prestations en nature liées accessoirement à l'emploi ou des indemnités forfaitaires en tenant lieu, telle que notamment, l'indemnité de logement.\nEn ce qui concerne les jours de congés supplémentaires accordés conformément à l'article 43 de la présente convention, le calcul de l'allocation s'effectue sur les mêmes bases.\nPour ce faire, l'allocation de congé normal étant calculée, son montant est divisé par le nombre de jours de congés concernés et multiplié par le nombre de jours dus au titre des congés supplémentaires.",
+       "pdf_page": 11,
+       "source_url": null,
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "document_type": "convention_collective",
+       "status": "to_verify",
+       "excerpt": "Allocation de congé Au moment de son départ en congé, le travailleur percevra une allocation égale au douzième (1/12ème) des sommes perçues pendant la période de référence, à l'ex-clusion des indemnités ayant un caractère de remboursement de frais, des prestations en nature liées accessoirement à l'emploi ou des indemnités forfaitaires en tenant lieu, telle que notamment, l'indemnité de logement.\nEn ce qui concerne les jours de congés supplémentaires accordés conformément à l'article 43 de la présente convention, le calcul de l'allocation s'effectue sur les mêmes bases.\nPour ce faire,",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": false,
+       "repealed_by": null,
+       "source_quality": "text",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+         "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "relation_type": "REFERENCES",
+         "status": "verified"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": true
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+       "article_number": "L.149",
+       "content": "Les services effectués temporairement pour le compte d'un même employeur, en dehors de la République du Sénégal, ouvrent droit au congé dans les mêmes conditions.\nDans la limite annuelle de dix jours, ne peuvent être déduites de la durée du congé acquis, les permissions exceptionnelles qui auraient été accordées au travailleur à l'occasion d'événements familiaux touchant directement son propre foyer.\nDans une limite annuelle de quinze jours ouvrables non déductibles de la durée du congé payé, des autorisations d'absence sans solde pourront être accordées au travailleur afin de lui permettre :\n- soit de suivre un stage officiel de perfectionnement d'éducation populaire et sportive internationale ;\n- soit d'assister à des congrès syndicaux auxquels il est délégué en vertu d'un mandat régulier.\nDans une autre limite annuelle de 30 jours, outre le temps de déplacement, non déductible de la durée du congé payé, un régime spécial complémentaire d'autorisations d'absence sans solde et sans restriction de nombre peut être établi par décret en faveur des travailleurs appelés par l'autorité administrative compétente à participer à des stages de formation de cadres sportifs ou à des stages préparatoires aux sélections sportives nationales.",
+       "pdf_page": 41,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Les services effectués temporairement pour le compte d'un même employeur, en dehors de la République du Sénégal, ouvrent droit au congé dans les mêmes conditions.\nDans la limite annuelle de dix jours, ne peuvent être déduites de la durée du congé acquis, les permissions exceptionnelles qui auraient été accordées au travailleur à l'occasion d'événements familiaux touchant directement son propre foyer.\nDans une limite annuelle de quinze jours ouvrables non déductibles de la durée du congé payé, des autorisations d'absence sans solde pourront être accordées au travailleur afin de lui permettre",
+       "excerpt_truncated": true,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      },
+      {
+       "document_id": "CODE_TRAVAIL_1997",
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+       "article_number": "L.150",
+       "content": "Le droit de jouissance au congé est acquis après une période minimale de service effectif, appelée période de référence égale à 12 mois.\nDans tous les cas, la jouissance effective du congé peut être reportée d'accord parties, sans que la durée de service effectif puisse excéder trois ans, et sous réserve d'un congé de six jours ouvrables à prendre obligatoirement chaque année».",
+       "pdf_page": 42,
+       "source_url": null,
+       "document_title": "Code du travail du Sénégal",
+       "document_type": "code",
+       "status": "possibly_repealed",
+       "excerpt": "Le droit de jouissance au congé est acquis après une période minimale de service effectif, appelée période de référence égale à 12 mois.\nDans tous les cas, la jouissance effective du congé peut être reportée d'accord parties, sans que la durée de service effectif puisse excéder trois ans, et sous réserve d'un congé de six jours ouvrables à prendre obligatoirement chaque année».",
+       "excerpt_truncated": false,
+       "origin": "related",
+       "bm25_score": null,
+       "matched_terms": [],
+       "semantic_score": null,
+       "retrieval_method": null,
+       "source_verified": false,
+       "is_demo": false,
+       "is_repealed": true,
+       "repealed_by": "CODE_TRAVAIL_2026",
+       "source_quality": "ocr",
+       "relations": [
+        {
+         "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+         "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+         "relation_type": "REFERENCES",
+         "status": "to_verify"
+        }
+       ],
+       "linked_via": "REFERENCES",
+       "link_verified": false
+      }
+     ],
+     "graph_relations": [
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_054",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Le Conseil consultatif national du Travail et de la Sécurité sociale est également consulté pour les arrêtés prévus aux articles 44, 79, 195 et 241 du présent Code.",
+       "verified": false,
+       "source_number": "54",
+       "target_number": "241",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_247",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.",
+       "verified": false,
+       "source_number": "241",
+       "target_number": "247",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L003",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.",
+       "verified": false,
+       "source_number": "L.135",
+       "target_number": "L.3",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_1997_ARTICLE_L166",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "d) Les travaux à temps partiel de ceux qui font métier de louer leurs services à plusieurs employeurs pour des horaires inférieurs à la durée légale sans que le nombre d'heures de travail cumulées puisse être supérieur à celui de la durée maxima de travail telle qu'elle résulte des articles L.135 à L 139 et des arrêtés ministériels prévus pour son application.",
+       "verified": false,
+       "source_number": "L.166",
+       "target_number": "L.135",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Par dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "verified": false,
+       "source_number": "298",
+       "target_number": "295",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_299",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Interdiction de recourir à un travailleur en cumui irrégulier d'emplois Nul ne peut recourir aux services d'un travailleur qui contrevient aux dispositions des articles 295 à 298 du présent Code.",
+       "verified": false,
+       "source_number": "299",
+       "target_number": "298",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_300",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Dérogations aux interdictions de cumul d'emplois Sont exclus des interdictions prononcées par les articles 296 à 298 du présent Code :\n",
+       "verified": false,
+       "source_number": "300",
+       "target_number": "298",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_452",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "quiconque, employeur ou travailleur, a enfreint, en toute connaissance de cause, les dispositions des articles 296 à 298 du présent Code relatives au cumul irrégulier d'emplois :\n",
+       "verified": false,
+       "source_number": "452",
+       "target_number": "298",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "target_article_id": "CODE_TRAVAIL_2026_ARTICLE_295",
+       "relation_type": "EXCEPTS",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "rule_cue",
+       "confidence": 0.6,
+       "evidence_text": "Par dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "verified": false,
+       "source_number": "298",
+       "target_number": "295",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_024",
+       "relation_type": "REFERENCES",
+       "status": "verified",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "Les permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.",
+       "verified": true,
+       "source_number": "43",
+       "target_number": "24",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_045",
+       "target_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "relation_type": "REFERENCES",
+       "status": "verified",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex",
+       "confidence": 1.0,
+       "evidence_text": "En ce qui concerne les jours de congés supplémentaires accordés conformément à l'article 43 de la présente convention, le calcul de l'allocation s'effectue sur les mêmes bases.",
+       "verified": true,
+       "source_number": "45",
+       "target_number": "43",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L149",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex_cross_document",
+       "confidence": 0.7,
+       "evidence_text": "Les permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.",
+       "verified": false,
+       "source_number": "43",
+       "target_number": "L.149",
+       "both_in_evidence": true
+      },
+      {
+       "source_article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "target_article_id": "CODE_TRAVAIL_1997_ARTICLE_L150",
+       "relation_type": "REFERENCES",
+       "status": "to_verify",
+       "origin": "neo4j",
+       "backend": "json_fallback",
+       "source_method": "regex_cross_document",
+       "confidence": 0.7,
+       "evidence_text": "A condition qu'elles aient accompli la période de référence prévue à l'article L.150 du Code du Travail, les femmes salariées ou apprenties bénéficient d'un congé supplémentaire payé sur les bases suivantes :\n",
+       "verified": false,
+       "source_number": "43",
+       "target_number": "L.150",
+       "both_in_evidence": true
+      }
+     ],
+     "evidence_count": 17,
+     "retrieved_count": 5,
+     "related_count": 12,
+     "sufficient_evidence": true,
+     "warnings": [
+      "Articles L.135, L.3, L.166, L.149, L.150 : issus de CODE_TRAVAIL_1997, POSSIBLEMENT ABROGÉ par CODE_TRAVAIL_2026. Ils ne doivent pas être présentés comme le droit en vigueur.",
+      "Statut non vérifié (CODE_TRAVAIL_2026, articles 241, 298, 54, 247, 295, 299, 300, 452) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Statut non vérifié (CCN_SECURITE_PRIVEE_2019, articles 39, 43, 24, 45) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Texte issu d'une reconnaissance optique (OCR) pour CODE_TRAVAIL_1997, CODE_TRAVAIL_2026 : des erreurs de lecture sont possibles, comparer avec le PDF.",
+      "Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration)."
+     ],
+     "unknown_terms": []
+    },
+    "result": {
+     "answer": "⚠️ **Génération IA indisponible** (LLM_API_KEY / LLM_MODEL non configurés). Voici les extraits exacts des articles les plus pertinents, sans interprétation juridique :\n\n> **Article 241** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 66)\n> « Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant… »\n\n> **Article 39** — Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019 (p. 10)\n> « Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement. »\n\n> **Article L.135** — Code du travail du Sénégal (p. 39)\n> « Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la… »\n\n> **Article 298** — Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail) (p. 82)\n> « Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions. »\n\n> **Article 43** — Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019 (p. 11)\n> « Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du… »",
+     "explanation": "",
+     "citations": [
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_241",
+       "article_number": "241",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 66,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Durée légale du travail Dans les établissements relevant du présent Code, à l'exception de ceux régis par le décret visé à l'article 247, la durée légale du travail ne peut excéder quarante (40) heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à deux mille trois cent quatre (2304) heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixe la durée légale hebdomadaire selon les saisons.\nLes modalités d'application de l‘alinéa premier du présent article sont fixées par arrêté du Ministre chargé du Travail qui peut, en tant",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_039",
+       "article_number": "39",
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "pdf_page": 10,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Durée du travail L'horaire normal de travail est de quarante (40) heures par semaine ou la durée admise équivalence. Il peut être réparti conformément à la réglementation en vigueur.\nDes accords relatifs à l'aménagement et à la répartition des horaires de travail à l'intérieur de la semaine peuvent être conclus au sein de l'entreprise ou de l'établissement.",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CODE_TRAVAIL_1997_ARTICLE_L135",
+       "article_number": "L.135",
+       "document_title": "Code du travail du Sénégal",
+       "pdf_page": 39,
+       "source_url": null,
+       "status": "possibly_repealed",
+       "quote": "Dans tous les établissements visés à l'article L. 3 la durée légale du travail ne peut excéder 40 heures par semaine.\nToutefois, dans les exploitations agricoles, les heures de travail sont fixées à 2.352 heures par an. Dans cette limite, un arrêté du Ministre chargé du Travail fixera la durée légale hebdomadaire selon les saisons.\nDes arrêtés du Ministre chargé du Travail déterminent les modalités d'application des alinéas précédents pour l'ensemble des branches d'activité ou des professions ou pour une branche ou une profession particulière. Les arrêtés fixent notamment l'aménagement et la",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CODE_TRAVAIL_2026_ARTICLE_298",
+       "article_number": "298",
+       "document_title": "Code du travail du Sénégal (Loi n° 2026-19 portant Code du Travail)",
+       "pdf_page": 82,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Limite de la durée de travail pour un ou plusieurs employeurs Aucun travailleur ne peut effectuer pour son employeur des travaux rémunérés au-delà de la durée maximale du travail fixée pour l'entreprise qui l'emploie.\nPar dérogation aux dispositions du deuxième alinéa de l'article 295 du présent Code, aucun travailleur occupé dans une entreprise relevant des professions industrielles, commerciales ou artisanales, soumis à un horaire hebdomadaire de travail égal ou supérieur à la durée légale, ne peut effectuer pour un autre employeur des travaux rémunérés relevant de ces professions.",
+       "quote_verified": true
+      },
+      {
+       "article_id": "CCN_SECURITE_PRIVEE_2019_ARTICLE_043",
+       "article_number": "43",
+       "document_title": "Convention collective nationale du secteur de la Sécurité privée du 17 janvier 2019",
+       "pdf_page": 11,
+       "source_url": null,
+       "status": "to_verify",
+       "quote": "Durée du congé payé La durée du congé payé est déterminée à raison de deux (2) jours ouvrables par mois de service effectif.\nLes permissions exceptionnelles visées à l'alinéa 2 de l'article L.149 du Code du Travail et énumérées à l'article 24 de la présente Convention ne peuvent être déduites de la durée du congé acquis dans la limite de quinze (15) jours ouvrables par an.\nLe même traitement est réservé, dans la limite annuelle de trente (30) jours, aux périodes d'absence sans solde du régime spécial complémentaire prévu au dernier alinéa de l'article L.149 du Code du Travail.\nLa durée du",
+       "quote_verified": true
+      }
+     ],
+     "limitations": [
+      "Génération IA indisponible : LLM_API_KEY / LLM_MODEL non configurés.",
+      "Articles L.135, L.3, L.166, L.149, L.150 : issus de CODE_TRAVAIL_1997, POSSIBLEMENT ABROGÉ par CODE_TRAVAIL_2026. Ils ne doivent pas être présentés comme le droit en vigueur.",
+      "Statut non vérifié (CODE_TRAVAIL_2026, articles 241, 298, 54, 247, 295, 299, 300, 452) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Statut non vérifié (CCN_SECURITE_PRIVEE_2019, articles 39, 43, 24, 45) : version et applicabilité actuelle à contrôler au Journal officiel.",
+      "Texte issu d'une reconnaissance optique (OCR) pour CODE_TRAVAIL_1997, CODE_TRAVAIL_2026 : des erreurs de lecture sont possibles, comparer avec le PDF.",
+      "Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration).",
+      "Le score BM25 mesure une proximité lexicale, pas la validité juridique d'une source.",
+      "Information juridique générale : ne remplace pas l'avis d'un professionnel du droit."
+     ],
+     "generation_mode": "fallback",
+     "model": null,
+     "rejected_citations": []
+    },
+    "trace": [
+     {
+      "step": "Garde-fous d'entrée",
+      "detail": "Prompt Guard 2 : non configuré (PROMPT_GUARD_URL) · Llama Guard 4 : non configuré (LLAMA_GUARD_URL)",
+      "ms": 0,
+      "status": "warning"
+     },
+     {
+      "step": "Recherche documentaire",
+      "detail": "1426 articles chargés (source : processed).",
+      "ms": 0,
+      "status": "ok"
+     },
+     {
+      "step": "Classement BM25",
+      "detail": "BM25 seul — embeddings désactivés (aucun backend configuré). 5 article(s) retenu(s) : Art. 241 (bm25), Art. 39 (bm25), Art. L.135 (bm25), Art. 298 (bm25), Art. 43 (bm25)",
+      "ms": 7,
+      "status": "ok"
+     },
+     {
+      "step": "Récupération des relations",
+      "detail": "Neo4j injoignable — relations lues par `graph` dans data/processed/ (secours JSON, mêmes relations extraites) : 20 trouvée(s).",
+      "ms": 4,
+      "status": "ok"
+     },
+     {
+      "step": "Construction des preuves",
+      "detail": "17 preuve(s) (5 retrouvée(s), 12 liée(s)), 13 relation(s). Preuves suffisantes : oui.",
+      "ms": 1,
+      "status": "ok"
+     },
+     {
+      "step": "Génération de la réponse",
+      "detail": "Mode : mode dégradé (extraits). 5 citation(s) vérifiée(s).",
+      "ms": 0,
+      "status": "warning"
+     },
+     {
+      "step": "Garde-fou de sortie",
+      "detail": "Non applicable : aucun texte généré par le modèle.",
+      "ms": 0,
+      "status": "ok"
+     }
+    ],
+    "guardrails": {
+     "input": [
+      {
+       "detector": "Prompt Guard 2",
+       "stage": "input",
+       "status": "disabled",
+       "label": "",
+       "score": null,
+       "categories": [],
+       "detail": "non configuré (PROMPT_GUARD_URL)",
+       "ms": 0
+      },
+      {
+       "detector": "Llama Guard 4",
+       "stage": "input",
+       "status": "disabled",
+       "label": "",
+       "score": null,
+       "categories": [],
+       "detail": "non configuré (LLAMA_GUARD_URL)",
+       "ms": 0
+      }
+     ],
+     "output": null
+    }
+   }
+  }
+ ]
+}

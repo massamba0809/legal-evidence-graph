@@ -9,7 +9,8 @@ import { m, type Transition } from 'framer-motion'
 import type { ReactNode } from 'react'
 import type { AvatarState } from '@/store/session'
 
-export type CharacterId = 'awa' | 'moussa' | 'khady'
+/** Personnage retenu (décision du 18/12/2026) : agente d'accueil, foulard vert et sable, veste bleu nuit. */
+export type CharacterId = 'awa'
 
 interface Look {
   skin: string
@@ -20,19 +21,10 @@ interface Look {
   hair: string
   accent: string
   accent2: string
-  headwear: 'wrap' | 'short' | 'bun'
-  beard?: boolean
-  glasses?: boolean
-  earrings?: boolean
 }
 
 export const LOOKS: Record<CharacterId, Look> = {
-  // Agente d'accueil, foulard (musoor) vert et sable, veste bleu nuit
-  awa: { skin: '#7a4a2c', skinShade: '#653a21', jacket: '#1f2f4f', jacketShade: '#172540', shirt: '#f4efe4', hair: '#1c1512', accent: '#0b5d3b', accent2: '#e8d9b0', headwear: 'wrap', earrings: true },
-  // Agent d'accueil, costume bleu nuit, chemise vert pâle
-  moussa: { skin: '#5e3a22', skinShade: '#4c2e1a', jacket: '#1f2f4f', jacketShade: '#172540', shirt: '#d5ead9', hair: '#16110e', accent: '#c9a227', accent2: '#0b5d3b', headwear: 'short', beard: true },
-  // Juriste, chignon tressé, lunettes, veste sable
-  khady: { skin: '#8a5634', skinShade: '#744628', jacket: '#cdb88f', jacketShade: '#b9a37a', shirt: '#0b5d3b', hair: '#1a1410', accent: '#fdef42', accent2: '#0b5d3b', headwear: 'bun', glasses: true, earrings: true },
+  awa: { skin: '#7a4a2c', skinShade: '#653a21', jacket: '#1f2f4f', jacketShade: '#172540', shirt: '#f4efe4', hair: '#1c1512', accent: '#0b5d3b', accent2: '#e8d9b0' },
 }
 
 interface ArmPose {
@@ -59,7 +51,7 @@ export const POSES: Record<AvatarState, Pose> = {
   answering: { left: { upper: 10, fore: -58 }, right: { upper: -52, fore: -38 }, head: -3, body: 0, brows: 'raised', mouth: 'smile' },
   refusing: { left: { upper: 10, fore: -58 }, right: { upper: -142, fore: 8 }, head: 0, body: 0, brows: 'sorry', mouth: 'sorry' },
   warning: { left: { upper: 84, fore: -6 }, right: { upper: -10, fore: 58 }, head: -8, body: 0, brows: 'raised', mouth: 'o' },
-  error: { left: { upper: 42, fore: -100 }, right: { upper: -42, fore: 100 }, head: 5, body: -3, brows: 'sorry', mouth: 'neutral' },
+  error: { left: { upper: 24, fore: 100 }, right: { upper: -24, fore: -100 }, head: 6, body: -4, brows: 'sorry', mouth: 'neutral' },
 }
 
 /** Gestes en boucle (désactivés en mouvement réduit). */
@@ -90,11 +82,14 @@ function Arm({ side, look, pose, loop, transition, loopTransition, hand }: { sid
   const fore = loop?.part === 'fore' ? loop.values : pose.fore
   return (
     <Pivot px={s.x} py={s.y} rotate={upper} transition={loop?.part === 'upper' ? loopTransition : transition}>
-      <rect x={s.x - 12} y={s.y - 8} width={24} height={64} rx={12} fill={look.jacket} />
+      <circle cx={s.x} cy={s.y} r={15} fill={look.jacket} />
+      <path d={`M${s.x - 14} ${s.y} L${s.x - 11} ${s.y + 54} Q${s.x} ${s.y + 60} ${s.x + 11} ${s.y + 54} L${s.x + 14} ${s.y} Z`} fill={look.jacket} />
+      <path d={`M${s.x + 6} ${s.y + 6} L${s.x + 7} ${s.y + 50}`} stroke={look.jacketShade} strokeWidth={2} strokeLinecap="round" opacity={0.6} />
       <Pivot px={elbow.x} py={elbow.y} r={90} rotate={fore} transition={loop?.part === 'fore' ? loopTransition : transition}>
-        <rect x={elbow.x - 11} y={elbow.y - 6} width={22} height={50} rx={11} fill={look.jacketShade} />
-        <rect x={elbow.x - 10} y={elbow.y + 36} width={20} height={9} rx={3} fill={look.shirt} />
-        <g transform={`translate(${elbow.x} ${elbow.y + 54})`}>{hand}</g>
+        <circle cx={elbow.x} cy={elbow.y} r={11.5} fill={look.jacket} />
+        <path d={`M${elbow.x - 11.5} ${elbow.y} L${elbow.x - 9} ${elbow.y + 40} L${elbow.x + 9} ${elbow.y + 40} L${elbow.x + 11.5} ${elbow.y} Z`} fill={look.jacketShade} />
+        <rect x={elbow.x - 10} y={elbow.y + 37} width={20} height={8} rx={3} fill={look.shirt} />
+        <g transform={`translate(${elbow.x} ${elbow.y + 52})`}>{hand}</g>
       </Pivot>
     </Pivot>
   )
@@ -103,16 +98,18 @@ function Arm({ side, look, pose, loop, transition, loopTransition, hand }: { sid
 function Hand({ look, open = false }: { look: Look; open?: boolean }) {
   return open ? (
     <g>
-      <ellipse cx={0} cy={2} rx={11} ry={12} fill={look.skin} />
-      {[-7, -2.5, 2, 6.5].map((x) => (
-        <rect key={x} x={x - 2.2} y={-16} width={4.4} height={12} rx={2.2} fill={look.skin} />
+      <rect x={-9.5} y={-6} width={19} height={16} rx={7} fill={look.skin} />
+      {[-6.6, -2.2, 2.2, 6.6].map((x, i) => (
+        <rect key={x} x={x - 2.1} y={6} width={4.2} height={i === 0 || i === 3 ? 10 : 12} rx={2.1} fill={look.skin} />
       ))}
-      <ellipse cx={-11} cy={2} rx={3.4} ry={6} fill={look.skin} transform="rotate(-25 -11 2)" />
+      <path d="M-9 -1 Q-17 2 -15 8" stroke={look.skin} strokeWidth={4.6} strokeLinecap="round" fill="none" />
+      <path d="M-4 0 L-4 7 M0 0 L0 8 M4 0 L4 7" stroke={look.skinShade} strokeWidth={1} opacity={0.45} />
     </g>
   ) : (
     <g>
-      <circle cx={0} cy={0} r={10.5} fill={look.skin} />
-      <ellipse cx={-7} cy={-3} rx={3.4} ry={5} fill={look.skinShade} opacity={0.5} />
+      <rect x={-9.5} y={-7} width={19} height={19} rx={8.5} fill={look.skin} />
+      <path d="M-9 -1 Q-15 3 -11 9" stroke={look.skin} strokeWidth={5} strokeLinecap="round" fill="none" />
+      <path d="M-3 6 L-3 10 M1 6 L1 11 M5 6 L5 10" stroke={look.skinShade} strokeWidth={1.1} opacity={0.5} strokeLinecap="round" />
     </g>
   )
 }
@@ -140,31 +137,20 @@ function Mouth({ kind }: { kind: Pose['mouth'] }) {
 }
 
 function HeadWear({ look, part }: { look: Look; part: 'back' | 'front' }) {
-  if (look.headwear === 'wrap') {
-    return part === 'back' ? (
-      <path d="M80 98 Q78 56 120 52 Q162 56 160 98 Q150 80 120 78 Q90 80 80 98 Z" fill={look.accent} />
-    ) : (
-      <g>
-        <path d="M82 92 Q84 58 120 54 Q156 58 158 92 Q146 74 120 72 Q94 74 82 92 Z" fill={look.accent} />
-        <path d="M92 70 Q120 60 148 70" stroke={look.accent2} strokeWidth={3} fill="none" strokeDasharray="2 6" strokeLinecap="round" />
-        <path d="M86 84 Q120 70 154 84" stroke={look.accent2} strokeWidth={2.4} fill="none" strokeDasharray="1 7" strokeLinecap="round" />
-        <path d="M140 58 Q166 40 170 62 Q160 70 146 66 Z" fill={look.accent} />
-        <circle cx={152} cy={58} r={6} fill={look.accent} stroke={look.accent2} strokeWidth={1.6} />
-      </g>
-    )
-  }
-  if (look.headwear === 'bun') {
-    return part === 'back' ? (
-      <g>
-        <circle cx={120} cy={54} r={17} fill={look.hair} />
-        <path d="M104 50 Q120 40 136 50" stroke={look.accent} strokeWidth={3} fill="none" />
-        <path d="M84 104 Q80 62 120 60 Q160 62 156 104 Q150 80 120 78 Q90 80 84 104 Z" fill={look.hair} />
-      </g>
-    ) : (
-      <path d="M86 92 Q90 66 120 64 Q150 66 154 92 Q140 76 120 76 Q100 76 86 92 Z" fill={look.hair} />
-    )
-  }
-  return part === 'back' ? null : <path d="M86 94 Q86 64 120 62 Q154 64 154 94 Q146 76 120 75 Q94 76 86 94 Z" fill={look.hair} />
+  return part === 'back' ? (
+    <path d="M80 98 Q78 56 120 52 Q162 56 160 98 Q150 80 120 78 Q90 80 80 98 Z" fill={look.accent} />
+  ) : (
+    <g>
+      <path d="M87 96 Q88 84 95 80 L97 96 Z M153 96 Q152 84 145 80 L143 96 Z" fill={look.hair} />
+      <path d="M82 92 Q84 58 120 54 Q156 58 158 92 Q146 74 120 72 Q94 74 82 92 Z" fill={look.accent} />
+      <path d="M92 70 Q120 60 148 70" stroke={look.accent2} strokeWidth={3} fill="none" strokeDasharray="2 6" strokeLinecap="round" />
+      <path d="M86 84 Q120 70 154 84" stroke={look.accent2} strokeWidth={2.4} fill="none" strokeDasharray="1 7" strokeLinecap="round" />
+      <path d="M96 62 Q120 56 144 62" stroke="#ffffff" strokeWidth={2} fill="none" opacity={0.18} strokeLinecap="round" />
+      <path d="M140 58 Q166 40 170 62 Q160 70 146 66 Z" fill={look.accent} />
+      <path d="M146 62 Q160 52 166 60" stroke={look.accent2} strokeWidth={1.8} fill="none" strokeDasharray="1 4" strokeLinecap="round" />
+      <circle cx={152} cy={58} r={6} fill={look.accent} stroke={look.accent2} strokeWidth={1.6} />
+    </g>
+  )
 }
 
 function Props({ state, look }: { state: AvatarState; look: Look }) {
@@ -269,15 +255,10 @@ export function Character({ character, state, reduced, title }: { character: Cha
         <Pivot px={120} py={150} r={110} rotate={headLoop ?? pose.head} transition={headLoop ? { duration: 1.4, ease: 'easeInOut', repeat: Infinity, repeatDelay: 0.6 } : transition}>
           <ellipse cx={84} cy={108} rx={7} ry={10} fill={look.skinShade} />
           <ellipse cx={156} cy={108} rx={7} ry={10} fill={look.skinShade} />
-          {look.earrings && (
-            <>
-              <circle cx={84} cy={121} r={3.2} fill="#d4a92a" />
-              <circle cx={156} cy={121} r={3.2} fill="#d4a92a" />
-            </>
-          )}
+          <circle cx={84} cy={121} r={3.2} fill="#d4a92a" />
+          <circle cx={156} cy={121} r={3.2} fill="#d4a92a" />
           <ellipse cx={120} cy={104} rx={35} ry={41} fill={look.skin} />
           <HeadWear look={look} part="front" />
-          {look.beard && <path d="M90 112 Q92 146 120 148 Q148 146 150 112 Q142 132 120 134 Q98 132 90 112 Z" fill={look.hair} opacity={0.92} />}
           <ellipse cx={104} cy={118} rx={6} ry={3.5} fill="#c96a4a" opacity={0.18} />
           <ellipse cx={136} cy={118} rx={6} ry={3.5} fill="#c96a4a" opacity={0.18} />
           <Brows kind={pose.brows} />
@@ -291,13 +272,6 @@ export function Character({ character, state, reduced, title }: { character: Cha
             <circle cx={107.2} cy={101.5} r={1.2} fill="#fff" />
             <circle cx={135.2} cy={101.5} r={1.2} fill="#fff" />
           </m.g>
-          {look.glasses && (
-            <g stroke="#2a221d" strokeWidth={2} fill="none">
-              <rect x={95} y={95} width={22} height={16} rx={6} />
-              <rect x={123} y={95} width={22} height={16} rx={6} />
-              <path d="M117 102 L123 102" />
-            </g>
-          )}
           <path d="M118 108 Q121 114 117 116" stroke={look.skinShade} strokeWidth={2.2} fill="none" strokeLinecap="round" />
           <Mouth kind={pose.mouth} />
         </Pivot>

@@ -1,12 +1,10 @@
 import { ArrowLeft, Search } from 'lucide-react'
 import { Link } from 'wouter'
 import { AvatarFigure } from '@/components/avatar/Avatar'
-import { LOOKS, type CharacterId } from '@/components/avatar/rig'
 import { TextileMotif } from '@/components/brand/TextileMotif'
 import { GuardrailAlert } from '@/components/guardrails/GuardrailAlert'
 import { StatusBadge, type BadgeKind } from '@/components/guardrails/StatusBadge'
 import { Button } from '@/components/ui/button'
-import { Segmented } from '@/components/ui/segmented'
 import { fr } from '@/i18n/fr'
 import type { AvatarState } from '@/store/session'
 import { useUi } from '@/store/ui'
@@ -29,15 +27,9 @@ const TOKENS = [
 
 const BADGES: BadgeKind[] = ['possibly_repealed', 'to_verify', 'ocr', 'verified', 'demo', 'retrieved', 'related', 'linkVerified', 'linkToVerify']
 const STATES = Object.keys(fr.avatar.captions) as AvatarState[]
-const CHARACTER_LABELS: Record<CharacterId, string> = {
-  awa: 'A — agente d’accueil, foulard',
-  moussa: 'B — agent d’accueil, costume',
-  khady: 'C — juriste, chignon et lunettes',
-}
 
 export default function DesignPage() {
   const character = useUi((s) => s.character)
-  const update = useUi((s) => s.update)
   return (
     <div data-scroll className="h-dvh overflow-y-auto bg-bg">
       <div className="lisere" aria-hidden />
@@ -128,12 +120,7 @@ export default function DesignPage() {
 
         <section aria-labelledby="d-avatar" className="space-y-4">
           <h2 id="d-avatar" className="text-xl font-bold">{fr.design.avatar}</h2>
-          <Segmented<CharacterId>
-            label="Personnage"
-            value={character}
-            onChange={(c) => update({ character: c })}
-            options={(Object.keys(LOOKS) as CharacterId[]).map((c) => ({ value: c, label: CHARACTER_LABELS[c] }))}
-          />
+          <p className="max-w-3xl text-ink-2">Personnage retenu : agente d’accueil, foulard vert et sable, veste bleu nuit. Illustration originale ; chaque état a une légende lue par les lecteurs d’écran.</p>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {STATES.map((state) => (
               <li key={state} className="card flex flex-col items-center gap-2 p-3">

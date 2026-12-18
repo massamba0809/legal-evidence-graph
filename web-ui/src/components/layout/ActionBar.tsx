@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { useDictation } from '@/hooks/useDictation'
 import { useIsDesktop } from '@/hooks/useMotion'
 import { fr } from '@/i18n/fr'
+import { cn } from '@/lib/utils'
 import { useSession } from '@/store/session'
 import { useUi } from '@/store/ui'
 
@@ -93,7 +94,7 @@ export function ActionBar({ onSubmit, onCancel, running }: { onSubmit: (q: strin
             <AvatarMedallion />
           </Suspense>
         )}
-        <div className="-mt-1 mb-2 flex justify-center">
+        <div className={cn('mb-2 flex justify-center', desktop && '-mt-10')}>
           <MicButton listening={dictation.status === 'listening'} supported={dictation.supported} level={dictation.level} onToggle={dictation.toggle} disabled={running} />
         </div>
         <form
@@ -128,11 +129,8 @@ export function ActionBar({ onSubmit, onCancel, running }: { onSubmit: (q: strin
             </Button>
           )}
         </form>
-        <p id={hintId} className="mt-1.5 hidden text-center text-xs text-muted sm:block">
-          {fr.ask.hint}
-        </p>
-        <p aria-live="polite" className="mt-1 min-h-5 text-center text-sm font-semibold text-primary">
-          {message}
+        <p aria-live="polite" className={cn('mt-1.5 min-h-5 text-center', message ? 'text-sm font-semibold text-primary' : 'text-xs text-muted')}>
+          {message ?? <span id={hintId} className="hidden sm:inline">{fr.ask.hint}</span>}
         </p>
       </div>
     </div>

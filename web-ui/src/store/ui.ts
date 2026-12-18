@@ -76,6 +76,7 @@ export const useUi = create<UiState>()(
         const merged = { ...current, ...(persisted as Partial<Settings>) }
         // Une version compilée hors ligne reste hors ligne.
         if (OFFLINE_BUILD) merged.offline = true
+        merged.character = 'awa' // seul personnage retenu
         return merged
       },
     },

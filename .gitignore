@@ -7,5 +7,3 @@ __pycache__/
 .pytest_cache/
 data/ocr_cache/
 
-# Corpus PDF volumineux (108 Mo) : hors git, provenance dans data/documents/sources.json
-data/documents/**/*.pdf

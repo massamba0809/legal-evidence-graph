@@ -69,3 +69,12 @@ CACHE_DIR = Path(os.getenv("CACHE_DIR", ROOT_DIR / "data" / "cache"))
 
 def llm_configured() -> bool:
     return bool(LLM_API_KEY and LLM_MODEL)
+
+
+# Questions de démonstration (affichées dans l'UI si le corpus les couvre, préchauffées par scripts/warmup.py)
+DEMO_QUESTIONS = [
+    "Quelles sont les obligations d'un employeur ?",
+    "Quelles sont les conditions de licenciement ?",
+    "Dans quels cas un préavis peut-il ne pas être exigé ?",
+    "Quels articles encadrent les congés ?",
+]

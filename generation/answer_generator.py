@@ -11,6 +11,7 @@ import hashlib
 import json
 import logging
 import re
+import threading
 
 from config import settings
 
@@ -49,7 +50,8 @@ SORTIE : réponds UNIQUEMENT avec un objet JSON valide, sans texte autour :
   "limitations": ["limite ou point à vérifier", "..."],
   "insufficient_evidence": false
 }
-Chaque "quote" doit être une sous-chaîne exacte du texte de la preuve citée. Utilise seulement les evidence_id fournis."""
+Chaque "quote" doit être une sous-chaîne exacte du texte de la preuve citée. Utilise seulement les evidence_id fournis.
+"insufficient_evidence" vaut true UNIQUEMENT si les preuves ne permettent pas de répondre à la question posée (sujet absent ou seulement effleuré). Une réserve sur le statut, la vérification ou l'applicabilité des textes n'est PAS une insuffisance : mets-la dans "limitations"."""
 
 NO_EVIDENCE_MESSAGE = (
     "**NO EVIDENCE, NO ANSWER.** Aucun article du corpus ne permet de répondre à cette question "
@@ -200,14 +202,24 @@ def _load_cache() -> dict:
         return {}
 
 
+_cache_lock = threading.Lock()
+
+
 def _save_cache(key: str, raw: dict) -> None:
     if not settings.LLM_CACHE:
         return
+    with _cache_lock:
+        _write_cache(key, raw)
+
+
+def _write_cache(key: str, raw: dict) -> None:
     try:
         cache = _load_cache()
         cache[key] = raw
         settings.CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        _cache_path().write_text(json.dumps(cache, ensure_ascii=False), "utf-8")
+        tmp = _cache_path().with_suffix(".tmp")
+        tmp.write_text(json.dumps(cache, ensure_ascii=False), "utf-8")
+        tmp.replace(_cache_path())  # remplacement atomique
     except OSError as exc:
         log.warning("Cache LLM non écrit : %s", exc)
 
@@ -262,5 +274,6 @@ def generate_answer(question: str, evidence_pack: dict) -> dict:
         "generation_mode": "llm",
         "model": settings.LLM_MODEL,
         "cached": bool(raw.get("_cached")),
+        "model_says_insufficient": bool(raw.get("insufficient_evidence")),
         "rejected_citations": rejected,
     }

@@ -14,6 +14,17 @@ streamlit run app.py
 python -m pytest -q       # tests de fumée
 ```
 
+## Avant la démo : préchauffer le cache
+
+Le modèle (Muse Glimmer, avec raisonnement) met de 35 s à 1 min 30 par réponse. Les réponses sont mises en cache, indexées sur la question et les preuves exactes.
+
+```bash
+python scripts/warmup.py                    # questions de démo (config/settings.py → DEMO_QUESTIONS)
+python scripts/warmup.py "Autre question ?" # ou des questions précises, ou -f fichier.txt
+```
+
+Le script vérifie l'API, puis classe chaque question : ✅ PRÊT · ⚠️ À REVOIR (le modèle juge les preuves insuffisantes, ou citation rejetée) · ⛔ REFUS (hors corpus) · DÉGRADÉ (LLM indisponible). **Il faut le relancer après tout changement de corpus.**
+
 ## Architecture
 
 | Module | Rôle |

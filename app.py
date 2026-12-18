@@ -16,12 +16,7 @@ from ui.graph_visualizer import RELATION_STYLE, build_graph_figure
 st.set_page_config(page_title="Legal Evidence Graph", page_icon="⚖️", layout="wide")
 ui.inject_css()
 
-EXAMPLES = [
-    "Quelles sont les obligations d'un employeur ?",
-    "Quelles sont les conditions de licenciement ?",
-    "Dans quels cas un préavis peut-il ne pas être exigé ?",
-    "Quels articles encadrent les congés ?",
-]
+EXAMPLES = settings.DEMO_QUESTIONS
 
 corpus, corpus_source = load_corpus()
 

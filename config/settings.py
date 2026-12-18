@@ -50,6 +50,20 @@ BM25_RELATIVE_CUTOFF = float(os.getenv("BM25_RELATIVE_CUTOFF", "0.25"))
 MIN_EVIDENCE = int(os.getenv("MIN_EVIDENCE", "1"))
 EXCERPT_CHARS = int(os.getenv("EXCERPT_CHARS", "600"))
 
+# Recherche hybride (optionnelle) — auto | api | local | none
+EMBEDDING_BACKEND = os.getenv("EMBEDDING_BACKEND", "auto").lower()
+EMBEDDING_API_KEY = os.getenv("EMBEDDING_API_KEY", "") or LLM_API_KEY
+EMBEDDING_BASE_URL = os.getenv("EMBEDDING_BASE_URL", "") or LLM_BASE_URL
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "")  # modèle d'embeddings de l'API
+LOCAL_EMBEDDING_MODEL = os.getenv(
+    "LOCAL_EMBEDDING_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+)
+SEMANTIC_MIN_SIM = float(os.getenv("SEMANTIC_MIN_SIM", "0.35"))
+# Seuil plus strict pour un article trouvé SANS aucun terme commun avec la question.
+SEMANTIC_ONLY_MIN_SIM = float(os.getenv("SEMANTIC_ONLY_MIN_SIM", "0.55"))
+RRF_K = int(os.getenv("RRF_K", "60"))
+CACHE_DIR = Path(os.getenv("CACHE_DIR", ROOT_DIR / "data" / "cache"))
+
 
 def llm_configured() -> bool:
     return bool(LLM_API_KEY and LLM_MODEL)

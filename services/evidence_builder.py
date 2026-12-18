@@ -39,6 +39,8 @@ def _evidence_item(article: dict, origin: str) -> dict:
     item["origin"] = origin  # "retrieved" | "related"
     item["bm25_score"] = article.get("bm25_score")
     item["matched_terms"] = article.get("matched_terms", [])
+    item["semantic_score"] = article.get("semantic_score")
+    item["retrieval_method"] = article.get("retrieval_method", "bm25") if origin == "retrieved" else None
     item["source_verified"] = str(article.get("status", "")).lower() == "verified"
     item["is_demo"] = str(article.get("status", "")).lower() == "demo" or article.get("document_type") == "demo"
     item["relations"] = []
@@ -97,6 +99,10 @@ def build_evidence(question: str, retrieved_articles: list[dict], related_articl
         )
     if any(not r["verified"] for r in graph_relations):
         warnings.append("Certaines relations entre articles sont non vérifiées (extraction automatique ou démonstration).")
+
+    if any(e.get("retrieval_method") == "semantic" for e in items):
+        warnings.append("Certains articles ont été retrouvés uniquement par similarité sémantique, sans terme "
+                        "commun avec la question : vérifiez leur pertinence.")
 
     return {
         "question": question,

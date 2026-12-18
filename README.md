@@ -19,6 +19,7 @@ python -m pytest -q       # tests de fumée
 | Module | Rôle |
 |---|---|
 | `retrieval/search.py` | Normalisation FR (accents, mots vides, racinisation légère), BM25, seuils anti-bruit, chargement de `data/processed/` |
+| `retrieval/hybrid.py`, `retrieval/embeddings.py` | Recherche hybride optionnelle : BM25 + embeddings (API ou local), fusion RRF, garde-fou contre les articles trouvés uniquement par similarité |
 | `services/graph_adapter.py` | **Interface avec `graph/` (coéquipier)** : importe `retrieve_related` / `get_references`, normalise, tolère l'indisponibilité de Neo4j |
 | `services/evidence_builder.py` | Fusion, dédoublonnage, texte original intact, statut vérifié ou non, suffisance des preuves |
 | `generation/answer_generator.py` | LLM compatible OpenAI, citations confrontées mot pour mot au texte source, fallback sans LLM, refus sans preuves |
@@ -52,7 +53,17 @@ Les variantes `type`, `source`/`target`, `from_id`/`to_id` et `{"article": {...}
 - Sans article retrouvé, aucune réponse n'est générée (le LLM n'est même pas appelé).
 - Le score BM25 et le nombre de preuves ne sont jamais présentés comme des indicateurs de validité juridique.
 
-## Limites connues / P2
+## Recherche hybride (optionnelle)
 
-- La racinisation est volontairement simple. Embeddings et recherche hybride ne sont pas encore implémentés.
+BM25 reste la base. Si des embeddings sont disponibles, les résultats sont fusionnés par RRF (Reciprocal Rank Fusion) :
+
+- **API** : renseigner `EMBEDDING_MODEL` (la clé et l'URL reprennent `LLM_*`), sans rien installer ;
+- **local** : `pip install -r requirements-embeddings.txt` (modèle multilingue MiniLM, ~1 Go, téléchargé au premier lancement) ;
+- sinon, BM25 seul, sans erreur.
+
+Un article trouvé uniquement par similarité, sans aucun terme commun avec la question, doit dépasser `SEMANTIC_ONLY_MIN_SIM`, et l'UI le signale. Les vecteurs du corpus sont mis en cache dans `data/cache/`.
+
+## Limites connues
+
+- La racinisation est volontairement simple.
 - La disposition du graphe est en cercles concentriques, ce qui suffit pour les petits dossiers de preuves.

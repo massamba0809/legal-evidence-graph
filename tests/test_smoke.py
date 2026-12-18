@@ -4,10 +4,12 @@ import os
 os.environ["DATA_MODE"] = "demo"
 os.environ["LLM_API_KEY"] = ""
 os.environ["GRAPH_MODULE"] = "module_inexistant_pour_test"
+os.environ["EMBEDDING_BACKEND"] = "none"
 
 from config import settings  # noqa: E402
 
 settings.DATA_MODE, settings.LLM_API_KEY, settings.GRAPH_MODULE = "demo", "", "module_inexistant_pour_test"
+settings.EMBEDDING_BACKEND = "none"
 
 from generation import answer_generator as gen  # noqa: E402
 from retrieval.search import load_articles, search_articles  # noqa: E402
@@ -78,3 +80,36 @@ def test_app_starts():
     at.text_area[0].input("Quels articles encadrent les congés ?")
     at.button[0].click().run()
     assert not at.exception
+
+
+def test_hybrid_semantic_guard(monkeypatch):
+    """La sémantique peut ajouter un article sans terme commun, mais jamais faire répondre hors corpus."""
+    import numpy as np
+
+    from retrieval import hybrid
+
+    class Fake:
+        name = "fake"
+
+        def encode(self, texts):
+            def vec(t):
+                t = t.lower()
+                if "salaire" in t or "rémunération" in t:
+                    return [1.0, 0.0, 0.0]
+                if "recette" in t:
+                    return [0.0, 0.0, 1.0]  # orthogonal à tout le corpus
+                return [0.0, 1.0, 0.0]
+            return np.array([vec(t) for t in texts], dtype=np.float32)
+
+    fake = Fake()
+    monkeypatch.setattr(hybrid, "get_embedder", lambda: (fake, "fake"))
+    monkeypatch.setattr(hybrid, "corpus_matrix", lambda e, arts: e.encode([a["content"] for a in arts]))
+
+    # « rémunération » n'apparaît dans aucun article : BM25 seul ne trouve rien, la sémantique trouve D1.
+    assert search_articles("Qui paie la rémunération ?", ARTICLES) == []
+    res, info = hybrid.hybrid_search("Qui paie la rémunération ?", ARTICLES, 5)
+    assert info["method"] == "hybrid"
+    assert [r["article_number"] for r in res] == ["D1"] and res[0]["retrieval_method"] == "semantic"
+
+    res, _ = hybrid.hybrid_search("Quelle est la recette du thiéboudienne ?", ARTICLES, 5)
+    assert res == []

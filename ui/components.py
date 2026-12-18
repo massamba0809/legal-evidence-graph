@@ -73,7 +73,7 @@ def inject_css() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
 
 
-def render_hero(corpus_source: str, n_articles: int, llm_on: bool) -> None:
+def render_hero(corpus_source: str, n_articles: int, llm_on: bool, search_label: str = "BM25") -> None:
     src_pill = {"processed": ("pill-ok", "Corpus réel"), "demo": ("pill-warn", "Corpus de démonstration"),
                 "empty": ("pill-err", "Corpus vide")}[corpus_source]
     st.markdown(
@@ -85,6 +85,7 @@ def render_hero(corpus_source: str, n_articles: int, llm_on: bool) -> None:
         exactes. <b style="color:#E6D9A8">No evidence, no answer.</b></div>
         <div style="margin-top:1rem">
           <span class="leg-pill {src_pill[0]}">{src_pill[1]} · {n_articles} articles</span>
+          <span class="leg-pill pill-navy">Recherche : {esc(search_label)}</span>
           <span class="leg-pill {'pill-ok' if llm_on else 'pill-warn'}">{'LLM configuré' if llm_on else 'LLM non configuré — mode extraits'}</span>
         </div></div>""",
         unsafe_allow_html=True,
@@ -140,7 +141,15 @@ def render_evidence(pack: dict) -> None:
         return
     for ev in pack["evidence"]:
         if ev["origin"] == "retrieved":
-            origin = (f'<span class="leg-pill pill-navy">Retrouvé · BM25 {ev["bm25_score"]}</span>')
+            parts = []
+            if ev.get("bm25_score") is not None:
+                parts.append(f"BM25 {ev['bm25_score']}")
+            if ev.get("semantic_score") is not None:
+                parts.append(f"sim. {ev['semantic_score']}")
+            label = {"bm25": "Retrouvé", "bm25+semantic": "Retrouvé · hybride",
+                     "semantic": "Retrouvé · sémantique seule"}.get(ev.get("retrieval_method"), "Retrouvé")
+            cls = "pill-warn" if ev.get("retrieval_method") == "semantic" else "pill-navy"
+            origin = f'<span class="leg-pill {cls}">{label} · {esc(" · ".join(parts))}</span>'
         else:
             linked = "vérifiée" if ev.get("link_verified") else "non vérifiée"
             origin = f'<span class="leg-pill pill-gold">Lié via {esc(ev.get("linked_via"))} (relation {linked})</span>'
@@ -168,7 +177,7 @@ def render_evidence(pack: dict) -> None:
         if ev["excerpt_truncated"]:
             with st.expander(f"Texte intégral — Article {ev['article_number']}"):
                 st.text(ev["content"])
-    st.caption("Le score BM25 mesure une proximité lexicale avec la question. Ce n'est ni une probabilité ni un "
+    st.caption("Les scores BM25 (lexical) et de similarité (sémantique) mesurent une proximité avec la question. Ce n'est ni une probabilité ni un "
                "indicateur de validité juridique ; le nombre de preuves ne l'est pas non plus.")
 
 

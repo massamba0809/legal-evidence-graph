@@ -7,6 +7,7 @@ from __future__ import annotations
 import streamlit as st
 
 from config import settings
+from retrieval.embeddings import get_embedder
 from retrieval.search import load_corpus, search_articles
 from services.pipeline import run_pipeline
 from ui import components as ui
@@ -31,7 +32,9 @@ def covered_examples(source: str, n: int) -> list[str]:
     return [q for q in EXAMPLES if search_articles(q, list(corpus), settings.TOP_K)]
 
 
-ui.render_hero(corpus_source, len(corpus), settings.llm_configured())
+embedder, _ = get_embedder()
+ui.render_hero(corpus_source, len(corpus), settings.llm_configured(),
+               f"hybride BM25 + {embedder.name.split('/')[-1]}" if embedder else "BM25")
 
 if "question" not in st.session_state:
     st.session_state.question = ""

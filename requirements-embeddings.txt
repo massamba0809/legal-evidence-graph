@@ -1,0 +1,4 @@
+# Optionnel : embeddings locaux pour la recherche hybride (~1 Go avec le modèle).
+# Inutile si un endpoint d'embeddings compatible OpenAI est configuré (EMBEDDING_MODEL).
+-r requirements.txt
+sentence-transformers>=2.7

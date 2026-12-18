@@ -5,7 +5,8 @@ import time
 
 from config import settings
 from generation.answer_generator import generate_answer
-from retrieval.search import load_corpus, search_articles
+from retrieval.hybrid import hybrid_search
+from retrieval.search import load_corpus
 from services.evidence_builder import build_evidence
 from services.graph_adapter import get_related_articles
 
@@ -23,10 +24,10 @@ def run_pipeline(question: str, top_k: int | None = None) -> dict:
          "ok" if corpus else "error")
 
     t = time.perf_counter()
-    retrieved = search_articles(question, corpus, top_k or settings.TOP_K)
-    step("Classement BM25",
-         f"{len(retrieved)} article(s) au-dessus du seuil : "
-         + (", ".join(f"Art. {a['article_number']} ({a['bm25_score']})" for a in retrieved) or "aucun"),
+    retrieved, sinfo = hybrid_search(question, corpus, top_k or settings.TOP_K)
+    step("Classement BM25" + (" + sémantique" if sinfo["method"] == "hybrid" else ""),
+         f"{sinfo['message']} {len(retrieved)} article(s) retenu(s) : "
+         + (", ".join(f"Art. {a['article_number']} ({a['retrieval_method']})" for a in retrieved) or "aucun"),
          t, "ok" if retrieved else "warning")
 
     t = time.perf_counter()
@@ -48,5 +49,5 @@ def run_pipeline(question: str, top_k: int | None = None) -> dict:
     step("Génération de la réponse", f"Mode : {mode_label}. {len(result['citations'])} citation(s) vérifiée(s).",
          t, "ok" if result["generation_mode"] == "llm" else "warning")
 
-    return {"question": question, "corpus_source": source, "graph_source": gstatus.source,
+    return {"question": question, "corpus_source": source, "graph_source": gstatus.source, "search_info": sinfo,
             "evidence_pack": pack, "result": result, "trace": trace}

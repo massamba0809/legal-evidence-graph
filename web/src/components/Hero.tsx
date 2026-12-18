@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Cpu, Database, LoaderCircle, Search, TriangleAlert } from 'lucide-react'
+import { ArrowRight, Cpu, Database, LoaderCircle, Search, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { useMemo, useState, type KeyboardEvent } from 'react'
 import type { Status } from '../lib/api'
 
@@ -64,6 +64,12 @@ export function StatusChips({ status }: { status: Status | null }) {
       <span className={`chip glass ${status.llm_configured ? 'ok' : 'warn'}`}>
         <Cpu aria-hidden />{status.llm_configured ? `IA : ${status.llm_model}` : 'IA non configurée — extraits seuls'}
       </span>
+      {status.guards && (
+        <span className={`chip glass ${status.guards.llama_guard && status.guards.prompt_guard ? 'ok' : 'warn'}`}>
+          <ShieldCheck aria-hidden />
+          {[status.guards.prompt_guard && 'Prompt Guard 2', status.guards.llama_guard && 'Llama Guard 4'].filter(Boolean).join(' + ') || 'Garde-fous non configurés'}
+        </span>
+      )}
     </div>
   )
 }

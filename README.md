@@ -79,7 +79,21 @@ L'adaptateur cherche `retrieve_related` / `get_references` dans `GRAPH_MODULE`, 
 
 Les variantes `type`, `source`/`target`, `from_id`/`to_id` et `{"article": {...}, "relation": {...}}` sont aussi acceptées. Toute exception (Neo4j arrêté, par exemple) est captée : l'application continue sans relations sur le corpus réel.
 
-## Garde-fous
+## Garde-fous IA : Prompt Guard 2 et Llama Guard 4
+
+`services/guardrails.py`, configuré dans `.env` (voir `.env.example`) :
+
+| Étape | Contrôle | Effet si positif |
+|---|---|---|
+| Entrée, avant toute recherche | **Prompt Guard 2 86M** : injection ou jailbreak (seuil `PROMPT_GUARD_THRESHOLD`) | requête bloquée, corpus non interrogé, LLM non appelé |
+| Entrée, en parallèle | **Llama Guard 4** : catégories S1-S14 sur la question | requête bloquée (sauf catégories tolérées) |
+| Sortie, après génération | **Llama Guard 4** sur le couple question / réponse | réponse retenue ; preuves toujours consultables |
+
+- **S6 « conseil spécialisé » est tolérée par défaut** (`GUARD_TOLERATED_CATEGORIES=S6`) : c'est l'objet même de l'outil, qui ne fournit que de l'information sourcée avec avertissement. Le verdict reste visible dans la trace et les limites.
+- **Déploiement attendu** : Llama Guard 4 derrière un endpoint chat compatible OpenAI (`vllm serve meta-llama/Llama-Guard-4-12B`) ; Prompt Guard 2 derrière `vllm serve meta-llama/Llama-Prompt-Guard-2-86M --task classify` (`PROMPT_GUARD_API=vllm`), ou TEI (`tei`), ou en local avec transformers (`local`).
+- **Garde-fou non configuré** : il est ignoré et la trace l'indique. **En panne** : `GUARD_FAIL_MODE=open` continue avec un avertissement visible ; `closed` bloque la requête.
+
+## Garde-fous du pipeline
 
 - Aucune clé API dans le code : tout passe par les variables d'environnement.
 - Une citation du LLM absente du texte source est rejetée et signalée. Une réponse IA sans aucune citation vérifiable bascule en mode extraits.

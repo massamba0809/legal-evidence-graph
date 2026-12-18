@@ -1,15 +1,18 @@
 import { motion } from 'framer-motion'
-import { BrainCircuit, CircleAlert, CircleCheck, FileSearch, Layers, LoaderCircle, Network, TriangleAlert, Database } from 'lucide-react'
+import { BrainCircuit, CircleAlert, CircleCheck, FileSearch, Layers, LoaderCircle, Network, ShieldCheck, TriangleAlert, Database } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { TraceStep } from '../lib/api'
 
 const STEPS = [
+  { title: "Garde-fous d'entrée", icon: ShieldCheck },
   { title: 'Recherche documentaire', icon: Database },
   { title: 'Classement BM25', icon: FileSearch },
   { title: 'Relations du graphe', icon: Network },
   { title: 'Dossier de preuves', icon: Layers },
   { title: 'Génération de la réponse', icon: BrainCircuit },
+  { title: 'Garde-fou de sortie', icon: ShieldCheck },
 ]
+const GEN = 5 // index de l'étape de génération
 
 function useElapsed(running: boolean) {
   const [s, setS] = useState(0)
@@ -38,7 +41,7 @@ export function Stepper({ trace, running }: Props) {
   }, [shown, trace.length])
 
   const activeIndex = running ? Math.min(shown, STEPS.length - 1) : -1
-  const generating = running && shown >= 4
+  const generating = running && shown >= GEN
   const elapsed = useElapsed(generating)
 
   return (
@@ -59,10 +62,10 @@ export function Stepper({ trace, running }: Props) {
             <div>
               <div className="step-title">{s.title}</div>
               <div className="step-meta">
-                {done ? `${done.ms < 1000 ? `${done.ms} ms` : `${(done.ms / 1000).toFixed(1)} s`}` : active ? (i === 4 ? `${elapsed} s…` : 'en cours…') : 'en attente'}
+                {done ? `${done.ms < 1000 ? `${done.ms} ms` : `${(done.ms / 1000).toFixed(1)} s`}` : active ? (i === GEN ? `${elapsed} s…` : 'en cours…') : running ? 'en attente' : 'non exécutée'}
               </div>
             </div>
-            {active && i === 4 && (
+            {active && i === GEN && (
               <motion.div
                 className="step-progress"
                 initial={{ width: '0%' }} animate={{ width: '92%' }}

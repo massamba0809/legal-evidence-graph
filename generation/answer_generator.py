@@ -120,6 +120,28 @@ def _base_limitations(pack: dict) -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
+def blocked_result(verdicts: list[dict], stage: str, pack: dict | None = None) -> dict:
+    """Réponse retenue par un garde-fou. stage = "input" (rien n'a été exécuté) ou "output" (réponse retenue)."""
+    culprits = [v for v in verdicts if v["status"] == "blocked"]
+    reasons = "; ".join(f"{v['detector']} — {v['detail']}" for v in culprits)
+    if stage == "input":
+        answer = ("**Requête bloquée par les garde-fous.** " + reasons + ". Aucune recherche n'a été effectuée "
+                  "et le modèle n'a pas été sollicité.")
+    else:
+        answer = ("**Réponse retenue par le garde-fou de sortie.** " + reasons + ". Aucune réponse générée "
+                  "n'est affichée ; les preuves documentaires restent consultables.")
+    return {
+        "answer": answer,
+        "explanation": "",
+        "citations": [],
+        "limitations": ([f"Garde-fou : {reasons}."] + (_base_limitations(pack) if pack else [])),
+        "generation_mode": "blocked",
+        "blocked_stage": stage,
+        "model": None,
+        "rejected_citations": [],
+    }
+
+
 def _no_evidence(pack: dict) -> dict:
     return {
         "answer": NO_EVIDENCE_MESSAGE,

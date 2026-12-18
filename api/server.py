@@ -46,6 +46,12 @@ def status() -> dict:
         "search_mode": f"Hybride BM25 + {embedder.name.split('/')[-1]}" if embedder else "BM25",
         "examples": covered[:5],
         "relation_types": list(RELATION_TYPES),
+        "guards": {
+            "llama_guard": settings.LLAMA_GUARD_MODEL if settings.llama_guard_configured() else None,
+            "prompt_guard": settings.PROMPT_GUARD_MODEL if settings.prompt_guard_configured() else None,
+            "fail_mode": settings.GUARD_FAIL_MODE,
+            "tolerated": settings.GUARD_TOLERATED_CATEGORIES,
+        },
     }
 
 

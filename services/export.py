@@ -12,6 +12,7 @@ MODE_LABEL = {
     "llm": "Réponse IA fondée sur les preuves",
     "fallback": "Mode dégradé — extraits sans interprétation (IA indisponible)",
     "no_evidence": "NO EVIDENCE, NO ANSWER — aucune réponse juridique produite",
+    "blocked": "Bloquée par les garde-fous",
 }
 CORPUS_LABEL = {"processed": "corpus réel", "demo": "CORPUS DE DÉMONSTRATION (fictif)", "empty": "corpus vide"}
 GRAPH_LABEL = {"neo4j": "Neo4j", "json_fallback": "secours JSON du module graph (Neo4j injoignable)",
@@ -127,6 +128,19 @@ def build_markdown(out: dict, now: datetime | None = None) -> str:
     else:
         add("Aucune relation retrouvée.")
     add("")
+
+    # Garde-fous ----------------------------------------------------------------
+    guards = out.get("guardrails") or {}
+    verdicts = list(guards.get("input") or []) + ([guards["output"]] if guards.get("output") else [])
+    if verdicts:
+        add("## Garde-fous")
+        add("")
+        add("| Contrôle | Étape | Résultat | Détail |")
+        add("|---|---|---|---|")
+        for v in verdicts:
+            add(f"| {_cell(v['detector'])} | {'entrée' if v['stage'] == 'input' else 'sortie'} | {_cell(v['status'])} "
+                f"| {_cell(v['detail'])} |")
+        add("")
 
     # 4. Limites ---------------------------------------------------------------
     add("## 4. Limites et points à vérifier")

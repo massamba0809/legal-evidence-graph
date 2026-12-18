@@ -62,6 +62,7 @@ MODE_PILL = {
     "llm": ("pill-ok", "Réponse IA fondée sur les preuves"),
     "fallback": ("pill-warn", "Mode dégradé — extraits sans interprétation"),
     "no_evidence": ("pill-err", "NO EVIDENCE, NO ANSWER"),
+    "blocked": ("pill-err", "Bloquée par les garde-fous"),
 }
 
 
@@ -106,7 +107,7 @@ def section(title: str) -> None:
 def render_answer(result: dict) -> None:
     pill_cls, pill_txt = MODE_PILL[result["generation_mode"]]
     model = f" · {esc(result['model'])}" if result.get("model") else ""
-    card_cls = "leg-refuse" if result["generation_mode"] == "no_evidence" else "leg-answer"
+    card_cls = "leg-refuse" if result["generation_mode"] in ("no_evidence", "blocked") else "leg-answer"
     st.markdown(f'<div class="leg-card {card_cls}"><span class="leg-pill {pill_cls}">{pill_txt}{model}</span></div>',
                 unsafe_allow_html=True)
     with st.container(border=True):

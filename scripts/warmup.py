@@ -42,6 +42,8 @@ def check_llm() -> str | None:
 def verdict(out: dict) -> tuple[str, str]:
     r, pack = out["result"], out["evidence_pack"]
     mode = r["generation_mode"]
+    if mode == "blocked":
+        return "BLOQUÉ", "garde-fou : " + r["answer"].replace("**", "")[:160]
     if mode == "no_evidence":
         return "REFUS", "aucune preuve dans le corpus : NE PAS montrer comme cas couvert"
     if mode == "fallback":
@@ -91,7 +93,7 @@ def main() -> int:
             label = "ERREUR" if exc else verdict(out)[0]
             print(f"  [{len(results)}/{len(questions)}] {label:<8} {time.time() - start:5.1f}s  {q}", flush=True)
 
-    icons = {"PRÊT": "✅", "À REVOIR": "⚠️ ", "DÉGRADÉ": "⚠️ ", "REFUS": "⛔", "ERREUR": "❌"}
+    icons = {"PRÊT": "✅", "À REVOIR": "⚠️ ", "DÉGRADÉ": "⚠️ ", "REFUS": "⛔", "BLOQUÉ": "🛡️", "ERREUR": "❌"}
     print("\n" + "=" * 78)
     ready = 0
     for q in questions:  # ordre d'origine

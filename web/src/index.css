@@ -152,8 +152,9 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 80px; }
 section + section { margin-top: 34px; }
 
 /* -------------------------------------------------------------- Stepper */
-.stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 28px; }
-@media (max-width: 760px) { .stepper { grid-template-columns: 1fr; } }
+.stepper { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 28px; padding: 0; list-style: none; }
+@media (max-width: 1100px) { .stepper { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 640px) { .stepper { grid-template-columns: 1fr 1fr; } }
 .step {
   position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
   padding: 12px 14px; display: flex; gap: 10px; align-items: center; overflow: hidden; min-height: 64px;
@@ -167,7 +168,7 @@ section + section { margin-top: 34px; }
 .step.warning .step-icon { background: var(--warn-bg); color: var(--warn); }
 .step.error .step-icon { background: var(--err-bg); color: var(--err); }
 .step.active .step-icon { background: var(--navy-900); color: var(--gold-400); }
-.step-title { font-size: 0.84rem; font-weight: 600; color: var(--navy-900); line-height: 1.2; }
+.step-title { font-size: 0.8rem; font-weight: 600; color: var(--navy-900); line-height: 1.2; }
 .step-meta { font-size: 0.74rem; color: var(--ink-400); }
 .step-progress { position: absolute; left: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--gold-500), var(--gold-400)); }
 

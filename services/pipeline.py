@@ -10,19 +10,37 @@ from __future__ import annotations
 import time
 
 from config import settings
-from generation.answer_generator import generate_answer
+from generation.answer_generator import blocked_result, generate_answer
 from retrieval.hybrid import hybrid_search
 from retrieval.search import load_corpus, unknown_terms
 from services.evidence_builder import build_evidence
 from services.graph_adapter import get_related_articles
+from services.guardrails import guard_input, guard_output, is_blocked, summarize
 
 
 def _step(trace: list, name: str, detail: str, t0: float, status: str = "ok") -> None:
     trace.append({"step": name, "detail": detail, "ms": round((time.perf_counter() - t0) * 1000), "status": status})
 
 
+def _guard_status(verdicts: list[dict]) -> str:
+    if is_blocked(verdicts):
+        return "error"
+    return "ok" if all(v["status"] == "pass" for v in verdicts) else "warning"
+
+
 def run_retrieval(question: str, top_k: int | None = None) -> dict:
     trace: list[dict] = []
+
+    t = time.perf_counter()
+    verdicts = guard_input(question)
+    _step(trace, "Garde-fous d'entrée", summarize(verdicts), t, _guard_status(verdicts))
+    if is_blocked(verdicts):
+        pack = build_evidence(question, [], [])
+        pack["unknown_terms"] = []
+        return {"question": question, "corpus_source": load_corpus()[1], "graph_source": "none",
+                "search_info": {"method": "none", "message": "Non exécutée (requête bloquée).", "embedder": None},
+                "evidence_pack": pack, "result": blocked_result(verdicts, "input"), "trace": trace,
+                "guardrails": {"input": verdicts, "output": None}}
 
     t = time.perf_counter()
     corpus, source = load_corpus()
@@ -44,6 +62,10 @@ def run_retrieval(question: str, top_k: int | None = None) -> dict:
     t = time.perf_counter()
     pack = build_evidence(question, retrieved, related)
     pack["unknown_terms"] = unknown_terms(question, corpus) if len(corpus) >= settings.OOV_GUARD_MIN_ARTICLES else []
+    for v in verdicts:
+        if v["status"] == "error":
+            pack["warnings"].insert(0, f"{v['detector']} {v['detail']} : la question a été traitée sans ce contrôle "
+                                       "(GUARD_FAIL_MODE=open).")
     if pack["unknown_terms"]:
         pack["warnings"].insert(0, "Termes absents de tout le corpus : « " + " », « ".join(pack["unknown_terms"])
                                 + " ». Reformulez avec le vocabulaire juridique si besoin (ex. « employeur »).")
@@ -54,19 +76,37 @@ def run_retrieval(question: str, top_k: int | None = None) -> dict:
           t, "ok" if pack["sufficient_evidence"] else "warning")
 
     return {"question": question, "corpus_source": source, "graph_source": gstatus.source, "search_info": sinfo,
-            "evidence_pack": pack, "result": None, "trace": trace}
+            "evidence_pack": pack, "result": None, "trace": trace,
+            "guardrails": {"input": verdicts, "output": None}}
 
 
 def run_generation(out: dict) -> dict:
-    """Complète `out` (issu de run_retrieval) avec la réponse et l'étape de trace correspondante."""
+    """Complète `out` (issu de run_retrieval) avec la réponse et les étapes de trace correspondantes."""
+    if out.get("result") is not None:  # requête déjà bloquée à l'entrée
+        return out
     t = time.perf_counter()
     result = generate_answer(out["question"], out["evidence_pack"])
     mode_label = {"llm": f"LLM ({result.get('model')}{', réponse en cache' if result.get('cached') else ''})",
                   "fallback": "mode dégradé (extraits)",
-                  "no_evidence": "refus — NO EVIDENCE, NO ANSWER"}[result["generation_mode"]]
+                  "no_evidence": "refus — NO EVIDENCE, NO ANSWER",
+                  "blocked": "bloquée"}[result["generation_mode"]]
     _step(out["trace"], "Génération de la réponse",
           f"Mode : {mode_label}. {len(result['citations'])} citation(s) vérifiée(s).",
           t, "ok" if result["generation_mode"] == "llm" else "warning")
+
+    # Garde-fou de sortie : seul un texte produit par le modèle est jugé.
+    t = time.perf_counter()
+    if result["generation_mode"] == "llm":
+        verdict = guard_output(out["question"], f"{result['answer']}\n\n{result.get('explanation', '')}".strip())
+        out.setdefault("guardrails", {})["output"] = verdict
+        _step(out["trace"], "Garde-fou de sortie", f"{verdict['detector']} : {verdict['detail']}", t,
+              _guard_status([verdict]))
+        if verdict["status"] == "blocked":
+            result = blocked_result([verdict], "output", out["evidence_pack"])
+        elif verdict["status"] == "tolerated":
+            result["limitations"].insert(0, f"Llama Guard 4 : {verdict['detail']}.")
+    else:
+        _step(out["trace"], "Garde-fou de sortie", "Non applicable : aucun texte généré par le modèle.", t, "ok")
     out["result"] = result
     return out
 

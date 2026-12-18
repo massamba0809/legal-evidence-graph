@@ -1,6 +1,6 @@
 // Contrat de l'API FastAPI (api/server.py). Les champs reflètent services/pipeline.py.
 
-export type GenerationMode = 'llm' | 'fallback' | 'no_evidence'
+export type GenerationMode = 'llm' | 'fallback' | 'no_evidence' | 'blocked'
 
 export interface RelationRef {
   source_article_id: string
@@ -77,6 +77,7 @@ export interface AnswerResult {
   model: string | null
   cached?: boolean
   model_says_insufficient?: boolean
+  blocked_stage?: 'input' | 'output'
   rejected_citations: { evidence_id?: string; article_number?: string; quote?: string; reason: string }[]
 }
 
@@ -87,6 +88,17 @@ export interface TraceStep {
   status: 'ok' | 'warning' | 'error'
 }
 
+export interface GuardVerdict {
+  detector: string
+  stage: 'input' | 'output'
+  status: 'pass' | 'blocked' | 'tolerated' | 'error' | 'disabled'
+  label: string
+  score: number | null
+  categories: { code: string; name: string; tolerated: boolean }[]
+  detail: string
+  ms: number
+}
+
 export interface Run {
   question: string
   corpus_source: 'processed' | 'demo' | 'empty'
@@ -95,6 +107,7 @@ export interface Run {
   evidence_pack: EvidencePack
   result: AnswerResult | null
   trace: TraceStep[]
+  guardrails?: { input: GuardVerdict[]; output: GuardVerdict | null }
 }
 
 export interface Status {
@@ -105,6 +118,7 @@ export interface Status {
   search_mode: string
   examples: string[]
   relation_types: string[]
+  guards?: { llama_guard: string | null; prompt_guard: string | null; fail_mode: string; tolerated: string[] }
 }
 
 async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {

@@ -45,6 +45,10 @@ export default function App() {
     try {
       const retrieved = await api.retrieve(q, ctrl.signal)
       setRun(retrieved)
+      if (retrieved.result) { // bloquée par les garde-fous d'entrée : rien d'autre à exécuter
+        setPhase('done')
+        return
+      }
       setPhase('generating')
       const full = await api.answer(q, ctrl.signal)
       setRun(full)

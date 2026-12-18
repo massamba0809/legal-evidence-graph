@@ -74,6 +74,35 @@ def llm_configured() -> bool:
     return bool(LLM_API_KEY and LLM_MODEL)
 
 
+# --------------------------------------------------------------------------- #
+# Garde-fous (services/guardrails.py)
+# --------------------------------------------------------------------------- #
+# Llama Guard 4 : URL d'un endpoint chat compatible OpenAI (ex. https://<pod>/v1). Vide = désactivé.
+LLAMA_GUARD_URL = os.getenv("LLAMA_GUARD_URL", "")
+LLAMA_GUARD_MODEL = os.getenv("LLAMA_GUARD_MODEL", "meta-llama/Llama-Guard-4-12B")
+# Prompt Guard 2 : URL du classifieur. Vide = désactivé (sauf PROMPT_GUARD_API=local).
+PROMPT_GUARD_URL = os.getenv("PROMPT_GUARD_URL", "")
+PROMPT_GUARD_MODEL = os.getenv("PROMPT_GUARD_MODEL", "meta-llama/Llama-Prompt-Guard-2-86M")
+PROMPT_GUARD_API = os.getenv("PROMPT_GUARD_API", "vllm").lower()  # vllm | tei | local
+PROMPT_GUARD_THRESHOLD = float(os.getenv("PROMPT_GUARD_THRESHOLD", "0.5"))
+GUARD_API_KEY = os.getenv("GUARD_API_KEY", "") or LLM_API_KEY
+GUARD_TIMEOUT = float(os.getenv("GUARD_TIMEOUT", "20"))
+# open : garde-fou en panne -> on continue avec un avertissement ; closed : la requête est bloquée.
+GUARD_FAIL_MODE = os.getenv("GUARD_FAIL_MODE", "open").lower()
+# Catégories Llama Guard tolérées. S6 = « conseil spécialisé » (juridique) : c'est l'objet même de l'outil,
+# qui ne donne que de l'information sourcée avec avertissement. Les autres catégories bloquent.
+GUARD_TOLERATED_CATEGORIES = [c.strip().upper() for c in os.getenv("GUARD_TOLERATED_CATEGORIES", "S6").split(",")
+                              if c.strip()]
+
+
+def llama_guard_configured() -> bool:
+    return bool(LLAMA_GUARD_URL)
+
+
+def prompt_guard_configured() -> bool:
+    return bool(PROMPT_GUARD_URL) or PROMPT_GUARD_API == "local"
+
+
 # Questions de démonstration (affichées dans l'UI si le corpus les couvre, préchauffées par scripts/warmup.py)
 DEMO_QUESTIONS = [
     # Vérifiées sur le corpus réel avec scripts/warmup.py (citations vérifiées, relations dans le graphe)

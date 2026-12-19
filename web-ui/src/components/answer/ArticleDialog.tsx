@@ -42,13 +42,15 @@ export function ArticleDialog() {
           </DialogTitle>
         </DialogHeader>
         {repealed && documentId && (
-          <GuardrailAlert level="critical" title={fr.alerts.repealedTitle}>
-            {fr.alerts.repealedCard(repealedByPhrase(documentId, ev ? [ev] : [], documents))}
+          <GuardrailAlert level="critical" title={expert ? fr.alerts.repealedTitle : fr.alerts.repealedTitleSimple}>
+            {expert
+              ? fr.alerts.repealedCard(repealedByPhrase(documentId, ev ? [ev] : [], documents))
+              : fr.alerts.repealedCardSimple(repealedByPhrase(documentId, ev ? [ev] : [], documents, { withArticle: false }))}
           </GuardrailAlert>
         )}
         <div className="flex flex-wrap gap-1.5">
           <StatusBadge kind={articleStatusKind(art?.status ?? ev?.status)} />
-          {(art?.source_quality ?? ev?.source_quality) === 'ocr' && <StatusBadge kind="ocr" />}
+          {(art?.source_quality ?? ev?.source_quality) === 'ocr' && <StatusBadge kind="ocr" label={expert ? undefined : fr.status.ocrSimple} />}
           {ev && <StatusBadge kind={ev.origin} />}
         </div>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">

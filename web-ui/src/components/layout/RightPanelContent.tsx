@@ -76,7 +76,7 @@ export function RightPanelContent({ withAvatar = true }: { withAvatar?: boolean 
           )}
         </Tabs.Content>
         <Tabs.Content value="evidence" className="scrollbar-thin min-h-0 flex-1 overflow-y-auto p-3 focus-visible:outline-none">
-          {pack ? <EvidenceList pack={pack} /> : <EmptyPanel />}
+          {pack ? <EvidenceList pack={pack} expert={isExpert(profile)} /> : <EmptyPanel />}
         </Tabs.Content>
       </Tabs.Root>
     </div>
@@ -87,7 +87,7 @@ function EmptyPanel() {
   return <p className="px-2 py-8 text-center text-sm text-muted">{fr.home.examplesHint}</p>
 }
 
-function EvidenceList({ pack }: { pack: EvidencePack }) {
+function EvidenceList({ pack, expert }: { pack: EvidencePack; expert: boolean }) {
   const openArticle = useViewers((s) => s.openArticle)
   if (!pack.evidence.length) return <p className="px-2 py-8 text-center text-sm text-muted">{fr.refusal.body}</p>
   return (
@@ -107,7 +107,7 @@ function EvidenceList({ pack }: { pack: EvidencePack }) {
             <span className="mt-1.5 flex flex-wrap gap-1">
               <StatusBadge kind={e.origin} />
               <StatusBadge kind={articleStatusKind(e.status)} />
-              {e.source_quality === 'ocr' && <StatusBadge kind="ocr" />}
+              {e.source_quality === 'ocr' && <StatusBadge kind="ocr" label={expert ? undefined : fr.status.ocrSimple} />}
             </span>
           </button>
         </li>

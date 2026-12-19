@@ -55,7 +55,7 @@ export function CitationCard({
           </div>
           <div className="flex flex-wrap gap-1.5">
             <StatusBadge kind={articleStatusKind(citation.status)} />
-            {evidence?.source_quality === 'ocr' && <StatusBadge kind="ocr" />}
+            {evidence?.source_quality === 'ocr' && <StatusBadge kind="ocr" label={expert ? undefined : fr.status.ocrSimple} />}
             {expert && evidence && <StatusBadge kind={evidence.origin} />}
           </div>
         </header>

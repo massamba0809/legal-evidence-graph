@@ -2,6 +2,7 @@ import * as Collapsible from '@radix-ui/react-collapsible'
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { fr } from '@/i18n/fr'
+import { redactTechnicalNames } from '@/lib/presentation'
 import { cn, stripEmoji } from '@/lib/utils'
 import type { TraceStep } from '@/types/api'
 
@@ -9,7 +10,7 @@ const DOT = { ok: 'bg-primary', warning: 'bg-warn', error: 'bg-crit' } as const
 const STATE = { ok: fr.progress.done, warning: fr.progress.warning, error: fr.progress.error } as const
 
 /** « Comment cette réponse a été construite » : frise des étapes de la trace (ouverte en mode expert). */
-export function TraceTimeline({ trace, expert }: { trace: TraceStep[]; expert: boolean }) {
+export function TraceTimeline({ trace, expert, redact = [] }: { trace: TraceStep[]; expert: boolean; redact?: (string | null | undefined)[] }) {
   const [open, setOpen] = useState(expert)
   return (
     <Collapsible.Root open={open} onOpenChange={setOpen}>
@@ -24,12 +25,12 @@ export function TraceTimeline({ trace, expert }: { trace: TraceStep[]; expert: b
             <li key={`${step.step}-${i}`} className="relative">
               <span aria-hidden className={cn('absolute -left-[1.68rem] top-1.5 size-3 rounded-full ring-4 ring-surface', DOT[step.status])} />
               <p className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="font-semibold text-ink">{step.step}</span>
+                <span className="font-semibold text-ink">{redactTechnicalNames(step.step, redact)}</span>
                 <span className="text-sm tabular-nums text-muted">
                   {STATE[step.status]} · {fr.progress.ms(step.ms)}
                 </span>
               </p>
-              {expert && <p className="mt-0.5 text-sm text-ink-2">{stripEmoji(step.detail)}</p>}
+              {expert && <p className="mt-0.5 text-sm text-ink-2">{redactTechnicalNames(stripEmoji(step.detail), redact)}</p>}
             </li>
           ))}
         </ol>

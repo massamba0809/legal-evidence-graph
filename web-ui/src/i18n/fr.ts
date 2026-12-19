@@ -136,7 +136,9 @@ export const fr = {
     explanation: 'Explication',
     extractsIntro:
       'La synthèse automatique est indisponible : voici les extraits exacts des articles les plus pertinents, sans interprétation.',
-    model: (m: string) => `Synthèse rédigée par le modèle ${m}, à partir des seuls extraits ci-dessous.`,
+    model: 'Synthèse rédigée automatiquement, à partir des seuls extraits ci-dessous.',
+    relatedIntroSimple:
+      'Les textes retrouvés renvoient aussi à d’autres articles. Ces liens ont été repérés automatiquement : lisez les articles pour confirmer. Cliquez sur un article pour ouvrir sa fiche.',
     cached: 'réponse déjà préparée',
     viewInText: 'Voir dans le texte',
     page: (p: number | null | undefined) => (p ? `page ${p}` : 'page inconnue'),
@@ -228,6 +230,25 @@ export const fr = {
       'Information juridique générale : ne remplace pas l’avis d’un avocat ou de l’inspection du travail.',
     bm25Info: 'Le score de recherche mesure la proximité des mots avec la question, pas la validité juridique d’un texte.',
     collapsedBadge: (n: number) => plural(n, 'point d’attention', 'points d’attention'),
+    // Profil Particulier : formulations simples, sans vocabulaire technique
+    repealedTitleSimple: 'TEXTE PEUT-ÊTRE REMPLACÉ',
+    repealedBodySimple: (doc: string, by: string) => `${doc} a peut-être été remplacé par ${by}. Ne l’appliquez pas sans vérification.`,
+    repealedDetailsSimple: (arts: string) => `Articles concernés : ${arts}`,
+    repealedCardSimple: (by: string) => `Ce texte a peut-être été remplacé par ${by} : ne l’appliquez pas sans vérification.`,
+    noDraftTitle: 'Pas de réponse rédigée',
+    noDraftBody: 'La réponse rédigée n’est pas disponible : voici les extraits exacts des textes.',
+    toVerifyTitleSimple: 'Vérifier que les textes sont à jour',
+    toVerifyBodySimple: 'Vérifiez au Journal officiel que ces articles sont toujours en vigueur avant de vous en servir.',
+    scannedTitle: 'Textes lus sur une copie scannée',
+    scannedBody: (docs: string) =>
+      `${docs} : le texte affiché a été lu sur une copie scannée. En cas de doute, comparez avec la page d’origine (bouton « Voir dans le texte »).`,
+    insufficientTitleSimple: 'Réponse peut-être incomplète',
+    insufficientBodySimple: 'Les textes trouvés ne permettent peut-être pas de répondre à toute la question.',
+    adviceSimple: 'Information générale, à faire confirmer par l’inspection du travail ou un avocat.',
+    toCheckTitle: 'À vérifier',
+    toCheckSummary: (n: number) => plural(n, 'point à vérifier', 'points à vérifier'),
+    toCheckOpen: 'Afficher les points à vérifier',
+    noteTitle: 'À noter',
     expand: 'Afficher le détail',
     collapse: 'Replier',
   },
@@ -244,7 +265,27 @@ export const fr = {
     related: 'Ajouté par le graphe',
     linkVerified: 'Lien vérifié',
     linkToVerify: 'Lien à vérifier',
+    ocrSimple: 'Copie scannée',
   } as Record<string, string>,
+
+  /** Dispositions liées, profil Particulier : [verbe, préposition] (« renvoie aussi » + « à »). */
+  related: {
+    verbs: {
+      REFERENCES: ['renvoie aussi', 'à'],
+      EXCEPTS: ['fait aussi exception', 'à'],
+      COMPLEMENTS: ['complète aussi', ''],
+      AMENDS: ['modifie aussi', ''],
+      REPEALS: ['abroge aussi', ''],
+    } as Record<string, [string, string]>,
+    other: ['est aussi lié', 'à'] as [string, string],
+    openCard: (n: string, doc: string) => `Fiche de l’article ${n} (${doc})`,
+  },
+
+  /** Désignations génériques : aucun nom de modèle ni de détecteur n'est affiché. */
+  presentation: {
+    detector: 'le contrôle de sécurité',
+    model: 'le modèle',
+  },
 
   relation: {
     verbs: {

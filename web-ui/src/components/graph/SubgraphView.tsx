@@ -55,6 +55,8 @@ const nodeTypes = { article: ArticleNodeView }
 
 /** Disposition en colonnes : articles cités à gauche, retrouvés au centre, articles qui les citent à droite. */
 function layout(pack: EvidencePack, expert: boolean): { nodes: ArticleNode[]; edges: Edge[] } {
+  // Profil Particulier : traits pleins et sans statut technique (la légende des statuts est réservée à l'Agent)
+  const dashed = (verified: boolean) => expert && !verified
   const retrieved = pack.evidence.filter((e) => e.origin === 'retrieved')
   const retrievedIds = new Set(retrieved.map((e) => e.article_id))
   const left: Evidence[] = []
@@ -81,12 +83,12 @@ function layout(pack: EvidencePack, expert: boolean): { nodes: ArticleNode[]; ed
       source: r.source_article_id,
       target: r.target_article_id,
       label: relationVerb(r.relation_type),
-      ariaLabel: `${artLabel(r.source_number)} ${relationVerb(r.relation_type)} ${artLabel(r.target_number)}, ${r.verified ? fr.status.linkVerified : fr.status.linkToVerify}`,
+      ariaLabel: `${artLabel(r.source_number)} ${relationVerb(r.relation_type)} ${artLabel(r.target_number)}${expert ? `, ${r.verified ? fr.status.linkVerified : fr.status.linkToVerify}` : ''}`,
       markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: r.relation_type === 'EXCEPTS' ? 'var(--warn)' : 'var(--muted)' },
       style: {
         stroke: r.relation_type === 'EXCEPTS' ? 'var(--warn)' : 'var(--muted)',
-        strokeWidth: r.verified ? 2.4 : 1.6,
-        strokeDasharray: r.verified ? undefined : '6 5',
+        strokeWidth: dashed(r.verified) ? 1.6 : 2.2,
+        strokeDasharray: dashed(r.verified) ? '6 5' : undefined,
       },
       labelStyle: { fontSize: 11, fontWeight: 600, fill: 'var(--ink-2)' },
       labelBgStyle: { fill: 'var(--surface)' },
@@ -103,7 +105,7 @@ export default function SubgraphView({ pack, graphSource, expert }: { pack: Evid
   return (
     <figure className="flex h-full min-h-[24rem] flex-col gap-2">
       <figcaption className="text-xs text-muted">
-        {fr.graph.source[graphSource] ?? ''} · {fr.graph.hint}
+        {expert ? `${fr.graph.source[graphSource] ?? ''} · ${fr.graph.hint}` : fr.graph.hint}
       </figcaption>
       <div className="relative min-h-[20rem] flex-1 overflow-hidden rounded-xl border border-border bg-surface-2" role="group" aria-label={fr.graph.ariaLabel(nodes.length, edges.length)}>
         <ReactFlow
@@ -133,14 +135,18 @@ export default function SubgraphView({ pack, graphSource, expert }: { pack: Evid
             </li>
           )
         })}
-        <li className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="inline-block h-0.5 w-6 bg-muted" />
-          {fr.graph.legendVerified}
-        </li>
-        <li className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="inline-block w-6 border-t-2 border-dashed border-muted" />
-          {fr.graph.legendToVerify}
-        </li>
+        {expert && (
+          <>
+            <li className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="inline-block h-0.5 w-6 bg-muted" />
+              {fr.graph.legendVerified}
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="inline-block w-6 border-t-2 border-dashed border-muted" />
+              {fr.graph.legendToVerify}
+            </li>
+          </>
+        )}
         <li className="inline-flex items-center gap-1.5">
           <span aria-hidden className="inline-block h-3 w-4 rounded border-2 border-ink-2" />
           {fr.graph.legendRetrieved}

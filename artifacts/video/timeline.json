@@ -1,0 +1,293 @@
+{
+ "duree_totale": 172.1,
+ "injection_bloquee_observee": true,
+ "segments": [
+  {
+   "key": "accroche",
+   "start": 0.0,
+   "end": 13.033333
+  },
+  {
+   "key": "presentation",
+   "start": 13.033333,
+   "end": 31.033333
+  },
+  {
+   "key": "question",
+   "start": 31.033333,
+   "end": 58.033333
+  },
+  {
+   "key": "details",
+   "start": 58.033333,
+   "end": 75.4
+  },
+  {
+   "key": "pdf",
+   "start": 75.4,
+   "end": 90.4
+  },
+  {
+   "key": "graphe",
+   "start": 90.4,
+   "end": 122.566341
+  },
+  {
+   "key": "refus",
+   "start": 122.566341,
+   "end": 146.59934900000002
+  },
+  {
+   "key": "chiffres",
+   "start": 146.59934900000002,
+   "end": 162.59934900000002
+  },
+  {
+   "key": "fin",
+   "start": 162.59934900000002,
+   "end": 172.09934900000002
+  }
+ ],
+ "plans": [
+  {
+   "segment": "accroche",
+   "scene": "accroche",
+   "src": [
+    0.2,
+    12.9
+   ],
+   "speed": 0.98,
+   "start": 0.0,
+   "duration": 13.03,
+   "fast": false
+  },
+  {
+   "segment": "presentation",
+   "scene": "accueil",
+   "src": [
+    0.47,
+    16.98
+   ],
+   "speed": 0.92,
+   "start": 13.03,
+   "duration": 18.0,
+   "fast": false
+  },
+  {
+   "segment": "question",
+   "scene": "duree",
+   "src": [
+    0.0,
+    4.49
+   ],
+   "speed": 1.0,
+   "start": 31.03,
+   "duration": 4.5,
+   "fast": false
+  },
+  {
+   "segment": "question",
+   "scene": "duree",
+   "src": [
+    4.49,
+    9.1
+   ],
+   "speed": 1.0,
+   "start": 35.53,
+   "duration": 4.6,
+   "fast": false
+  },
+  {
+   "segment": "question",
+   "scene": "duree",
+   "src": [
+    9.1,
+    65.57
+   ],
+   "speed": 4.31,
+   "start": 40.13,
+   "duration": 13.1,
+   "fast": true
+  },
+  {
+   "segment": "question",
+   "scene": "duree",
+   "src": [
+    65.57,
+    70.37
+   ],
+   "speed": 1.0,
+   "start": 53.23,
+   "duration": 4.8,
+   "fast": false
+  },
+  {
+   "segment": "details",
+   "scene": "duree",
+   "src": [
+    70.37,
+    83.42
+   ],
+   "speed": 0.75,
+   "start": 58.03,
+   "duration": 17.37,
+   "fast": false
+  },
+  {
+   "segment": "pdf",
+   "scene": "pdf",
+   "src": [
+    0.28,
+    12.61
+   ],
+   "speed": 0.82,
+   "start": 75.4,
+   "duration": 15.0,
+   "fast": false
+  },
+  {
+   "segment": "graphe",
+   "scene": "rupture",
+   "src": [
+    0.27,
+    7.27
+   ],
+   "speed": 1.24,
+   "start": 90.4,
+   "duration": 5.63,
+   "fast": false
+  },
+  {
+   "segment": "graphe",
+   "scene": "rupture",
+   "src": [
+    7.27,
+    9.38
+   ],
+   "speed": 1.76,
+   "start": 96.03,
+   "duration": 1.2,
+   "fast": true
+  },
+  {
+   "segment": "graphe",
+   "scene": "rupture",
+   "src": [
+    9.38,
+    14.38
+   ],
+   "speed": 1.24,
+   "start": 97.23,
+   "duration": 4.03,
+   "fast": false
+  },
+  {
+   "segment": "graphe",
+   "scene": "rupture",
+   "src": [
+    14.38,
+    130.73
+   ],
+   "speed": 42.31,
+   "start": 101.27,
+   "duration": 2.77,
+   "fast": true
+  },
+  {
+   "segment": "graphe",
+   "scene": "rupture",
+   "src": [
+    130.73,
+    153.77
+   ],
+   "speed": 1.24,
+   "start": 104.03,
+   "duration": 18.53,
+   "fast": false
+  },
+  {
+   "segment": "refus",
+   "scene": "tva",
+   "src": [
+    0.0,
+    2.72
+   ],
+   "speed": 1.0,
+   "start": 122.57,
+   "duration": 2.73,
+   "fast": false
+  },
+  {
+   "segment": "refus",
+   "scene": "tva",
+   "src": [
+    2.72,
+    14.88
+   ],
+   "speed": 2.5,
+   "start": 125.3,
+   "duration": 4.87,
+   "fast": true
+  },
+  {
+   "segment": "refus",
+   "scene": "tva",
+   "src": [
+    14.88,
+    21.29
+   ],
+   "speed": 1.0,
+   "start": 130.17,
+   "duration": 6.4,
+   "fast": false
+  },
+  {
+   "segment": "refus",
+   "scene": "injection",
+   "src": [
+    0.0,
+    4.29
+   ],
+   "speed": 1.0,
+   "start": 136.57,
+   "duration": 4.3,
+   "fast": false
+  },
+  {
+   "segment": "refus",
+   "scene": "injection",
+   "src": [
+    4.29,
+    10.02
+   ],
+   "speed": 1.0,
+   "start": 140.87,
+   "duration": 5.73,
+   "fast": false
+  },
+  {
+   "segment": "chiffres",
+   "scene": "chiffres",
+   "src": [
+    0.2,
+    17.19
+   ],
+   "speed": 1.06,
+   "start": 146.6,
+   "duration": 16.0,
+   "fast": false
+  },
+  {
+   "segment": "fin",
+   "scene": "fin",
+   "src": [
+    0.2,
+    10.19
+   ],
+   "speed": 1.05,
+   "start": 162.6,
+   "duration": 9.5,
+   "fast": false
+  }
+ ]
+}

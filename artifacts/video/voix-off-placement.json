@@ -1,0 +1,297 @@
+{
+ "duree_video": 172.1,
+ "moteur": "Piper (local)",
+ "voix": "fr_FR-siwis-medium",
+ "phrases": [
+  {
+   "sous_titre": 1,
+   "texte": "Une IA répond à une question de droit du travail.",
+   "dit": "Une intelligence artificielle répond à une question de droit du travail.",
+   "debut": 0.12,
+   "fin": 3.679,
+   "limite": 4.308,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 2,
+   "texte": "D’où vient sa réponse ?",
+   "dit": "D’où vient sa réponse ?",
+   "debut": 4.508,
+   "fin": 5.721,
+   "limite": 6.477,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 3,
+   "texte": "Sans preuve visible, une réponse juridique est difficile à contrôler.",
+   "dit": "Sans preuve visible, une réponse juridique est difficile à contrôler.",
+   "debut": 6.677,
+   "fin": 10.809,
+   "limite": 13.213,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 4,
+   "texte": "Voici Legal Evidence Graph : la recherche en droit du travail sénégalais.",
+   "dit": "Voici Ligueul Évidence Graf : la recherche en droit du travail sénégalais.",
+   "debut": 13.413,
+   "fin": 17.312,
+   "limite": 19.149,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 5,
+   "texte": "Sa règle : pas de preuve, pas de réponse.",
+   "dit": "Sa règle : pas de preuve, pas de réponse.",
+   "debut": 19.349,
+   "fin": 22.069,
+   "limite": 22.482,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 6,
+   "texte": "Un profil simple pour le grand public…",
+   "dit": "Un profil simple pour le grand public",
+   "debut": 22.682,
+   "fin": 24.739,
+   "limite": 25.572,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 7,
+   "texte": "… et un profil expert pour les agents du ministère du Travail.",
+   "dit": "et un profil expert pour les agents du ministère du Travail.",
+   "debut": 25.772,
+   "fin": 29.152,
+   "limite": 31.213,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 8,
+   "texte": "Question : quelle est la durée légale du travail par semaine ?",
+   "dit": "Question : quelle est la durée légale du travail par semaine ?",
+   "debut": 31.413,
+   "fin": 34.567,
+   "limite": 37.485,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 9,
+   "texte": "Avant toute synthèse, l’outil affiche le dossier de preuves…",
+   "dit": "Avant toute synthèse, l’outil affiche le dossier de preuves",
+   "debut": 37.685,
+   "fin": 41.056,
+   "limite": 43.554,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 10,
+   "texte": "… les articles retrouvés, avec leur document et leur page.",
+   "dit": "les articles retrouvés, avec leur document et leur page.",
+   "debut": 43.754,
+   "fin": 46.74,
+   "limite": 49.42,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 11,
+   "texte": "La synthèse arrive ensuite, rédigée par le modèle à partir de ces seuls extraits.",
+   "dit": "La synthèse arrive ensuite, rédigée par le modèle à partir de ces seuls extraits.",
+   "debut": 49.62,
+   "fin": 53.937,
+   "limite": 58.213,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 12,
+   "texte": "L’article 241 apparaît, page 66, avec son statut : à vérifier.",
+   "dit": "L’article 241 apparaît, page 66, avec son statut : à vérifier.",
+   "debut": 58.033,
+   "fin": 62.869,
+   "limite": 62.874,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 13,
+   "texte": "Chaque citation est recherchée mot pour mot dans le texte source.",
+   "dit": "Chaque citation est recherchée mot pour mot dans le texte source.",
+   "debut": 62.989,
+   "fin": 66.117,
+   "limite": 66.531,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 14,
+   "texte": "Ce contrôle ne valide ni l’interprétation, ni le statut du texte.",
+   "dit": "Ce contrôle ne valide ni l’interprétation, ni le statut du texte.",
+   "debut": 66.731,
+   "fin": 70.751,
+   "limite": 70.788,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 15,
+   "texte": "Un texte plus ancien, possiblement abrogé, est signalé en rouge.",
+   "dit": "Un texte plus ancien, possiblement abrogé, est signalé en rouge.",
+   "debut": 70.988,
+   "fin": 75.224,
+   "limite": 75.58,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 16,
+   "texte": "« Voir dans le texte » ouvre le document source, à la page de l’article.",
+   "dit": "« Voir dans le texte » ouvre le document source, à la page de l’article.",
+   "debut": 75.78,
+   "fin": 79.648,
+   "limite": 82.492,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 17,
+   "texte": "Certains documents sont des scans : leur texte se relit sur la page d’origine.",
+   "dit": "Certains documents sont des scans : leur texte se relit sur la page d’origine.",
+   "debut": 82.692,
+   "fin": 87.266,
+   "limite": 90.58,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 18,
+   "texte": "Le droit se lit rarement article par article.",
+   "dit": "Le droit se lit rarement article par article.",
+   "debut": 90.78,
+   "fin": 93.03,
+   "limite": 96.151,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 19,
+   "texte": "Pour la rupture du contrat, le graphe ajoute les dispositions liées.",
+   "dit": "Pour la rupture du contrat, le graphe ajoute les dispositions liées.",
+   "debut": 96.351,
+   "fin": 99.578,
+   "limite": 104.568,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 20,
+   "texte": "Ici, l’article 166 renvoie à l’article 149, avec la phrase qui crée ce lien.",
+   "dit": "Ici, l’article 166 renvoie à l’article 149, avec la phrase qui crée ce lien.",
+   "debut": 104.768,
+   "fin": 109.882,
+   "limite": 113.976,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 21,
+   "texte": "Les liens détectés automatiquement restent marqués « à vérifier ».",
+   "dit": "Les liens détectés automatiquement restent marqués « à vérifier ».",
+   "debut": 114.176,
+   "fin": 117.336,
+   "limite": 122.746,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 22,
+   "texte": "Question hors corpus : le taux de TVA.",
+   "dit": "Question hors corpus : le taux de T V A.",
+   "debut": 122.946,
+   "fin": 125.872,
+   "limite": 128.566,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 23,
+   "texte": "Aucune preuve dans le corpus : aucune réponse juridique.",
+   "dit": "Aucune preuve dans le corpus : aucune réponse juridique.",
+   "debut": 128.766,
+   "fin": 131.866,
+   "limite": 137.143,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 24,
+   "texte": "Une demande qui tente de contourner les règles est bloquée.",
+   "dit": "Une demande qui tente de contourner les règles est bloquée.",
+   "debut": 137.343,
+   "fin": 140.307,
+   "limite": 146.479,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 25,
+   "texte": "Le corpus actuel : 6 documents, 1 426 articles, 382 relations détectées.",
+   "dit": "Le corpus actuel : 6 documents, 1426 articles, 382 relations détectées.",
+   "debut": 146.299,
+   "fin": 152.356,
+   "limite": 153.067,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 26,
+   "texte": "Relations extraites automatiquement ; certaines restent à vérifier.",
+   "dit": "Relations extraites automatiquement ; certaines restent à vérifier.",
+   "debut": 152.667,
+   "fin": 155.983,
+   "limite": 158.038,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 27,
+   "texte": "Un document est hors périmètre du droit du travail.",
+   "dit": "Un document est hors périmètre du droit du travail.",
+   "debut": 158.238,
+   "fin": 161.049,
+   "limite": 162.479,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 28,
+   "texte": "Legal Evidence Graph. Pas de preuve, pas de réponse.",
+   "dit": "Ligueul Évidence Graf. Pas de preuve, pas de réponse.",
+   "debut": 162.679,
+   "fin": 166.155,
+   "limite": 167.267,
+   "debit": 1.0,
+   "deborde": 0.0
+  },
+  {
+   "sous_titre": 29,
+   "texte": "Information juridique — pas un conseil juridique.",
+   "dit": "Information juridique : pas un conseil juridique.",
+   "debut": 167.467,
+   "fin": 170.608,
+   "limite": 171.63,
+   "debit": 1.0,
+   "deborde": 0.0
+  }
+ ]
+}

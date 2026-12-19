@@ -11,25 +11,25 @@ export interface DocumentMeta {
 }
 
 export const DOCUMENTS: Record<string, DocumentMeta> = {
-  CODE_TRAVAIL_2026: { short: 'Code du travail 2026', withArticle: 'le Code du travail 2026', color: '#0B5D3B', darkColor: '#4CC38A' },
-  CODE_TRAVAIL_1997: { short: 'Code du travail 1997', withArticle: 'le Code du travail 1997', color: '#7A6A55', darkColor: '#C2B29A' },
+  CODE_TRAVAIL_2026: { short: 'Code du travail 2026', withArticle: 'le Code du travail 2026', color: '#1B3A6B', darkColor: '#8FB0F2' },
+  CODE_TRAVAIL_1997: { short: 'Code du travail 1997', withArticle: 'le Code du travail 1997', color: '#8A7457', darkColor: '#C9B497' },
   CODE_SECURITE_SOCIALE_2026: {
     short: 'Code de la sécurité sociale 2026',
     withArticle: 'le Code de la sécurité sociale 2026',
-    color: '#1F4E8C',
-    darkColor: '#7FB0EE',
+    color: '#1E6E7A',
+    darkColor: '#7CCFD8',
   },
   CCN_SECURITE_PRIVEE_2019: {
     short: 'Convention collective Sécurité privée',
     withArticle: 'la Convention collective de la sécurité privée',
-    color: '#6B4C9A',
-    darkColor: '#B9A2DD',
+    color: '#6A4A8C',
+    darkColor: '#BBA3DE',
   },
   JO_6347_2007_DECRETS_SST: {
     short: 'Décrets santé-sécurité au travail 2006',
     withArticle: 'les décrets santé-sécurité au travail de 2006',
-    color: '#0F766E',
-    darkColor: '#5FD4C6',
+    color: '#3E7046',
+    darkColor: '#9BD3A3',
   },
   DECRET_2026_2668_DGCAF: { short: 'Décret 2026-2668 (DGCAF)', withArticle: 'le décret 2026-2668', color: '#4B5563', darkColor: '#AEB6C2' },
 }

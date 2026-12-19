@@ -66,7 +66,7 @@ export function AnswerDossier({ message, live, onRetry, onAsk, onUseOffline }: D
             </span>
           )}
         </p>
-        <h2 id={`q-${message.id}`} className="text-xl font-bold text-ink sm:text-2xl">
+        <h2 id={`q-${message.id}`} className="font-display text-[1.6rem] font-semibold leading-tight text-ink sm:text-[2rem]">
           {message.question}
         </h2>
       </header>
@@ -111,6 +111,8 @@ function Result({ run, message, expert, generatedAt, onAsk }: { run: PipelineRes
   const alerts = useMemo(() => deriveAlerts(run, { documents, expert }), [run, documents, expert])
   const byId = useMemo(() => new Map(pack.evidence.map((e) => [e.article_id, e])), [pack.evidence])
   const outdated = isOutdated(generatedAt)
+  const critical = alerts.filter((a) => a.level === 'critical')
+  const vigilance = alerts.filter((a) => a.level !== 'critical')
 
   if (r.generation_mode === 'no_evidence') {
     return (
@@ -158,25 +160,39 @@ function Result({ run, message, expert, generatedAt, onAsk }: { run: PipelineRes
             {fr.answer.outdated}
           </GuardrailAlert>
         )}
-        <AlertStack alerts={alerts} defaultOpen={expert} />
+        {critical.length > 0 && <AlertStack alerts={critical} />}
       </Rise>
 
       {!blockedInput && r.generation_mode !== 'blocked' && (
         <Rise i={5}>
           <Section title={fr.answer.sections.answer} icon={<ScrollText aria-hidden />}>
-            <div className="card p-4 sm:p-5" aria-live="polite">
-              {r.generation_mode === 'llm' ? (
-                <div className="space-y-4">
-                  <Markdown source={r.answer} className="answer-prose" />
-                  {r.explanation && (
-                    <div>
-                      <p className="mb-1 text-sm font-bold uppercase tracking-wide text-muted">{fr.answer.explanation}</p>
-                      <Markdown source={r.explanation} className="answer-prose text-ink-2" />
-                    </div>
-                  )}
+            <div className="doc-surface overflow-hidden" aria-live="polite">
+              <div className="space-y-4 p-5 sm:p-7">
+                {r.generation_mode === 'llm' ? (
+                  <>
+                    <Markdown source={r.answer} className="answer-prose" />
+                    {r.explanation && (
+                      <div className="border-t border-border pt-4">
+                        <p className="eyebrow mb-1.5">{fr.answer.explanation}</p>
+                        <Markdown source={r.explanation} className="answer-prose text-ink-2" />
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-[1.02rem] leading-relaxed text-ink-2">{fr.answer.extractsIntro}</p>
+                )}
+              </div>
+              {citations.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 border-t border-border bg-surface-2 px-5 py-3 sm:px-7">
+                  <span className="eyebrow mr-1">{fr.answer.references}</span>
+                  {citations.map((c, i) => (
+                    <button key={`${c.article_id}-${i}`} type="button" className="ref-chip" onClick={() => focusCitation(message.id, i)}>
+                      <span className="ref-num">{i + 1}</span>
+                      {fr.answer.article(c.article_number)}
+                      {c.pdf_page != null && <span className="text-muted">· p. {c.pdf_page}</span>}
+                    </button>
+                  ))}
                 </div>
-              ) : (
-                <p className="text-[1.02rem] leading-relaxed text-ink-2">{fr.answer.extractsIntro}</p>
               )}
             </div>
           </Section>
@@ -196,6 +212,8 @@ function Result({ run, message, expert, generatedAt, onAsk }: { run: PipelineRes
                 return (
                   <CitationCard
                     key={`${c.article_id}-${i}`}
+                    index={i + 1}
+                    anchorId={`cite-${message.id}-${i}`}
                     citation={c}
                     evidence={ev}
                     expert={expert}
@@ -226,10 +244,13 @@ function Result({ run, message, expert, generatedAt, onAsk }: { run: PipelineRes
         </Section>
       </Rise>
 
-      {r.limitations.length > 0 && (
+      {(r.limitations.length > 0 || vigilance.length > 0) && (
         <Rise i={9}>
           <Section title={fr.answer.sections.limits} icon={<CircleAlert aria-hidden />}>
-            <Limitations items={r.limitations} />
+            <div className="space-y-3">
+              {vigilance.length > 0 && <AlertStack alerts={vigilance} defaultOpen={expert} />}
+              {r.limitations.length > 0 && <Limitations items={r.limitations} />}
+            </div>
           </Section>
         </Rise>
       )}
@@ -239,6 +260,18 @@ function Result({ run, message, expert, generatedAt, onAsk }: { run: PipelineRes
       </Rise>
     </>
   )
+}
+
+/** Fait défiler jusqu'à la citation n° i et la met brièvement en évidence. */
+function focusCitation(messageId: string, i: number) {
+  const el = document.getElementById(`cite-${messageId}-${i}`)
+  if (!el) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced'
+  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })
+  el.classList.remove('flash-target')
+  void el.offsetWidth // relance l'animation
+  el.classList.add('flash-target')
+  el.focus({ preventScroll: true })
 }
 
 /** Preuves affichées avant la réponse (la génération peut être lente). */

@@ -6,86 +6,104 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ Tokens
-   Palette institutionnelle : vert profond, neutres chauds (sable, ivoire), encre bleu nuit.
-   Couleurs nationales en accents discrets (liseré, motif, état actif) ; le rouge est réservé aux alertes. */
+   Identité « registre juridique contemporain » : encre bleu nuit (confiance, actions), surfaces blanc cassé,
+   ardoise pour le texte secondaire, laiton réservé aux citations et mises en évidence.
+   Chaque couleur a UNE fonction : vert = vérifié, ambre = à vérifier, rouge = critique, violet = sécurité. */
 :root {
-  --bg: #fbf8f1;
-  --bg-subtle: #f3ecdd;
+  --bg: #f6f6f3;
+  --bg-subtle: #eceef1;
   --surface: #ffffff;
-  --surface-2: #f8f3e8;
-  --border: #e2d9c6;
-  --border-strong: #c9bca1;
-  --ink: #13213c;
-  --ink-2: #2f3d58;
-  --muted: #586480;
+  --surface-2: #f3f4f6;
+  --border: #e3e6eb;
+  --border-strong: #c7cdd6;
+  --ink: #0e1a2b;
+  --ink-2: #2c3a50;
+  --muted: #5a6577;
 
-  --primary: #0b5d3b;
-  --primary-hover: #094d31;
-  --primary-active: #073f28;
+  --primary: #1b3a6b;
+  --primary-hover: #162f58;
+  --primary-active: #112546;
   --primary-fg: #ffffff;
-  --primary-soft: #e5f1eb;
-  --primary-soft-2: #cde4d7;
+  --primary-soft: #e9eef7;
+  --primary-soft-2: #cdd9ee;
+
+  --accent: #9a7428;
+  --accent-soft: #f6efe0;
+  --accent-strong: #7a5b1c;
+
+  --sec: #5b3fa3;
+  --sec-bg: #f3f0fa;
+  --sec-border: #c9bdea;
 
   --sn-green: #00853f;
   --sn-yellow: #fdef42;
   --sn-red: #e31b23;
 
   --crit: #b42318;
-  --crit-bg: #fef3f2;
-  --crit-border: #fda29b;
-  --warn: #b54708;
-  --warn-bg: #fffaeb;
-  --warn-border: #fec84b;
-  --info: #175cd3;
-  --info-bg: #eff8ff;
-  --info-border: #84caff;
-  --ok: #067647;
-  --ok-bg: #ecfdf3;
-  --ok-border: #75e0a7;
+  --crit-bg: #fdf3f2;
+  --crit-border: #f4b4ad;
+  --warn: #9a5b06;
+  --warn-bg: #fdf8ec;
+  --warn-border: #f1d28f;
+  --info: #2e5aac;
+  --info-bg: #f1f5fc;
+  --info-border: #bccdec;
+  --ok: #1f7a4d;
+  --ok-bg: #eef8f2;
+  --ok-border: #a8dcbf;
 
-  --focus: #0b5d3b;
-  --shadow-sm: 0 1px 2px rgb(19 33 60 / 0.06);
-  --shadow-md: 0 1px 2px rgb(19 33 60 / 0.05), 0 6px 18px rgb(19 33 60 / 0.07);
-  --shadow-lg: 0 2px 6px rgb(19 33 60 / 0.06), 0 18px 40px rgb(19 33 60 / 0.12);
-  --motif-opacity: 0.05;
+  --focus: #2e5aac;
+  --shadow-sm: 0 1px 2px rgb(14 26 43 / 0.05);
+  --shadow-md: 0 1px 2px rgb(14 26 43 / 0.04), 0 8px 24px rgb(14 26 43 / 0.06);
+  --shadow-lg: 0 2px 6px rgb(14 26 43 / 0.05), 0 24px 48px rgb(14 26 43 / 0.12);
+  --motif-opacity: 0.04;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --bg: #0d1512;
-  --bg-subtle: #111c17;
-  --surface: #15201b;
-  --surface-2: #1a2722;
-  --border: #2a3b33;
-  --border-strong: #3d5247;
-  --ink: #e9eef0;
-  --ink-2: #cdd6da;
-  --muted: #a1adb4;
+  --bg: #0a1020;
+  --bg-subtle: #101828;
+  --surface: #111a2c;
+  --surface-2: #162036;
+  --border: #233049;
+  --border-strong: #34445f;
+  --ink: #e7ecf4;
+  --ink-2: #c3cbd9;
+  --muted: #8d99ad;
 
-  --primary: #4cc38a;
-  --primary-hover: #63d19c;
-  --primary-active: #3bae78;
-  --primary-fg: #06251a;
-  --primary-soft: #133227;
-  --primary-soft-2: #1b4535;
+  --primary: #8fb0f2;
+  --primary-hover: #a6c1f6;
+  --primary-active: #7a9ee8;
+  --primary-fg: #0a1020;
+  --primary-soft: #16254a;
+  --primary-soft-2: #213563;
 
-  --crit: #fda29b;
-  --crit-bg: #3b1512;
-  --crit-border: #b42318;
-  --warn: #fec84b;
-  --warn-bg: #33240a;
-  --warn-border: #b54708;
-  --info: #84caff;
-  --info-bg: #0f2742;
-  --info-border: #1d5bbf;
-  --ok: #75e0a7;
-  --ok-bg: #0f2e21;
-  --ok-border: #067647;
+  --accent: #dcb869;
+  --accent-soft: #2a2312;
+  --accent-strong: #ecd08f;
 
-  --focus: #63d19c;
+  --sec: #b9a6f0;
+  --sec-bg: #1e1836;
+  --sec-border: #4a3b80;
+
+  --crit: #f9a197;
+  --crit-bg: #2e1312;
+  --crit-border: #7d2a22;
+  --warn: #f3c56b;
+  --warn-bg: #2a200c;
+  --warn-border: #6e4e12;
+  --info: #9dbcf2;
+  --info-bg: #13223f;
+  --info-border: #2d4a80;
+  --ok: #7fd6a7;
+  --ok-bg: #0f2a1e;
+  --ok-border: #1f6b45;
+
+  --focus: #a6c1f6;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 40px rgb(0 0 0 / 0.45);
-  --motif-opacity: 0.06;
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 48px rgb(0 0 0 / 0.5);
+  --motif-opacity: 0.05;
 }
 
 @theme inline {
@@ -104,6 +122,12 @@
   --color-primary-fg: var(--primary-fg);
   --color-primary-soft: var(--primary-soft);
   --color-primary-soft-2: var(--primary-soft-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-sec: var(--sec);
+  --color-sec-bg: var(--sec-bg);
+  --color-sec-border: var(--sec-border);
   --color-sn-green: var(--sn-green);
   --color-sn-yellow: var(--sn-yellow);
   --color-sn-red: var(--sn-red);
@@ -124,8 +148,8 @@
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
-  --radius-xl: 0.875rem;
-  --radius-2xl: 1.125rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 }
 
 @theme {
@@ -218,10 +242,10 @@
   .answer-prose ol { list-style: decimal; padding-left: 1.25rem; }
   .answer-prose code { font-size: 0.9em; background: var(--surface-2); padding: 0.05em 0.3em; border-radius: 4px; }
 
-  /* Liseré discret aux couleurs nationales (vert, jaune) — le rouge reste réservé aux alertes */
+  /* Liseré discret aux couleurs de l'identité (encre, laiton) */
   .lisere {
     height: 4px;
-    background: linear-gradient(90deg, var(--sn-green) 0 72%, var(--sn-yellow) 72% 100%);
+    background: linear-gradient(90deg, var(--primary) 0 72%, var(--accent) 72% 100%);
   }
 
   .card {
@@ -243,6 +267,56 @@
   }
 
   .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+  /* Titres éditoriaux : serif, comme un document juridique */
+  .font-display { font-family: var(--font-serif); font-optical-sizing: auto; letter-spacing: -0.012em; }
+
+  /* Sur-titre de section */
+  .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  /* Surface « document » : la réponse se lit comme une note juridique, pas comme une bulle de discussion */
+  .doc-surface {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Puce de référence [1] reliant la réponse à ses preuves */
+  .ref-chip {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    padding: 0.2rem 0.65rem 0.2rem 0.3rem; font-size: 0.85rem; color: var(--ink-2);
+    transition: border-color 150ms, background-color 150ms, color 150ms, transform 150ms;
+  }
+  .ref-chip:hover { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
+  .ref-chip:active { transform: scale(0.98); }
+  .ref-num {
+    display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-strong); font-size: 0.75rem; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Passage consulté depuis la réponse : mis en évidence puis atténué */
+  .flash-target { animation: flash-target 1.8s var(--ease-out) both; }
+  @keyframes flash-target {
+    0% { box-shadow: 0 0 0 3px var(--accent), var(--shadow-md); }
+    100% { box-shadow: 0 0 0 0 transparent, var(--shadow-sm); }
+  }
+
+  /* Transition d'entrée de page */
+  .page-enter { animation: page-enter 220ms var(--ease-out) both; }
+  @keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Lien de navigation */
+  .nav-item {
+    display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0 0.75rem;
+    border-radius: 0.6rem; color: var(--ink-2); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: background-color 150ms, color 150ms;
+  }
+  .nav-item:hover { background: var(--bg-subtle); color: var(--ink); }
+  .nav-item[aria-current='page'] { background: var(--primary-soft); color: var(--primary); }
+  .nav-item svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
 }
 
 /* React Flow : couleurs de l'application */
@@ -250,6 +324,10 @@
 .react-flow__attribution { display: none; }
 .react-flow__controls-button { background: var(--surface); border-color: var(--border); color: var(--ink); min-width: 32px; min-height: 32px; }
 .react-flow__controls-button svg { fill: currentColor; }
+.graph-node { animation: node-in 320ms var(--ease-out) both; }
+@keyframes node-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+.react-flow__edge.is-dimmed, .react-flow__node.is-dimmed { opacity: 0.18; transition: opacity 200ms; }
+.react-flow__edge, .react-flow__node { transition: opacity 200ms; }
 
 /* ------------------------------------------------------------------ Dialogues et tiroirs (Radix data-state) */
 .dlg-overlay[data-state='open'] { animation: fade-in 200ms ease-out; }

@@ -1,4 +1,4 @@
-import { CircleDot, History, PanelRight, Plus, Settings } from 'lucide-react'
+import { CircleDot, Menu, Moon, PanelRight, Plus, Settings, Sun } from 'lucide-react'
 import { Link } from 'wouter'
 import { Brand } from '@/components/brand/Brand'
 import { Button } from '@/components/ui/button'
@@ -16,13 +16,15 @@ export function Header({ showPanelButton }: { showPanelButton: boolean }) {
   const setPanelOpen = useUi((s) => s.setPanelOpen)
   const setSettingsOpen = useUi((s) => s.setSettingsOpen)
   return (
-    <header data-app-header className="no-print z-30 shrink-0 border-b border-border bg-surface">
-      <div className="lisere" aria-hidden />
-      <div className="flex min-h-14 items-center gap-1 px-1.5 sm:min-h-16 sm:gap-2 sm:px-5">
+    <header data-app-header className="no-print z-30 shrink-0 border-b border-border bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
+      <div className="flex min-h-14 items-center gap-1 px-1.5 sm:min-h-[3.75rem] sm:gap-2 sm:px-5">
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setHistoryOpen(true)} aria-label={fr.nav.openHistory}>
-          <History aria-hidden />
+          <Menu aria-hidden />
         </Button>
-        <Brand />
+        <div className="lg:hidden">
+          <Brand />
+        </div>
+        <CorpusSummary />
         <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
           <HealthIndicator />
           <div className="hidden md:block">
@@ -47,6 +49,7 @@ export function Header({ showPanelButton }: { showPanelButton: boolean }) {
               <PanelRight aria-hidden />
             </Button>
           )}
+          <ThemeToggle />
           <Button variant="ghost" size="icon" onClick={() => setSettingsOpen(true)} aria-label={fr.nav.settings}>
             <Settings aria-hidden />
           </Button>
@@ -88,5 +91,33 @@ function HealthIndicator() {
         <CircleDot className={cn('size-5', tone)} aria-hidden />
       </button>
     </Tooltip>
+  )
+}
+
+/** Bascule rapide clair / sombre (le réglage complet, dont « selon le système », reste dans les réglages). */
+function ThemeToggle() {
+  const theme = useUi((s) => s.theme)
+  const update = useUi((s) => s.update)
+  const dark = theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  return (
+    <Tooltip content={dark ? fr.nav.themeToLight : fr.nav.themeToDark}>
+      <Button variant="ghost" size="icon" onClick={() => update({ theme: dark ? 'light' : 'dark' })} aria-label={dark ? fr.nav.themeToLight : fr.nav.themeToDark}>
+        {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+      </Button>
+    </Tooltip>
+  )
+}
+
+/** Résumé du corpus servi par le moteur (aucune donnée inventée) : visible sur grand écran. */
+function CorpusSummary() {
+  const { data } = useHealth()
+  if (!data) return null
+  return (
+    <p className="hidden items-center gap-2.5 pl-1 text-sm text-muted lg:flex">
+      <span aria-hidden className="size-1.5 rounded-full bg-ok" />
+      {fr.health.corpus(data.corpus.article_count, data.corpus.document_count)}
+      <span aria-hidden className="text-border-strong">·</span>
+      {data.neo4j.available ? fr.health.graphNeo4j : fr.health.graphFallback}
+    </p>
   )
 }

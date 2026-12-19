@@ -14,6 +14,8 @@ const ConversationPage = lazy(() => import('@/pages/ConversationPage'))
 const DesignPage = lazy(() => import('@/pages/DesignPage'))
 const CreditsPage = lazy(() => import('@/pages/CreditsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const GraphPage = lazy(() => import('@/pages/GraphPage'))
+const SourcesPage = lazy(() => import('@/pages/SourcesPage'))
 
 const loadMotionFeatures = () => import('@/lib/motion-features').then((m) => m.default)
 
@@ -39,6 +41,8 @@ export function App() {
             <Switch>
               <Route path="/" component={HomePage} />
               <Route path="/c/:id">{(params) => <ConversationPage id={params.id} />}</Route>
+              <Route path="/graphe" component={GraphPage} />
+              <Route path="/sources" component={SourcesPage} />
               <Route path="/design" component={DesignPage} />
               <Route path="/credits" component={CreditsPage} />
               <Route component={NotFoundPage} />

@@ -21,11 +21,17 @@ export function CitationCard({
   evidence,
   expert,
   repealedNotice,
+  index,
+  anchorId,
 }: {
   citation: Citation
   evidence?: Evidence
   expert: boolean
   repealedNotice?: string
+  /** Numéro de la référence dans la réponse ([1], [2]…). */
+  index?: number
+  /** Ancre ciblée par les références de la réponse. */
+  anchorId?: string
 }) {
   const openPdf = useViewers((s) => s.openPdf)
   const documentId = evidence?.document_id ?? citation.article_id.replace(/_(T\d+_)?ARTICLE_.*$/, '')
@@ -35,7 +41,7 @@ export function CitationCard({
   const [full, setFull] = useState(quote.length <= LONG_QUOTE)
   const repealed = evidence?.is_repealed || citation.status === 'possibly_repealed' || citation.status === 'repealed'
   return (
-    <article data-citation className={cn('card overflow-hidden', repealed && 'border-crit-border')}>
+    <article id={anchorId} tabIndex={anchorId ? -1 : undefined} data-citation className={cn('card scroll-mt-24 overflow-hidden transition-shadow focus:outline-none', repealed && 'border-crit-border')}>
       {repealed && repealedNotice && (
         <p className="flex items-start gap-2 border-b border-crit-border bg-crit-bg px-4 py-2.5 text-sm font-semibold text-crit" role="note">
           {repealedNotice}
@@ -48,7 +54,8 @@ export function CitationCard({
               <DocDot documentId={documentId} />
               <span className="truncate">{docShort(documentId, citation.document_title)}</span>
             </p>
-            <h4 className="mt-0.5 text-lg font-bold text-ink">
+            <h4 className="font-display mt-0.5 flex items-baseline gap-2 text-[1.2rem] font-semibold text-ink">
+              {index != null && <span className="ref-num translate-y-[-1px] self-center">{index}</span>}
               {fr.answer.article(citation.article_number)}
               {title && <span className="font-semibold text-ink-2"> — {title}</span>}
             </h4>
@@ -60,7 +67,7 @@ export function CitationCard({
           </div>
         </header>
 
-        <blockquote className={cn('legal-text', !full && 'line-clamp-6')}>{quote}</blockquote>
+        <blockquote className={cn('legal-text border-l-2 border-accent pl-4', !full && 'line-clamp-6')}>{quote}</blockquote>
         {quote.length > LONG_QUOTE && (
           <button type="button" className="text-sm font-semibold text-primary underline-offset-4 hover:underline" onClick={() => setFull((v) => !v)}>
             {full ? fr.answer.quoteShort : fr.answer.quoteFull}

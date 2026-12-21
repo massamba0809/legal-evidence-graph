@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:04,278
+Une IA répond à une question de droit du travail.
+
+2
+00:00:04,428 --> 00:00:06,447
+D’où vient sa réponse ?
+
+3
+00:00:06,597 --> 00:00:12,683
+Sans preuve visible, une réponse juridique est difficile à contrôler.
+
+4
+00:00:13,333 --> 00:00:19,119
+Voici Legal Evidence Graph : la recherche en droit du travail sénégalais.
+
+5
+00:00:19,269 --> 00:00:22,452
+Sa règle : pas de preuve, pas de réponse.
+
+6
+00:00:22,602 --> 00:00:25,542
+Un profil simple pour le grand public…
+
+7
+00:00:25,692 --> 00:00:30,583
+… et un profil expert pour les agents du ministère du Travail.
+
+8
+00:00:31,333 --> 00:00:37,455
+Question : quelle est la durée légale du travail par semaine ?
+
+9
+00:00:37,605 --> 00:00:43,524
+Avant toute synthèse, l’outil affiche le dossier de preuves…
+
+10
+00:00:43,674 --> 00:00:49,390
+… les articles retrouvés, avec leur document et leur page.
+
+11
+00:00:49,540 --> 00:00:57,583
+La synthèse arrive ensuite, rédigée par le modèle à partir de ces seuls extraits.
+
+12
+00:00:58,333 --> 00:01:02,244
+L’article 241 apparaît, page 66, avec son statut : à vérifier.
+
+13
+00:01:02,394 --> 00:01:06,501
+Chaque citation est recherchée mot pour mot dans le texte source.
+
+14
+00:01:06,651 --> 00:01:10,758
+Ce contrôle ne valide ni l’interprétation, ni le statut du texte.
+
+15
+00:01:10,908 --> 00:01:14,950
+Un texte plus ancien, possiblement abrogé, est signalé en rouge.
+
+16
+00:01:15,700 --> 00:01:22,462
+« Voir dans le texte » ouvre le document source, à la page de l’article.
+
+17
+00:01:22,612 --> 00:01:29,950
+Certains documents sont des scans : leur texte se relit sur la page d’origine.
+
+18
+00:01:30,700 --> 00:01:36,121
+Le droit se lit rarement article par article.
+
+19
+00:01:36,271 --> 00:01:44,538
+Pour la rupture du contrat, le graphe ajoute les dispositions liées.
+
+20
+00:01:44,688 --> 00:01:53,946
+Ici, l’article 166 renvoie à l’article 149, avec la phrase qui crée ce lien.
+
+21
+00:01:54,096 --> 00:02:02,116
+Les liens détectés automatiquement restent marqués « à vérifier ».
+
+22
+00:02:02,866 --> 00:02:08,536
+Question hors corpus : le taux de TVA.
+
+23
+00:02:08,686 --> 00:02:17,113
+Aucune preuve dans le corpus : aucune réponse juridique.
+
+24
+00:02:17,263 --> 00:02:26,149
+Une demande qui tente de contourner les règles est bloquée.
+
+25
+00:02:26,599 --> 00:02:32,437
+Le corpus actuel : 6 documents, 1 426 articles, 382 relations détectées.
+
+26
+00:02:32,587 --> 00:02:38,008
+Relations extraites automatiquement ; certaines restent à vérifier.
+
+27
+00:02:38,158 --> 00:02:42,249
+Un document est hors périmètre du droit du travail.
+
+28
+00:02:42,599 --> 00:02:47,237
+Legal Evidence Graph. Pas de preuve, pas de réponse.
+
+29
+00:02:47,387 --> 00:02:51,749
+Information juridique — pas un conseil juridique.

@@ -1,0 +1,105 @@
+{
+ "duree": 60,
+ "taille_mo": 15.5,
+ "police": "Carlito",
+ "plans": [
+  {
+   "plan": "titre",
+   "segment": "Titre",
+   "debut": 0,
+   "fin": 5.4,
+   "texte": null
+  },
+  {
+   "plan": "probleme",
+   "segment": "Le problème",
+   "debut": 5,
+   "fin": 15.4,
+   "texte": "Plus de 1 400 articles, parfois scannés. / Une IA peut inventer une référence."
+  },
+  {
+   "plan": "a-entree",
+   "segment": "Scénario A",
+   "debut": 15,
+   "fin": 17.2,
+   "texte": "Démonstration réelle"
+  },
+  {
+   "plan": "a-saisie",
+   "segment": "Scénario A",
+   "debut": 16.8,
+   "fin": 20.4,
+   "texte": "Une question en langage courant"
+  },
+  {
+   "plan": "a-etapes",
+   "segment": "Scénario A",
+   "debut": 20,
+   "fin": 21.8,
+   "texte": "Étapes suivies en direct"
+  },
+  {
+   "plan": "a-carte",
+   "segment": "Scénario A",
+   "debut": 21.4,
+   "fin": 26,
+   "texte": "Article 241 · page 66 · extrait exact"
+  },
+  {
+   "plan": "a-pdf",
+   "segment": "Scénario A",
+   "debut": 25.6,
+   "fin": 30,
+   "texte": "Le PDF, à la bonne page"
+  },
+  {
+   "plan": "b-question",
+   "segment": "Scénario B",
+   "debut": 29.6,
+   "fin": 33,
+   "texte": "Rupture du contrat : quels articles ?"
+  },
+  {
+   "plan": "b-graphe",
+   "segment": "Scénario B",
+   "debut": 32.6,
+   "fin": 37.2,
+   "texte": "Le graphe ajoute les articles liés"
+  },
+  {
+   "plan": "b-lien131",
+   "segment": "Scénario B",
+   "debut": 36.8,
+   "fin": 40.4,
+   "texte": "Chaque lien cite sa phrase source"
+  },
+  {
+   "plan": "b-lien149",
+   "segment": "Scénario B",
+   "debut": 40,
+   "fin": 44.6,
+   "texte": "Articles 131, 149 et 150 ajoutés"
+  },
+  {
+   "plan": "c-question",
+   "segment": "Scénario C",
+   "debut": 44.2,
+   "fin": 47.2,
+   "texte": "Hors corpus : un passeport ?"
+  },
+  {
+   "plan": "c-refus",
+   "segment": "Scénario C",
+   "debut": 46.8,
+   "fin": 52.4,
+   "texte": "Aucune preuve : aucune réponse"
+  },
+  {
+   "plan": "fin",
+   "segment": "Fin",
+   "debut": 52,
+   "fin": 60,
+   "texte": null
+  }
+ ]
+}

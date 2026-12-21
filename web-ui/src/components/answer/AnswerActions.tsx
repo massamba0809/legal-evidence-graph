@@ -6,12 +6,12 @@ import { answerAsText } from '@/lib/copy'
 import { useViewers } from '@/store/viewers'
 import type { PipelineResult } from '@/types/api'
 
-export function AnswerActions({ run, generatedAt, messageId }: { run: PipelineResult; generatedAt: number; messageId: string }) {
+export function AnswerActions({ run, generatedAt, messageId, expert }: { run: PipelineResult; generatedAt: number; messageId: string; expert: boolean }) {
   const show = useToast((s) => s.show)
   const openReport = useViewers((s) => s.openReport)
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(answerAsText(run, generatedAt))
+      await navigator.clipboard.writeText(answerAsText(run, generatedAt, { expert }))
       show(fr.answer.copied)
     } catch {
       show(fr.answer.copyFailed, 'info')

@@ -222,6 +222,8 @@ function GraphInner({ pack, graphSource, expert, variant = 'compact' }: GraphCan
         const touching = selected != null && (r.source_article_id === selected || r.target_article_id === selected)
         const dimmed = path ? !onPath : selected != null && !touching
         const color = onPath ? 'var(--accent)' : relColor(r.relation_type)
+        // Profil Particulier : traits pleins et sans statut technique (la légende des statuts est réservée à l'Agent)
+        const dashed = expert && !r.verified && !onPath
         return {
           id,
           source: r.source_article_id,
@@ -229,15 +231,15 @@ function GraphInner({ pack, graphSource, expert, variant = 'compact' }: GraphCan
           animated: Boolean(onPath),
           className: dimmed ? 'is-dimmed' : undefined,
           label: full || touching ? relationVerb(r.relation_type) : undefined,
-          ariaLabel: `${artLabel(r.source_number)} ${relationVerb(r.relation_type)} ${artLabel(r.target_number)}, ${r.verified ? fr.status.linkVerified : fr.status.linkToVerify}`,
+          ariaLabel: `${artLabel(r.source_number)} ${relationVerb(r.relation_type)} ${artLabel(r.target_number)}${expert ? `, ${r.verified ? fr.status.linkVerified : fr.status.linkToVerify}` : ''}`,
           markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color },
-          style: { stroke: color, strokeWidth: onPath ? 3 : r.verified ? 2.2 : 1.6, strokeDasharray: r.verified || onPath ? undefined : '6 5' },
+          style: { stroke: color, strokeWidth: onPath ? 3 : dashed ? 1.6 : 2.2, strokeDasharray: dashed ? '6 5' : undefined },
           labelStyle: { fontSize: 11, fontWeight: 600, fill: 'var(--ink-2)' },
           labelBgStyle: { fill: 'var(--surface)' },
           labelBgPadding: [4, 2] as [number, number],
         }
       }),
-    [visibleRelations, path, selected, full],
+    [visibleRelations, path, selected, full, expert],
   )
 
   const recenter = useCallback(() => fitView({ padding: 0.18, duration: 300 }), [fitView])
@@ -252,7 +254,8 @@ function GraphInner({ pack, graphSource, expert, variant = 'compact' }: GraphCan
       <figure className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
         <figcaption className="flex items-start justify-between gap-2 text-xs text-muted">
           <span>
-            {fr.graph.source[graphSource] ?? ''} · {full ? fr.graph.detailsEmpty : fr.graph.hint}
+            {expert && `${fr.graph.source[graphSource] ?? ''} · `}
+            {full ? fr.graph.detailsEmpty : fr.graph.hint}
           </span>
           {!full && (
             <Button asChild variant="outline" size="sm" className="shrink-0">
@@ -333,14 +336,18 @@ function GraphInner({ pack, graphSource, expert, variant = 'compact' }: GraphCan
                 </li>
               )
             })}
-            <li className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block h-0.5 w-6 bg-muted" />
-              {fr.graph.legendVerified}
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block w-6 border-t-2 border-dashed border-muted" />
-              {fr.graph.legendToVerify}
-            </li>
+            {expert && (
+              <>
+                <li className="inline-flex items-center gap-1.5">
+                  <span aria-hidden className="inline-block h-0.5 w-6 bg-muted" />
+                  {fr.graph.legendVerified}
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <span aria-hidden className="inline-block w-6 border-t-2 border-dashed border-muted" />
+                  {fr.graph.legendToVerify}
+                </li>
+              </>
+            )}
             <li className="inline-flex items-center gap-1.5">
               <span aria-hidden className="inline-block h-3 w-4 rounded border-2 border-ink-2" />
               {fr.graph.legendRetrieved}

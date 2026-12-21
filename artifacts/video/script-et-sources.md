@@ -4,9 +4,10 @@ Livrables (dossier `artifacts/video/`) :
 
 | Fichier | Contenu |
 |---|---|
-| `legal-evidence-graph-indabax.mp4` | Vidéo 1920×1080, 30 i/s, H.264 ; durée 172,1 s (≤ 180 s), voix off française, AAC 48 kHz |
+| `legal-evidence-graph-indabax.mp4` | Vidéo 1920×1080, 30 i/s, H.264 ; durée 172,1 s (≤ 180 s), voix off française et fond musical, AAC 48 kHz |
 | `legal-evidence-graph-indabax-sans-voix.mp4` | Même vidéo, avant l'ajout de la voix (piste audio silencieuse) |
 | `voix-off.wav`, `voix-off.py`, `voix-off-placement.json` | Voix off seule (48 kHz), script de génération et position de chaque phrase |
+| `mixage.sh` | Mixage final voix + musique (image copiée sans réencodage) |
 | `legal-evidence-graph-indabax.srt` | Sous-titres français (mêmes textes que ceux incrustés et que les cartons) |
 | `thumbnail.png` | Miniature 1280×720 tirée d'une image réelle de la vidéo |
 | `timeline.json` | Plans, sources, vitesses, segments et durée mesurée |
@@ -111,7 +112,8 @@ incrustés en sous-titres (ou écrits dans les cartons), repris dans le `.srt` e
 - **Logo** : `web-ui/public/favicon.svg` (pictogramme de l'application, pas un emblème officiel).
 - **Polices** : Source Sans 3 (SIL Open Font License), fichiers locaux de `web-ui/node_modules/@fontsource-variable`.
 - **Photos** : aucune photo d'ambiance utilisée.
-- **Musique** : aucune. **Voix off** : synthèse locale Piper 1.9 (GPL-3.0), voix `fr_FR-siwis-medium` (jeu de données SIWIS) ; aucun service externe.
+- **Musique** : « Inspired », Kevin MacLeod (incompetech.com), licence Creative Commons BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/) — à créditer partout où la vidéo est diffusée. **Voix off** : synthèse locale Piper 1.9 (GPL-3.0), voix `fr_FR-siwis-medium` (jeu de données SIWIS) ; aucun service externe.
 
 ## Limites à connaître
 
@@ -120,7 +122,8 @@ incrustés en sous-titres (ou écrits dans les cartons), repris dans le `.srt` e
   Le texte dit est celui des sous-titres, sauf « IA », dit « intelligence artificielle » (le sigle était mal
   prononcé). Le nom anglais du projet est prononcé à la française. Aucune voix ouest-africaine n'existe pour ce
   moteur. Image et sous-titres inchangés : le flux vidéo est copié sans réencodage.
-- **Pas de musique.**
+- **Fond musical.** « Inspired » (Kevin MacLeod, CC BY 4.0) en fond, environ 13 dB sous la voix et atténué
+  automatiquement quand la voix parle ; fondus d'entrée (2 s) et de sortie (4,5 s). Crédit obligatoire en diffusion.
 - **Attentes accélérées.** Les temps de recherche et de génération (≈ 1 min pour la durée du travail, ≈ 2 min
   pour la rupture) sont accélérés et signalés à l'écran par « accéléré ×N ». Aucune autre retouche du déroulé.
 - **Synthèse du modèle imparfaite à l'écran.** Dans la scène « durée du travail », la synthèse générée en direct
